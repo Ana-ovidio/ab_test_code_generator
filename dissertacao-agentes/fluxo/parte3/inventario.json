@@ -1,0 +1,1541 @@
+{
+ "parte": "parte3",
+ "fontes_lidas": [
+  "contexto/dissertacao_AnaOvidio.md",
+  "legado/parte3/parte3_dimensiona.py",
+  "legado/parte3/parte3_simulacao.py",
+  "legado/parte3/parte3_restricoes.py",
+  "legado/parte3/parte3_figuras.py",
+  "kb/30_parte3_dimensionamento.md",
+  "kb/valores_referencia_parte3.json",
+  "fluxo/parte3/APROVACAO.md"
+ ],
+ "programas": [
+  {
+   "id": "PRG3-01",
+   "nome": "dimensiona",
+   "finalidade": "biblioteca e sugestor: soma dos quantis e poder (3.3, 3.4), matrizes do modelo (3.6, 3.10, com ou sem grafo), recursão de covariância e variância planejada V(n,T) (3.7, 3.19), bisseção em n e enumeração em T do problema (3.15) com custo (3.14) e fator de pior caso (Proposição 3.5.1)",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte3/parte3_dimensiona.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4892",
+    "contexto/dissertacao_AnaOvidio.md:4408",
+    "contexto/dissertacao_AnaOvidio.md:4586"
+   ],
+   "depende_de": []
+  },
+  {
+   "id": "PRG3-02",
+   "nome": "simulacao",
+   "finalidade": "comparação da Seção 3.6 com o valor crítico de 1,96 nos desenhos das fórmulas: plano determinístico, réplicas sem grafo e com grafo, máxima verossimilhança dos cinco hiperparâmetros, taxas de rejeição com erro-padrão de Monte Carlo e dispersão da linha de base s_b^2 (Tabela 3.6, Figura 3.9, Figura 3.3a)",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte3/parte3_simulacao.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4892",
+    "contexto/dissertacao_AnaOvidio.md:4888",
+    "contexto/dissertacao_AnaOvidio.md:4884"
+   ],
+   "depende_de": [
+    "PRG3-01"
+   ]
+  },
+  {
+   "id": "PRG3-03",
+   "nome": "restricoes",
+   "finalidade": "algoritmo da Subseção 3.3.1 (problema 3.18): ponto de partida pelas fórmulas, calibração do valor crítico, atualização de n, verificação das duas restrições pelos limites (3.17); fronteiras de efeito constante e variável e cenários de novidade, grafo e hiperparâmetros estimados (Tabelas 3.4 e 3.5, Figura 3.8)",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte3/parte3_restricoes.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4892",
+    "contexto/dissertacao_AnaOvidio.md:4648",
+    "contexto/dissertacao_AnaOvidio.md:4650",
+    "contexto/dissertacao_AnaOvidio.md:4654"
+   ],
+   "depende_de": [
+    "PRG3-01",
+    "PRG3-02"
+   ]
+  },
+  {
+   "id": "PRG3-04",
+   "nome": "figuras",
+   "finalidade": "sete figuras em PDF (3.2, 3.3, 3.4, 3.6, 3.7, 3.8, 3.9), quatro tabelas em LaTeX (3.2, 3.4, 3.5, 3.6) e o poder planejado de cada análise (parte3_previsto.json)",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte3/parte3_figuras.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4892"
+   ],
+   "depende_de": [
+    "PRG3-01",
+    "PRG3-02",
+    "PRG3-03"
+   ]
+  },
+  {
+   "id": "PRG3-05",
+   "nome": "tabela_erros_padrao_grafo",
+   "finalidade": "Tabela 3.3: erros-padrão planejados (raiz da variância da equação 3.19) dos efeitos direto, de vizinhança e global, com r = 100, T = 21, sigma_eps = 1,5 e pi = 1/2, para regiões de 10 e de 20 unidades",
+   "origem": "inferido_do_texto",
+   "codigo": null,
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4794",
+    "contexto/dissertacao_AnaOvidio.md:4798",
+    "contexto/dissertacao_AnaOvidio.md:4792"
+   ],
+   "depende_de": [
+    "PRG3-01"
+   ],
+   "nao_determinado_pelo_texto": [
+    {
+     "item": "função que calcula cada célula",
+     "escolha": "raiz de variancia(n, 21, 1.5, efeito='constante', alvo=<direto|vizinhanca|global>, regioes=100) com n = 1000 e n = 2000, isto é, a recursão de covariância com a esperança de X'X (legado/parte3/parte3_dimensiona.py:109-121), e não a forma fechada",
+     "justificativa": "a legenda diz 'planejados pela equação (3.19)' (linha 4794), que é definida sobre P_{T|T} (linha 4716); a recursão do código antigo devolve 0,0207; 0,0621; 0,0655 e 0,0146; 0,0638; 0,0655, que arredondam para os valores impressos na linha 4798"
+    },
+    {
+     "item": "desvios-padrão dos choques da linha de base usados na recursão",
+     "escolha": "(0,10; 0,005; 0,05), o padrão de sistema()",
+     "justificativa": "a legenda da tabela não os cita; são os valores do exemplo (linha 4884); pelo resultado da Seção 3.4 a variância não depende deles"
+    },
+    {
+     "item": "coluna do número efetivo de vizinhos",
+     "escolha": "m - 1 (9 e 19)",
+     "justificativa": "a linha 4778 dá 'cada unidade tem m - 1 vizinhos' para regiões de pesos iguais; a tabela imprime 9 e 19"
+    },
+    {
+     "item": "arredondamento e formato",
+     "escolha": "três casas decimais, vírgula decimal, ponto de milhar; só o ambiente tabular, como as demais tabelas do capítulo",
+     "justificativa": "é o formato impresso na linha 4798 e o de tabelas() em legado/parte3/parte3_figuras.py:274"
+    },
+    {
+     "item": "nome do arquivo",
+     "escolha": "tabelas/tab_3_3_erros_padrao_grafo.tex",
+     "justificativa": "nenhum programa antigo grava esta tabela"
+    }
+   ]
+  },
+  {
+   "id": "PRG3-06",
+   "nome": "conferencias_numericas",
+   "finalidade": "números determinísticos (ou de sorteio simples) do texto corrido que nenhum programa antigo grava: N* e amostra da diferença de médias (Subseção 3.2.1), conferência numérica das Proposições 3.2.1 e 3.2.2, erro da aproximação (3.13), sensibilidade à linha de base, variância com frações sorteadas, solução relaxada (3.16)/(B.6), folga da calibração e custos com z_0,98, exemplos das Seções 3.4 e 3.5 (equações 3.20, 3.21, 3.22, 3.25)",
+   "origem": "inferido_do_texto",
+   "codigo": null,
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4446",
+    "contexto/dissertacao_AnaOvidio.md:4474",
+    "contexto/dissertacao_AnaOvidio.md:4500",
+    "contexto/dissertacao_AnaOvidio.md:4518",
+    "contexto/dissertacao_AnaOvidio.md:4594",
+    "contexto/dissertacao_AnaOvidio.md:4696",
+    "contexto/dissertacao_AnaOvidio.md:4760",
+    "contexto/dissertacao_AnaOvidio.md:4778",
+    "contexto/dissertacao_AnaOvidio.md:4808",
+    "contexto/dissertacao_AnaOvidio.md:4860",
+    "contexto/dissertacao_AnaOvidio.md:4928",
+    "fluxo/parte3/APROVACAO.md:23"
+   ],
+   "depende_de": [
+    "PRG3-01",
+    "PRG3-02"
+   ],
+   "nao_determinado_pelo_texto": [
+    {
+     "item": "valores de pi e das variâncias dos estados na conferência da equação (3.8)",
+     "escolha": "pi em {0,3; 0,5; 0,7} e desvios da linha de base multiplicados por {0,5; 1; 3}, com n = 254 e T = 28; critério: diferença relativa menor que 1e-6",
+     "justificativa": "a linha 4446 diz apenas 'diferentes valores de pi e das variâncias dos estados' e 'seis casas decimais'; com o código antigo essas nove combinações diferem da fórmula em menos de 3e-10 relativos"
+    },
+    {
+     "item": "critério de 'difere de 1 na sexta casa decimal' para a razão entre a variância e o piso",
+     "escolha": "|razão - 1| < 5e-6, com n = 10^9 e T em {14, 28, 56} (valores do texto)",
+     "justificativa": "a linha 4500 fixa n e as durações, não a tolerância; o código antigo dá 1,0000011; 1,0000008; 1,0000006"
+    },
+    {
+     "item": "grade em que a aproximação (3.13) é comparada com a recursão",
+     "escolha": "T em {28, 56, 84, 112} e n em {100, 254, 300, 684}; medida: 1 - V_assintotica / V_exata",
+     "justificativa": "a linha 4518 dá os extremos (28 a 112 períodos, n de 100 a 684) e o resultado (3% a 17%), não os pontos; nessa grade o código antigo dá de 3,3% a 17,3%"
+    },
+    {
+     "item": "desenhos em que os desvios da linha de base são divididos e multiplicados por 2",
+     "escolha": "(254; 28) e os seis desenhos viáveis da fronteira de efeito variável da Tabela 3.2; medida: variação relativa de V do efeito de longo prazo",
+     "justificativa": "a linha 4518 diz 'nos exemplos do capítulo' e 'até 1%'; nesses desenhos o código antigo dá variação máxima de 1,0% em (254; 28)"
+    },
+    {
+     "item": "número de sorteios e semente da variância com frações sorteadas",
+     "escolha": "1.000 sorteios de n_1t ~ Binomial(254; 1/2) em 28 períodos, numpy.random.default_rng(numpy.random.SeedSequence(20261210)); H_t = sigma_eps^2 diag(1/n_0t, 1/n_1t) na recursão; relatam-se mínimo, média e máximo do acréscimo relativo à equação (3.8)",
+     "justificativa": "a linha 4474 dá só o desenho (n = 254, T = 28) e o intervalo 0,1% a 0,5%; a semente 20261210 continua a série 20261207 a 20261209 do código antigo e não é usada por ele; por depender de sorteio, a comparação com o texto é por faixa (acréscimo médio perto de 1/n = 0,39%), não número a número; a autora informou que estes números foram produzidos fora do repositório e pediu código em Python para replicá-los (fluxo/parte3/APROVACAO.md:23), sem informar sorteios nem semente: continuam sendo escolha"
+    },
+    {
+     "item": "valor da dispersão s_b^2 usado na amostra da diferença de médias (10.842) e na razão 1,53",
+     "escolha": "o valor simulado não arredondado, lido de resultados/parte3_simulacao.json (parametros.s2_base = 1,2033 com a semente do código antigo)",
+     "justificativa": "com 1,20 arredondado a conta dá 10.831; com o valor simulado dá 10.842, o número da linha 4474"
+    },
+    {
+     "item": "valor de kappa do candidato mais fino nas contas da Seção 3.5",
+     "escolha": "a fração exata 4/9 = (5 - 1)/(10 - 1), dada pela expressão da linha 4880 e pelo código antigo, impressa como 0,44; o programa grava também, só para registro, a mesma conta com 0,44 literal",
+     "justificativa": "a autora respondeu 'mantem o kappa como no texto' (fluxo/parte3/APROVACAO.md:21). O texto dá kappa por expressão, (m_cand - 1)/(m - 1) com m = 10 e m_cand = 5 (linha 4880), e imprime 0,44 (linhas 4860 e 4880). Com 4/9 a equação (3.25) dá 44,70 e 16,93, isto é, os 45 e 17 períodos da linha 4860, e os poderes planejados 0,877; 0,484; 0,835 das linhas 4954 e 4960; com 0,44 literal daria 45,61 e 17,03 (46 e 18 períodos) e 0,875; 0,477; 0,827. O código antigo usa (5 - 1)/(M_REG - 1) em legado/parte3/parte3_simulacao.py:201 e min(1, (m - 1)/(M_REG - 1)) em legado/parte3/parte3_restricoes.py:193. Como o valor literal contraria números impressos e o código antigo, a leitura fica pendente de confirmação (lacuna L3-M-005)"
+    },
+    {
+     "item": "como são obtidos os custos com o mesmo valor crítico z_0,98 em T = 42 e T = 49",
+     "escolha": "n_minimo(T, 0,10, 20, 5000, 0,05, 0,82, 2, crit=norm.ppf(0,98), efeito variável) e J = n T + 200 T",
+     "justificativa": "a linha 4928 dá só os resultados (23.520 e 23.324); com poder-alvo interno 0,82 (linha 4696) o código antigo devolve n = 360 e n = 276, que dão exatamente esses custos"
+    },
+    {
+     "item": "arredondamento para cima das durações e dos períodos",
+     "escolha": "teto do valor real e, em seguida, menor múltiplo de 7 maior ou igual",
+     "justificativa": "o texto imprime pares como '18 períodos ... T = 21' (linha 4808) e '45 períodos, ou 49 em semanas inteiras' (linha 4860) sem enunciar a regra"
+    },
+    {
+     "item": "saída do programa",
+     "escolha": "resultados/parte3_conferencias.json, um registro por número com valor calculado, valor impresso no texto, linha do texto e tolerância",
+     "justificativa": "nenhum programa antigo grava estes números"
+    }
+   ]
+  },
+  {
+   "id": "PRG3-07",
+   "nome": "resumos_da_simulacao",
+   "finalidade": "números do texto corrido da Seção 3.6 que resumem os arquivos de resultados: taxas condicionais ao sigma_xi estimado abaixo de 0,005, faixas de convergência, médias de phi estimado, faixas e médias das duas fronteiras, contagem dos poderes planejados dentro do intervalo de 95%",
+   "origem": "inferido_do_texto",
+   "codigo": null,
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4928",
+    "contexto/dissertacao_AnaOvidio.md:4982"
+   ],
+   "depende_de": [
+    "PRG3-02",
+    "PRG3-03",
+    "PRG3-04"
+   ],
+   "nao_determinado_pelo_texto": [
+    {
+     "item": "como se obtêm as taxas de rejeição sem efeito dentro e fora das réplicas com sigma_xi estimado abaixo de 0,005 (0,28 e 0,31; 0,09 e 0,11)",
+     "escolha": "dentro: taxa(m3_var_emv_e_sigxi_nulo) / taxa(emv_sigxi_nulo); fora: [taxa(m3_var_emv) - taxa(m3_var_emv_e_sigxi_nulo)] / [1 - taxa(emv_sigxi_nulo)], nos cenários var_flut_H0_emv e var_novid_H0_emv",
+     "justificativa": "a linha 4982 dá as taxas condicionais; o código antigo grava só a taxa conjunta e as marginais (legado/parte3/parte3_simulacao.py:128-129) e nenhuma função faz a divisão"
+    },
+    {
+     "item": "cenários de que saem a convergência (98,6% a 99,5%), as frações de sigma_xi abaixo de 0,005 (36% e 43%) e as médias de phi (0,35 e 0,56)",
+     "escolha": "o programa grava cada diagnóstico separadamente nos quatro cenários *_emv (sem e com novidade, sem e com efeito). Valor principal comparado com o texto: convergência pelo mínimo e pelo máximo de emv_convergiu nos quatro cenários; frações de sigma_xi abaixo de 0,005 e médias de phi nos cenários sem efeito var_flut_H0_emv e var_novid_H0_emv. As variantes (só com efeito; sem e com efeito reunidas) ficam no mesmo arquivo, e o relatório diz qual delas reproduz os números da linha 4982",
+     "justificativa": "a linha 4982 não diz se as réplicas são as sem efeito, as com efeito ou ambas; o trecho trata do erro tipo I, o que sugere as sem efeito. A autora respondeu 'nao sei responder' (fluxo/parte3/APROVACAO.md:24), de modo que a lacuna L3-M-008 continua aberta e só a execução completa permite decidir; gravar as três variantes evita escolher em nome dela"
+    },
+    {
+     "item": "resumos das duas fronteiras (erro tipo I entre 0,047 e 0,055, poder entre 0,797 e 0,808, média 0,052, três de 14 intervalos acima de 0,05, valor crítico médio 2,07, limites entre 0,039 e 0,048 e entre 0,812 e 0,824)",
+     "escolha": "sobre os 14 pontos viáveis de fronteira.constante e fronteira.variavel de parte3_restricoes.json: mínimo, máximo e média de erro_inicial e de poder_inicial; contagem de erro_inicial - 1,96 ep > 0,05; média de c; mínimo e máximo de erro_ls e de poder_li",
+     "justificativa": "a linha 4928 dá os resumos e não a conta; os campos são os gravados por dimensiona_restrito (legado/parte3/parte3_restricoes.py:241-255)"
+    },
+    {
+     "item": "quais são os doze poderes planejados e o critério de pertencer ao intervalo",
+     "escolha": "as doze linhas da Tabela 3.6 com poder planejado, excluídas as duas de hiperparâmetros estimados; pertence se |planejado - taxa| <= 1,96 ep",
+     "justificativa": "a linha 4982 diz 'doze valores ... com hiperparâmetros conhecidos' e 'intervalo de 95% da taxa simulada'; com os números impressos na Tabela 3.6 esse critério dá dez dentro e as duas exceções citadas"
+    },
+    {
+     "item": "estimativa média do efeito global do candidato mais fino (0,144)",
+     "escolha": "média de est_global_m5 no cenário grafo_H1",
+     "justificativa": "a linha 4982 fala em 'metade do efeito é direta' e 21 períodos, que é o cenário grafo_H1 do código antigo (legado/parte3/parte3_simulacao.py:229)"
+    },
+    {
+     "item": "saída do programa",
+     "escolha": "resultados/parte3_resumos.json, com o valor calculado, o impresso no texto e a linha",
+     "justificativa": "nenhum programa antigo grava estes resumos"
+    }
+   ]
+  },
+  {
+   "id": "PRG3-08",
+   "nome": "fluxogramas",
+   "finalidade": "redesenha em Python os dois fluxogramas do capítulo: Figura 3.1 (procedimento de dimensionamento em sete passos) e Figura 3.5 (algoritmo com restrições verificadas por simulação, para uma duração T). Não há cálculo: o programa existe porque a autora informou que as figuras foram feitas fora do repositório e pediu código que as replique",
+   "origem": "inferido_do_texto",
+   "codigo": null,
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4296",
+    "contexto/dissertacao_AnaOvidio.md:4266",
+    "contexto/dissertacao_AnaOvidio.md:4694",
+    "contexto/dissertacao_AnaOvidio.md:4656",
+    "contexto/dissertacao_AnaOvidio.md:4650",
+    "contexto/dissertacao_AnaOvidio.md:4654",
+    "fluxo/parte3/APROVACAO.md:17"
+   ],
+   "depende_de": [
+    "PRG3-04"
+   ],
+   "nao_determinado_pelo_texto": [
+    {
+     "item": "biblioteca de desenho",
+     "escolha": "Matplotlib (caixas com matplotlib.patches.FancyBboxPatch, losangos com Polygon, setas com annotate), sem dependência nova",
+     "justificativa": "a linha 4892 diz que as figuras do capítulo foram feitas com Matplotlib 3.11; a autora pediu 'um código em py' (fluxo/parte3/APROVACAO.md:17) sem indicar ferramenta"
+    },
+    {
+     "item": "geometria: posição, tamanho e forma das caixas, traçado das setas, fonte",
+     "escolha": "Figura 3.1: sete caixas retangulares numeradas em fila, na ordem 1 a 7, largura da página (6,5 pol); Figura 3.5: coluna vertical com as caixas Entradas, a), b), c), d), dois losangos de decisão e as caixas de saída; estilo() e tamanhos de fonte do código antigo (legado/parte3/parte3_figuras.py:24-30)",
+     "justificativa": "o arquivo de contexto traz só os textos das caixas e a legenda (linhas 4266-4296 e 4656-4694), não a imagem; a disposição original é desconhecida (lacuna L3-M-010)"
+    },
+    {
+     "item": "textos das caixas e dos rótulos",
+     "escolha": "exatamente os das linhas 4266-4294 (Figura 3.1) e 4656-4692 (Figura 3.5), com os símbolos em notação matemática do Matplotlib, guardados em um arquivo de configuração; 'ltro' e 'ver- ica' são lidos como 'filtro' e 'verifica'",
+     "justificativa": "a exportação perdeu a ligadura 'fi' nas linhas 4272 e 4288 e separou índices das letras (linhas 4664-4670)"
+    },
+    {
+     "item": "ligações da Figura 3.1",
+     "escolha": "setas 1→2→3→4→5→6→7; rótulo 'aceito' na seta 6→7; rótulo 'não aceito: aumenta n ou T' em uma seta que sai do passo 6 e volta ao passo 6; a nota 'Com interferência: alvo passa ao efeito global; grafo conhecido ou candidato' fica em caixa tracejada ao lado, sem seta",
+     "justificativa": "o texto dá os rótulos (linhas 4292-4294) e não de onde para onde vão; a linha 4654 diz que, aumentado n, 'a verificação é repetida', o que sustenta o retorno ao passo 6; a que passo a nota de interferência se liga não está dito"
+    },
+    {
+     "item": "ligações da Figura 3.5",
+     "escolha": "Entradas→a)→b)→c)→d)→decisão do erro tipo I; 'sim'→decisão do poder; 'sim'→'Desenho aceito na duração T'→'Repete-se para cada T'; 'não' da primeira decisão, com o rótulo 'recalibra', volta a b); 'não' da segunda decisão→'Aumenta n (ou T, se n é fixo)', de onde sai 'repete a verificação' para d) e 'se n > nmax ou após oito verificações' para 'Duração T inviável'",
+     "justificativa": "as ligações são deduzidas das etapas descritas nas linhas 4650 e 4654 e da ordem dos rótulos nas linhas 4668-4692; depois da recalibração o código antigo refaz a atualização de n (legado/parte3/parte3_restricoes.py:238-247), por isso o retorno é a b) e não a d)"
+    },
+    {
+     "item": "cores",
+     "escolha": "Figura 3.5: a) e c) em lilás e b) e d) em laranja, com preenchimento claro das cores ROXO e LARANJA do código antigo (legado/parte3/parte3_figuras.py:19); entradas, decisões, 'Aumenta n' e saídas em cinza neutro. Figura 3.1: todas as caixas neutras",
+     "justificativa": "a legenda diz só que as etapas em lilás usam as expressões analíticas e as em laranja, a simulação (linha 4694); a) e c) citam as expressões analíticas e b) e d) citam réplicas (linhas 4658-4664); os tons e a cor das demais caixas não estão no texto, e a legenda da Figura 3.1 (linha 4296) não fala em cor"
+    },
+    {
+     "item": "arquivos de saída",
+     "escolha": "figuras/fig_3_1_procedimento.pdf e figuras/fig_3_5_algoritmo.pdf, com savefig como nas demais figuras",
+     "justificativa": "nenhum programa antigo grava estas figuras; o padrão fig_3_*.pdf é o de legado/parte3/parte3_figuras.py:428"
+    },
+    {
+     "item": "critério de conferência",
+     "escolha": "teste automático: todo texto das linhas 4266-4294 e 4656-4692 aparece uma vez na figura, e as cores de a) a d) são as da legenda; a semelhança com a figura impressa é conferida visualmente pela autora",
+     "justificativa": "não há imagem de referência no contexto nem número a comparar"
+    }
+   ]
+  }
+ ],
+ "artefatos": [
+  {
+   "id": "A3-001",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4296,
+    "numero": "3.1"
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4296",
+    "contexto/dissertacao_AnaOvidio.md:4266",
+    "fluxo/parte3/APROVACAO.md:17"
+   ],
+   "nota": "fluxograma sem cálculo; passa a ter programa por pedido da autora (resposta à L3-M-001)"
+  },
+  {
+   "id": "A3-002",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4366,
+    "numero": "3.2"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_poder_mde"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-003",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4568,
+    "numero": "3.3"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_variancia"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-004",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4616,
+    "numero": "3.4"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_fronteira"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-005",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4694,
+    "numero": "3.5"
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4694",
+    "contexto/dissertacao_AnaOvidio.md:4656",
+    "contexto/dissertacao_AnaOvidio.md:4650",
+    "contexto/dissertacao_AnaOvidio.md:4654",
+    "fluxo/parte3/APROVACAO.md:17"
+   ],
+   "nota": "fluxograma sem cálculo; passa a ter programa por pedido da autora (resposta à L3-M-001)"
+  },
+  {
+   "id": "A3-006",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4822,
+    "numero": "3.6"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_grafo_conhecido"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-007",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4868,
+    "numero": "3.7"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_grafo_candidato"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-008",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4926,
+    "numero": "3.8"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_restricoes"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-009",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4976,
+    "numero": "3.9"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_simulacao"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-010",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4298,
+    "numero": "3.1"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "lista as entradas do dimensionamento com símbolo, significado e origem (linha 4300); só texto. A resposta da autora à L3-M-001 trata de figuras (fluxo/parte3/APROVACAO.md:17), não desta tabela"
+  },
+  {
+   "id": "A3-011",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4596,
+    "numero": "3.2"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "tabelas"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-012",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4794,
+    "numero": "3.3"
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-05",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4794",
+    "contexto/dissertacao_AnaOvidio.md:4798"
+   ]
+  },
+  {
+   "id": "A3-013",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4894,
+    "numero": "3.4"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "tabelas_restricoes"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-014",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4900,
+    "numero": "3.5"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "tabelas_restricoes"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-015",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4934,
+    "numero": "3.6"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "tabelas"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-016",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4534
+   },
+   "descricao": "dispersão da linha de base s_b^2 = 1,20: média da variância de mu_t + gama_t em 4.000 trajetórias de 28 períodos",
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_simulacao.py",
+    "funcao": "main"
+   },
+   "programa": "PRG3-02"
+  },
+  {
+   "id": "A3-017",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4570
+   },
+   "descricao": "plano das fórmulas: n = 254 e n = 684 em 28 períodos; poder de 0,56 do desenho constante sob efeito variável",
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_simulacao.py",
+    "funcao": "main"
+   },
+   "programa": "PRG3-02"
+  },
+  {
+   "id": "A3-018",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4880
+   },
+   "descricao": "poderes planejados com grafo candidato em 21 períodos (0,88; 0,86; 0,58; 0,48) e duração de pior caso de 49 períodos",
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "previsoes"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-019",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4982
+   },
+   "descricao": "diagnósticos da máxima verossimilhança gravados por réplica (convergência, sigma_xi abaixo de 0,005, phi estimado) e estimativa média do efeito global (0,144)",
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_simulacao.py",
+    "funcao": "replica_sem_grafo"
+   },
+   "programa": "PRG3-02"
+  },
+  {
+   "id": "A3-020",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4474
+   },
+   "descricao": "N* = 7.064, amostra da diferença de médias 10.842 e razão 1,53",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4474",
+    "contexto/dissertacao_AnaOvidio.md:4472"
+   ]
+  },
+  {
+   "id": "A3-021",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4474
+   },
+   "descricao": "variância com frações sorteadas entre 0,1% e 0,5% acima da equação (3.8), com n = 254 e T = 28",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4474"
+   ]
+  },
+  {
+   "id": "A3-022",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4446
+   },
+   "descricao": "a recursão reproduz a equação (3.8) com seis casas decimais",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4446"
+   ]
+  },
+  {
+   "id": "A3-023",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4500
+   },
+   "descricao": "razão entre a variância e o piso com n = 10^9, T = 14, 28 e 56",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4500"
+   ]
+  },
+  {
+   "id": "A3-024",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4518
+   },
+   "descricao": "a aproximação (3.13) subestima a variância entre 3% e 17%; sensibilidade de até 1% aos choques da linha de base",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4518"
+   ]
+  },
+  {
+   "id": "A3-025",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4594
+   },
+   "descricao": "solução relaxada n = 318 e T = 36,2; bisseção em 13 ou 14 avaliações",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4594"
+   ]
+  },
+  {
+   "id": "A3-026",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4696
+   },
+   "descricao": "folga da calibração: c = 2,05, soma dos quantis 2,97, acréscimo de cerca de 12%",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4696"
+   ]
+  },
+  {
+   "id": "A3-027",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4778
+   },
+   "descricao": "exemplos da Seção 3.4: média harmônica 3,6; N* = 1.766; 17.660 unidades-período; 18 e 9 períodos; T = 21",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4760",
+    "contexto/dissertacao_AnaOvidio.md:4778",
+    "contexto/dissertacao_AnaOvidio.md:4808"
+   ]
+  },
+  {
+   "id": "A3-028",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4860
+   },
+   "descricao": "exemplos da Seção 3.5: f_min = 0,44 e 0,72; 45 e 17 períodos (49 e 21 em semanas inteiras)",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4860"
+   ]
+  },
+  {
+   "id": "A3-029",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4928
+   },
+   "descricao": "custos com o mesmo valor crítico z_0,98: J = 23.520 em T = 42 e J = 23.324 em T = 49",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-06",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4928"
+   ]
+  },
+  {
+   "id": "A3-030",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4928
+   },
+   "descricao": "resumos das duas fronteiras: faixas e médias do erro tipo I, do poder, de c e dos limites da equação (3.17)",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-07",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4928"
+   ]
+  },
+  {
+   "id": "A3-031",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4982
+   },
+   "descricao": "taxas de rejeição condicionais ao sigma_xi estimado (0,28 e 0,31; 0,09 e 0,11) e dez de doze poderes planejados no intervalo",
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-07",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4982"
+   ]
+  }
+ ],
+ "equacoes": [
+  {
+   "numero": "3.1",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4312",
+   "descricao": "estatística Z = estimativa do alvo / raiz da variância filtrada do alvo",
+   "programa": "PRG3-02",
+   "implementada_em": "legado/parte3/parte3_simulacao.py:80"
+  },
+  {
+   "numero": "3.2",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4316",
+   "descricao": "regra de rejeição |Z| > valor crítico (z_{1-alfa/2} ou c calibrado)",
+   "programa": "PRG3-03",
+   "implementada_em": "legado/parte3/parte3_restricoes.py:224"
+  },
+  {
+   "numero": "3.3",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4336",
+   "descricao": "poder do teste z bilateral em função do efeito padronizado theta e do valor crítico",
+   "programa": "PRG3-01",
+   "implementada_em": "legado/parte3/parte3_dimensiona.py:38"
+  },
+  {
+   "numero": "3.4",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4346",
+   "descricao": "soma dos quantis q = z_{1-alfa/2} + z_{1-beta} e MDE = q raiz(V)",
+   "programa": "PRG3-01",
+   "implementada_em": "legado/parte3/parte3_dimensiona.py:29"
+  },
+  {
+   "numero": "3.5",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4376",
+   "descricao": "total de unidades da diferença de médias, com a variância total (pontos da Figura 3.3a)",
+   "programa": "PRG3-04",
+   "implementada_em": "legado/parte3/parte3_figuras.py:77"
+  },
+  {
+   "numero": "3.6",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4402",
+   "descricao": "modelo da métrica; observações do filtro são as médias dos dois grupos, H_t = sigma_eps^2 diag(1/n_0t, 1/n_1t)",
+   "programa": "PRG3-01",
+   "implementada_em": "legado/parte3/parte3_dimensiona.py:102"
+  },
+  {
+   "numero": "3.7",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4414",
+   "descricao": "V(n,T) = l' P_{T|T} l pela recursão de covariância e Poder(n,T)",
+   "programa": "PRG3-01",
+   "implementada_em": "legado/parte3/parte3_dimensiona.py:121"
+  },
+  {
+   "numero": "3.8",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4438",
+   "descricao": "variância do efeito constante em forma fechada: sigma_eps^2 / [pi (1-pi) N]",
+   "programa": "PRG3-04",
+   "implementada_em": "legado/parte3/parte3_figuras.py:215"
+  },
+  {
+   "numero": "3.9",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4454",
+   "descricao": "total de unidades N* do efeito constante",
+   "programa": "PRG3-04",
+   "implementada_em": "legado/parte3/parte3_figuras.py:77"
+  },
+  {
+   "numero": "3.10",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4492",
+   "descricao": "transição do efeito variável: tau_{t+1} = tau_bar + phi (tau_t - tau_bar) + xi_t",
+   "programa": "PRG3-01",
+   "implementada_em": "legado/parte3/parte3_dimensiona.py:65"
+  },
+  {
+   "numero": "3.11",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4498",
+   "descricao": "piso da variância do efeito de longo prazo; piso do MDE na Figura 3.3b",
+   "programa": "PRG3-04",
+   "implementada_em": "legado/parte3/parte3_figuras.py:88"
+  },
+  {
+   "numero": "3.12",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4504",
+   "descricao": "duração mínima T - 1 > q^2 sigma_xi^2 / [(1-phi)^2 delta^2] (teste de inviabilidade)",
+   "programa": "PRG3-06"
+  },
+  {
+   "numero": "3.13",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4516",
+   "descricao": "variância assintótica (A + B/n)/T, usada só para conferir",
+   "programa": "PRG3-06"
+  },
+  {
+   "numero": "3.14",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4576",
+   "descricao": "custo J = c_u n T + c_d T",
+   "programa": "PRG3-01",
+   "implementada_em": "legado/parte3/parte3_dimensiona.py:165"
+  },
+  {
+   "numero": "3.15",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4580",
+   "descricao": "problema de dimensionamento: enumeração em T e bisseção em n",
+   "programa": "PRG3-01",
+   "implementada_em": "legado/parte3/parte3_dimensiona.py:147"
+  },
+  {
+   "numero": "3.16",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4592",
+   "descricao": "n da solução relaxada (KKT)",
+   "programa": "PRG3-06"
+  },
+  {
+   "numero": "3.17",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4636",
+   "descricao": "limites de 95% das taxas simuladas de erro tipo I e de poder",
+   "programa": "PRG3-03",
+   "implementada_em": "legado/parte3/parte3_restricoes.py:250"
+  },
+  {
+   "numero": "3.18",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4648",
+   "descricao": "problema com restrições simuladas: calibração, atualização e verificação",
+   "programa": "PRG3-03",
+   "implementada_em": "legado/parte3/parte3_restricoes.py:229"
+  },
+  {
+   "numero": "3.19",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4716",
+   "descricao": "variância planejada do efeito global: alvo tau_D + tau_V em P_{T|T}, com X'X substituída pela esperança",
+   "programa": "PRG3-01",
+   "implementada_em": "legado/parte3/parte3_dimensiona.py:103"
+  },
+  {
+   "numero": "3.20",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4754",
+   "descricao": "média harmônica do número efetivo de vizinhos (exemplo 3,6)",
+   "programa": "PRG3-06"
+  },
+  {
+   "numero": "3.21",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4776",
+   "descricao": "total de unidades-período com grafo: N* (1 + N_ef)",
+   "programa": "PRG3-06"
+  },
+  {
+   "numero": "3.22",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4806",
+   "descricao": "duração mínima com r regiões; forma fechada 4 sigma^2/(r T) usada no desenho com grafo",
+   "programa": "PRG3-03",
+   "implementada_em": "legado/parte3/parte3_restricoes.py:196"
+  },
+  {
+   "numero": "3.23",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4836",
+   "descricao": "efeito padronizado com grafo candidato: delta [1 - rho (1 - kappa)] / raiz(V_G)",
+   "programa": "PRG3-04",
+   "implementada_em": "legado/parte3/parte3_figuras.py:220"
+  },
+  {
+   "numero": "3.25",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4854",
+   "descricao": "duração no pior caso: efeito f_min delta no lugar de delta",
+   "programa": "PRG3-01",
+   "implementada_em": "legado/parte3/parte3_dimensiona.py:154"
+  },
+  {
+   "numero": "B.1",
+   "origem": "contexto/dissertacao_AnaOvidio.md:5806",
+   "descricao": "contraste e média do período, independentes (base do teste da Proposição 3.2.1)",
+   "programa": "PRG3-06"
+  },
+  {
+   "numero": "B.6",
+   "origem": "contexto/dissertacao_AnaOvidio.md:5988",
+   "descricao": "solução relaxada T, N e n (valores 36,2 e 318)",
+   "programa": "PRG3-06"
+  }
+ ],
+ "parametros": [
+  {
+   "nome": "SIGMA",
+   "valor": 1.5,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:20",
+   "confere": true
+  },
+  {
+   "nome": "SIG_BASE",
+   "valor": [
+    0.1,
+    0.005,
+    0.05
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:21",
+   "confere": true
+  },
+  {
+   "nome": "MU1",
+   "valor": 10.0,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:22",
+   "confere": true
+  },
+  {
+   "nome": "NU1",
+   "valor": 0.03,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:22",
+   "confere": true
+  },
+  {
+   "nome": "SAZ",
+   "valor": [
+    -0.8,
+    -1.2,
+    -1.0,
+    -0.4,
+    0.4,
+    1.4,
+    1.6
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:23",
+   "confere": true
+  },
+  {
+   "nome": "DELTA",
+   "valor": 0.1,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4596",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:24",
+   "confere": true
+  },
+  {
+   "nome": "ALFA",
+   "valor": 0.05,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4300",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:24",
+   "confere": true
+  },
+  {
+   "nome": "PODER",
+   "valor": 0.8,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4300",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:24",
+   "confere": true
+  },
+  {
+   "nome": "PHI",
+   "valor": 0.7,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:25",
+   "confere": true
+  },
+  {
+   "nome": "SIG_XI",
+   "valor": 0.04,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:25",
+   "confere": true
+  },
+  {
+   "nome": "D0",
+   "valor": 0.3,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:25",
+   "confere": true,
+   "nota": "desvio inicial do cenário de novidade: tau_1 = tau_bar + 0,30"
+  },
+  {
+   "nome": "PI",
+   "valor": 0.5,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:108",
+   "confere": true,
+   "nota": "no código a fração 1/2 está escrita nos sorteios (binomial e inteiros 0/1)"
+  },
+  {
+   "nome": "R_REG",
+   "valor": 100,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:26",
+   "confere": true
+  },
+  {
+   "nome": "M_REG",
+   "valor": 10,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:26",
+   "confere": true
+  },
+  {
+   "nome": "TAU_D",
+   "valor": 0.1,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:27",
+   "confere": true,
+   "nota": "efeito global de 0,20 dividido igualmente"
+  },
+  {
+   "nome": "TAU_V",
+   "valor": 0.1,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:27",
+   "confere": true
+  },
+  {
+   "nome": "candidatos",
+   "valor": [
+    5,
+    10,
+    20
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4888",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:227",
+   "confere": true
+  },
+  {
+   "nome": "Z_CRIT",
+   "valor": 1.959964,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4316",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:28",
+   "confere": true,
+   "nota": "o texto usa z_{1-alfa/2} (1,96 impresso); o código fixa o quantil truncado em seis casas, ver divergência D2"
+  },
+  {
+   "nome": "S",
+   "valor": 7,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4582",
+   "origem_codigo": "legado/parte3/parte3_dimensiona.py:22",
+   "confere": true
+  },
+  {
+   "nome": "TS",
+   "valor": [
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4600",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:31",
+   "confere": true,
+   "nota": "o texto define a grade {s, 2s, ...} (linha 4582) e as tabelas vão de 7 a 56"
+  },
+  {
+   "nome": "N_MIN",
+   "valor": 20,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4586",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:29",
+   "confere": true
+  },
+  {
+   "nome": "N_MAX",
+   "valor": 5000,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4586",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:29",
+   "confere": true
+  },
+  {
+   "nome": "PASSO",
+   "valor": 2,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4586",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:29",
+   "confere": true
+  },
+  {
+   "nome": "C_U",
+   "valor": 1.0,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4594",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:30",
+   "confere": true
+  },
+  {
+   "nome": "C_D",
+   "valor": 200.0,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4594",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:30",
+   "confere": true,
+   "nota": "repetido como C_DIA em legado/parte3/parte3_figuras.py:21"
+  },
+  {
+   "nome": "R (réplicas por amostra)",
+   "valor": 10000,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:268",
+   "confere": true
+  },
+  {
+   "nome": "alfa_c",
+   "valor": 0.04,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:166",
+   "confere": true
+  },
+  {
+   "nome": "poder_c",
+   "valor": 0.82,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:166",
+   "confere": true
+  },
+  {
+   "nome": "max_verificacoes",
+   "valor": 8,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4654",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:229",
+   "confere": true
+  },
+  {
+   "nome": "reps_emv_cal",
+   "valor": 2000,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:269",
+   "confere": true
+  },
+  {
+   "nome": "reps_emv",
+   "valor": 1000,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:270",
+   "confere": true
+  },
+  {
+   "nome": "max_verificacoes_emv",
+   "valor": 4,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:303",
+   "confere": true
+  },
+  {
+   "nome": "alfa_c_emv",
+   "valor": 0.025,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:278",
+   "confere": true
+  },
+  {
+   "nome": "poder_c_emv",
+   "valor": 0.86,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:278",
+   "confere": true
+  },
+  {
+   "nome": "duracoes_emv",
+   "valor": [
+    28,
+    42,
+    56
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4888",
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:301",
+   "confere": true
+  },
+  {
+   "nome": "reps (comparação, sem grafo)",
+   "valor": 10000,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:181",
+   "confere": true
+  },
+  {
+   "nome": "reps_emv (comparação)",
+   "valor": 800,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:182",
+   "confere": true
+  },
+  {
+   "nome": "reps_grafo (comparação)",
+   "valor": 4000,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:183",
+   "confere": true
+  },
+  {
+   "nome": "emv_partida",
+   "valor": [
+    0.05,
+    0.01,
+    0.1,
+    0.5,
+    0.02
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4888",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:90",
+   "confere": true,
+   "nota": "ordem: sigma_eta, sigma_zeta, sigma_omega, phi, sigma_xi"
+  },
+  {
+   "nome": "emv_limites_log_desvios",
+   "valor": [
+    -9,
+    1
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4888",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:91",
+   "confere": true,
+   "nota": "desvios entre e^-9 e e"
+  },
+  {
+   "nome": "emv_limites_phi",
+   "valor": [
+    0.02,
+    0.98
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4888",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:91",
+   "confere": true,
+   "nota": "o código limita logit(phi) a [-4, 4], isto é, phi entre 0,0180 e 0,9820; o texto arredonda, ver divergência D3"
+  },
+  {
+   "nome": "emv_queima",
+   "valor": 8,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4888",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:95",
+   "confere": true
+  },
+  {
+   "nome": "emv_passo_gradiente",
+   "valor": 0.0001,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4888",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:97",
+   "confere": true
+  },
+  {
+   "nome": "limiar_sigxi_nulo",
+   "valor": 0.005,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4982",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:128",
+   "confere": true
+  },
+  {
+   "nome": "s2_base_trajetorias",
+   "valor": 4000,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4888",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:234",
+   "confere": true
+  },
+  {
+   "nome": "s2_base_periodos",
+   "valor": 28,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4888",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:234",
+   "confere": true,
+   "nota": "divisor da variância: 28 (numpy var), mantido por reproduzir 1,20; 10.842; 1,53 e 0,621 impressos (linhas 4474, 4532 e 4934); resposta à L3-M-006 em fluxo/parte3/APROVACAO.md:22"
+  },
+  {
+   "nome": "fig_3_6_regioes",
+   "valor": [
+    50,
+    100,
+    200
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4820",
+   "origem_codigo": "legado/parte3/parte3_figuras.py:178",
+   "confere": true
+  },
+  {
+   "nome": "fig_3_7_rho_max",
+   "valor": [
+    1.0,
+    0.5
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4866",
+   "origem_codigo": "legado/parte3/parte3_figuras.py:194",
+   "confere": true
+  },
+  {
+   "nome": "fig_3_3_duracoes",
+   "valor": [
+    14,
+    28,
+    56
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4534",
+   "origem_codigo": "legado/parte3/parte3_figuras.py:85",
+   "confere": true
+  },
+  {
+   "nome": "fig_3_3_N",
+   "valor": [
+    1000,
+    100000
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4520",
+   "origem_codigo": "legado/parte3/parte3_figuras.py:72",
+   "confere": true
+  },
+  {
+   "nome": "fig_3_3_n",
+   "valor": [
+    100,
+    20000
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4538",
+   "origem_codigo": "legado/parte3/parte3_figuras.py:84",
+   "confere": true,
+   "nota": "o código vai até 10^4,3 = 19.953"
+  },
+  {
+   "nome": "DIFUSA",
+   "valor": 10000000.0,
+   "origem_texto": null,
+   "origem_codigo": "legado/parte3/parte3_dimensiona.py:23",
+   "confere": null,
+   "nota": "o texto diz 'inicialização difusa' (linha 4420) sem dar a variância que a aproxima"
+  },
+  {
+   "nome": "difusa_emv",
+   "valor": 10000.0,
+   "origem_texto": null,
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:95",
+   "confere": null,
+   "nota": "variância inicial dentro da verossimilhança"
+  },
+  {
+   "nome": "semente_simulacao",
+   "valor": 20261207,
+   "origem_texto": null,
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:211",
+   "confere": null,
+   "nota": "o texto diz que as sementes acompanham a dissertação (linha 4892) e não as lista"
+  },
+  {
+   "nome": "semente_restricoes",
+   "valor": 20261208,
+   "origem_texto": null,
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:277",
+   "confere": null
+  },
+  {
+   "nome": "semente_restricoes_emv",
+   "valor": 20261209,
+   "origem_texto": null,
+   "origem_codigo": "legado/parte3/parte3_restricoes.py:300",
+   "confere": null
+  },
+  {
+   "nome": "semente_s2_base",
+   "valor": 7,
+   "origem_texto": null,
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:233",
+   "confere": null
+  },
+  {
+   "nome": "fig_3_7_kappa_min",
+   "valor": [
+    0.3,
+    1.0
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4862",
+   "origem_codigo": "legado/parte3/parte3_figuras.py:193",
+   "confere": true,
+   "nota": "faixa lida dos rótulos do eixo no texto exportado"
+  },
+  {
+   "nome": "kappa_fino",
+   "valor": 0.4444444444444444,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4880",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:201",
+   "confere": true,
+   "nota": "o texto dá (m_cand - 1)/(m - 1) = 4/9 e imprime 0,44 (linhas 4860 e 4880); o código usa a fração; ver divergência D5 e lacuna L3-M-005"
+  },
+  {
+   "nome": "python_minimo",
+   "valor": "3.12",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4892",
+   "origem_codigo": null,
+   "confere": null,
+   "nota": "o texto declara Python 3.13; a autora aceitou 'acima de 3.12' (fluxo/parte3/APROVACAO.md:25); fluxo/ambiente.json registra 3.12.16"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L3-M-003",
+   "pergunta": "A resposta 'Nao se preocupe com esse código, podemos pular' (fluxo/parte3/APROVACAO.md:19) foi lida assim: a numeração trocada não precisa ser resolvida e nenhum cálculo sai do repositório. Confirma? A expressão sem número V_G = sigma_eps^2/[pi(1-pi) r T] (linhas 4780-4790), que as linhas 4792, 4850, 4880 e 6072 chamam de 'equação (3.4)', é usada pelo código antigo na Figura 3.6 (parte3_figuras.py:179), na coluna 'Planejado' da Tabela 3.6 (parte3_figuras.py:212) e no desenho com grafo da Tabela 3.5 (parte3_restricoes.py:196); retirá-la mudaria esses resultados.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4792"
+  },
+  {
+   "id": "L3-M-004",
+   "pergunta": "Ficou sem resposta a primeira metade: a linha 4474 diz que a equação (3.8) se sustenta 'do efeito tau não ser constante ao longo de todo o teste', mas a Proposição 3.2.1 supõe tau_t = tau (linha 4428) e o mesmo parágrafo termina com 'a hipótese de que o efeito é constante'. O correto é 'ser constante'? Não altera o código, que segue a Proposição 3.2.1. (A segunda metade está respondida: o efeito de longo prazo com índice t na linha 4488 é uma constante em todo o intervalo, fluxo/parte3/APROVACAO.md:20.)",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4474"
+  },
+  {
+   "id": "L3-M-005",
+   "pergunta": "'Mantem o kappa como no texto' (fluxo/parte3/APROVACAO.md:21) admite duas leituras. (i) kappa pela expressão da linha 4880, (5 - 1)/(10 - 1) = 4/9, impresso como 0,44: é o que o código antigo faz (parte3_simulacao.py:201) e o que reproduz os 45 e 17 períodos da linha 4860 (44,70 e 16,93) e os poderes planejados 0,877; 0,484 e 0,835 da Tabela 3.6 (linhas 4954 e 4960). (ii) kappa = 0,44 literal: a equação (3.25) daria 45,61 e 17,03, isto é, 46 e 18 períodos, e os poderes planejados 0,875; 0,477 e 0,827, contrariando esses números impressos (a duração em semanas inteiras continua 49 e 21). O código segue (i) até a confirmação. A leitura é (i)?",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4860"
+  },
+  {
+   "id": "L3-M-008",
+   "pergunta": "Sem resposta da autora (fluxo/parte3/APROVACAO.md:24). Na linha 4982, a convergência (98,6% a 99,5%), as frações de sigma_xi abaixo de 0,005 (36% e 43%) e as médias de phi (0,35 e 0,56) vêm das réplicas sem efeito, das com efeito ou das duas? Os arquivos parte3_simulacao.json e parte3_restricoes.json da execução completa existem em algum lugar (por exemplo, na conversa em que as figuras foram feitas)? Enquanto não houver resposta, PRG3-07 grava as três variantes e as Tabelas 3.4 a 3.6 só podem ser conferidas rodando de novo as execuções completas.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  },
+  {
+   "id": "L3-M-010",
+   "pergunta": "Para replicar as Figuras 3.1 e 3.5 (fluxo/parte3/APROVACAO.md:17), o arquivo de contexto traz só os textos das caixas (linhas 4266-4294 e 4656-4692), não a imagem. Há os arquivos originais (PDF ou PNG) para servir de referência de disposição, setas e cores? Sem eles, a geometria, as ligações e os tons são as escolhas registradas em PRG3-08. E 'todas as figuras' inclui as Figuras 3.2 a 3.9? Para elas já existe código em Python (legado/parte3/parte3_figuras.py, citado na linha 4892), que será migrado sem mudança; confirma que as figuras impressas são as desse programa (na Figura 3.4, com a aparência 'padrao' de parte3_figuras.py:120)?",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  }
+ ],
+ "revisao": "Rodada 0, segunda versão: incorpora as respostas da autora às lacunas L3-M-001 a L3-M-009 (fluxo/parte3/APROVACAO.md:17-25). Ver 'lacunas_respondidas' e 'lacunas'.",
+ "lacunas_respondidas": [
+  {
+   "id": "L3-M-001",
+   "resposta": "Todas as figuras o claude web que fez, o ideal seria ter um código em py para poder replicá-las.",
+   "origem": "fluxo/parte3/APROVACAO.md:17",
+   "estado": "encerrada",
+   "efeito": "criado o programa PRG3-08 (fluxogramas); as Figuras 3.1 e 3.5 passam de sem_calculo a inferido_do_texto; a falta da imagem de referência virou a lacuna L3-M-010"
+  },
+  {
+   "id": "L3-M-002",
+   "resposta": "sim",
+   "origem": "fluxo/parte3/APROVACAO.md:18",
+   "estado": "encerrada",
+   "efeito": "valem V_D = sigma_eps^2/[pi(1-pi) n T], V_V = N_ef V_D e V_G = V_D + V_V (linhas 4760 e 4762); nenhuma mudança de código"
+  },
+  {
+   "id": "L3-M-003",
+   "resposta": "Nao se preocupe com esse código, podemos pular",
+   "origem": "fluxo/parte3/APROVACAO.md:19",
+   "estado": "aberta, reduzida",
+   "efeito": "lida como 'a numeração não precisa ser resolvida'; as docstrings citam as expressões sem número pela seção e pela linha; nenhum cálculo é retirado. A outra leitura possível (retirar código) contraria o código antigo e números impressos, por isso a confirmação continua pedida"
+  },
+  {
+   "id": "L3-M-004",
+   "resposta": "o indice t é igualado a uma constante que mostra ser igual a todo intervalo de analise",
+   "origem": "fluxo/parte3/APROVACAO.md:20",
+   "estado": "aberta, reduzida",
+   "efeito": "o efeito de longo prazo é uma constante em todo o intervalo (estado sem choque, como em legado/parte3/parte3_dimensiona.py:65); a primeira metade da pergunta ('não ser constante', linha 4474) não foi respondida"
+  },
+  {
+   "id": "L3-M-005",
+   "resposta": "mantem o kappa como no texto",
+   "origem": "fluxo/parte3/APROVACAO.md:21",
+   "estado": "aberta",
+   "efeito": "o código segue a expressão da linha 4880 e o código antigo (4/9); 0,44 literal mudaria 45→46 e 17→18 períodos (linha 4860) e três poderes planejados da Tabela 3.6"
+  },
+  {
+   "id": "L3-M-006",
+   "resposta": "pode manter aquele que é o mais coerente com o texto",
+   "origem": "fluxo/parte3/APROVACAO.md:22",
+   "estado": "encerrada",
+   "efeito": "mantido o divisor 28 do código antigo (legado/parte3/parte3_simulacao.py:234): é o que reproduz 1,20; 10.842; 1,53 e 0,621 impressos; o divisor 27 daria 1,25; 10.982; 1,55 e 0,616. Fica a palavra 'amostral' da linha 4534 como divergência D4"
+  },
+  {
+   "id": "L3-M-007",
+   "resposta": "mesma resposta da 1.",
+   "origem": "fluxo/parte3/APROVACAO.md:23",
+   "estado": "encerrada",
+   "efeito": "confirmado que não há programa antigo para os números do texto corrido; PRG3-06 e PRG3-07 permanecem inferidos; número de sorteios e semente da linha 4474 continuam escolha de implementação, com comparação por faixa"
+  },
+  {
+   "id": "L3-M-008",
+   "resposta": "nao sei responder",
+   "origem": "fluxo/parte3/APROVACAO.md:24",
+   "estado": "aberta",
+   "efeito": "PRG3-07 grava os diagnósticos nas três variantes; as Tabelas 3.4 a 3.6 só são conferidas com a execução completa"
+  },
+  {
+   "id": "L3-M-009",
+   "resposta": "pode ser acima de 3.12",
+   "origem": "fluxo/parte3/APROVACAO.md:25",
+   "estado": "encerrada",
+   "efeito": "versão mínima de Python 3.12; a reprodução é exigida no ambiente registrado (3.12.16); a declaração de Python 3.13 na linha 4892 fica como divergência D10"
+  }
+ ]
+}

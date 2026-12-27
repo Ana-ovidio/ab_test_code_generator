@@ -1,0 +1,27 @@
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{36mm}>{\raggedright\arraybackslash}Xrrccc@{}}
+\toprule
+Cenário & Análise & $n$ & $T$ & Erro tipo I & Poder & Planejado \\
+\midrule
+Efeito constante & diferença de médias & 254 & 28 & 0{,}054 (0{,}002) & 0{,}614 (0{,}005) & 0{,}621 \\
+ & espaço de estados & 254 & 28 & 0{,}052 (0{,}002) & 0{,}807 (0{,}004) & 0{,}803 \\
+\addlinespace
+Efeito variável & efeito suposto constante & 684 & 28 & 0{,}183 (0{,}004) & 0{,}966 (0{,}002) & -- \\
+ & hiperparâmetros conhecidos & 684 & 28 & 0{,}052 (0{,}002) & 0{,}802 (0{,}004) & 0{,}800 \\
+ & hiperparâmetros estimados & 684 & 28 & 0{,}159 (0{,}013) & 0{,}834 (0{,}013) & 0{,}800 \\
+\addlinespace
+Efeito variável com novidade & efeito suposto constante & 684 & 28 & 0{,}422 (0{,}005) & 0{,}999 (0{,}000) & -- \\
+ & hiperparâmetros conhecidos & 684 & 28 & 0{,}053 (0{,}002) & 0{,}800 (0{,}004) & 0{,}800 \\
+ & hiperparâmetros estimados & 684 & 28 & 0{,}196 (0{,}014) & 0{,}797 (0{,}014) & 0{,}800 \\
+\addlinespace
+Efeito variável, amostra do efeito constante & hiperparâmetros conhecidos & 254 & 28 & -- & 0{,}557 (0{,}005) & 0{,}556 \\
+\addlinespace
+Grafo, metade do efeito pelos vizinhos & grafo verdadeiro & 1.000 & 21 & 0{,}055 (0{,}004) & 0{,}869 (0{,}005) & 0{,}863 \\
+ & candidato mais fino & 1.000 & 21 & 0{,}058 (0{,}004) & 0{,}875 (0{,}005) & 0{,}877 \\
+ & candidato mais grosso & 1.000 & 21 & 0{,}053 (0{,}004) & 0{,}574 (0{,}008) & 0{,}579 \\
+\addlinespace
+Grafo, todo o efeito pelos vizinhos & grafo verdadeiro & 1.000 & 21 & -- & 0{,}858 (0{,}006) & 0{,}863 \\
+ & candidato mais fino & 1.000 & 21 & -- & 0{,}465 (0{,}008) & 0{,}484 \\
+ & candidato mais grosso & 1.000 & 21 & -- & 0{,}562 (0{,}008) & 0{,}579 \\
+ & candidato mais fino, pior caso & 1.000 & 49 & -- & 0{,}834 (0{,}006) & 0{,}835 \\
+\bottomrule
+\end{tabularx}

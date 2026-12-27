@@ -1,0 +1,555 @@
+{
+ "agente": "construtor",
+ "parte": "parte3",
+ "rodada": 2,
+ "veredito": "aprovado",
+ "resumo": "Rodada 2: respondidas as 13 pendências abertas da rodada 1: 12 implementadas e 1 recusada. Nenhuma alteração muda algoritmo, ordem de sorteios, sementes ou valores: os arquivos do perfil rápido (previsto, cinco tabelas) saem idênticos aos da rodada 1, e parte3_conferencias.json e parte3_resumos.json só diferem no texto do critério do Apêndice B.1 e no campo novo criterio_da_variante_principal. Feito: constantes que só o código antigo fixava foram para configs/parte3.toml (limite da taxa observada, grades das Figuras 3.3 e 3.7) ou ficaram nomeadas e registradas (valor sentinela da verossimilhança, tolerância da soma do padrão semanal); tolerâncias do Apêndice B.1 na configuração; manifesto com duração acumulada, início da primeira chamada e retomadas, e docs/execucao.md com esses campos e a coluna Observações; manifesto de fluxogramas copia configs/parte3_fluxogramas.toml e há a opção --config-fluxogramas; linhas da Tabela 3.5 e da Figura 3.8 montadas da configuração, com aviso no log para cenário ausente; conferencias dividida em uma função por seção; declaração E3-07-02 alinhada ao código (variante principal sem efeito). python -m pytest -q: 256 testes passam, 0 pulados (2 min 40 s; fluxo/parte3/rodada_02/logs/construtor_pytest.txt). python -m abssm parte3 tudo --perfil rapido --do-zero termina com código 0 em 57 s (fluxo/parte3/rodada_02/logs/construtor_rapido.txt). O que continua falhando e não está ao alcance do construtor: python ferramentas/referencia_parte3.py --conferir termina com código 1 ('DIFERENÇA em relação ao arquivo gravado'), reexecutado nesta rodada; a correção é em ferramentas/ ou kb/ (P3-VAL-001, recusada; lacuna L3-V-001), e sem ela a verificação do validador volta a falhar. Limite conhecido do tempo acumulado: se o processo é encerrado à força, o tempo depois do último resultado parcial gravado não é contado (E3-G-18). Não feito: execução completa (proibida ao construtor); as Tabelas 3.4 a 3.6, as Figuras 3.8 e 3.9 e os resumos de PRG3-07 seguem sem comparação com o texto. A observação do validador sobre a Figura 3.5 (acento de Poder encostado na linha acima, na caixa d) não foi tratada: não era pendência e depende da conferência visual da autora (L3-C-001).",
+ "alteracoes": [
+  {
+   "arquivo": "configs/parte3.toml",
+   "tipo": "alterado",
+   "motivo": "P3-VAL-002, P3-REV-004, P3-REV-009: limite_da_taxa_observada em [restricoes], grades das Figuras 3.3 e 3.7 em [figuras], tolerâncias do Apêndice B.1 em [conferencias] (mesmos valores)"
+  },
+  {
+   "arquivo": "src/abssm/parte3/parametros.py",
+   "tipo": "alterado",
+   "motivo": "P3-VAL-002, P3-REV-004, P3-REV-005, P3-REV-009, P3-REV-002: novos campos da configuração, constante nomeada da soma do padrão semanal, fração tratada só 0,5, caminho do arquivo lido"
+  },
+  {
+   "arquivo": "src/abssm/parte3/restricoes.py",
+   "tipo": "alterado",
+   "motivo": "P3-VAL-002: o limite da taxa observada vem da configuração"
+  },
+  {
+   "arquivo": "src/abssm/nucleo/kalman.py",
+   "tipo": "alterado",
+   "motivo": "P3-VAL-002, P3-REV-006: comentário e docstrings do valor sentinela (o que é registrado e onde); valor inalterado"
+  },
+  {
+   "arquivo": "src/abssm/parte3/conferencias.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-007, P3-REV-004: uma função por seção; tolerâncias do Apêndice B.1 lidas da configuração"
+  },
+  {
+   "arquivo": "src/abssm/parte3/comparacao.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-003, P3-REV-008: cenarios_das_restricoes(parametros), resultados_dos_cenarios com aviso no log, custo_e_duracao_final"
+  },
+  {
+   "arquivo": "src/abssm/parte3/tabelas.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-003, P3-REV-008: Tabela 3.5 com as linhas vindas da configuração; chave de ordenação única"
+  },
+  {
+   "arquivo": "src/abssm/figuras/parte3.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-003, P3-REV-009: Figura 3.8 com as linhas vindas da configuração; grades das Figuras 3.3 e 3.7 lidas da configuração"
+  },
+  {
+   "arquivo": "src/abssm/parte3/resumos.py",
+   "tipo": "alterado",
+   "motivo": "P3-MAT-001, P3-REV-008: docstring e campo criterio_da_variante_principal; chave de ordenação única"
+  },
+  {
+   "arquivo": "src/abssm/parte3/dimensiona.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-008: dimensiona chama custo_do_desenho"
+  },
+  {
+   "arquivo": "src/abssm/parte3/simulacao.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-001: o campo segundos do resultado soma o tempo dos trechos anteriores"
+  },
+  {
+   "arquivo": "src/abssm/infra/registro.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-001, P3-REV-002: tempo acumulado, início da primeira chamada e retomadas no manifesto; caminho do arquivo de configuração; leitura do manifesto anterior"
+  },
+  {
+   "arquivo": "src/abssm/infra/relatorio.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-001: a tabela usa início original e duração acumulada e tem a coluna Observações"
+  },
+  {
+   "arquivo": "src/abssm/parte3/etapas.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-001, P3-REV-002, P3-REV-003: bloco tempo no arquivo parcial (também na interrupção), --so-emv soma o tempo anterior, manifesto de fluxogramas com a configuração lida; entradas das etapas no fluxograma"
+  },
+  {
+   "arquivo": "src/abssm/figuras/fluxogramas.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-002: os textos carregados guardam a cópia e o caminho do arquivo lido"
+  },
+  {
+   "arquivo": "src/abssm/cli.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-002: opção --config-fluxogramas"
+  },
+  {
+   "arquivo": "tests/fumaca/test_cli.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-001, P3-REV-002: campos de retomada e de configuração no manifesto; retomada das restrições; interrupção; --config-fluxogramas"
+  },
+  {
+   "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-001, P3-REV-005, P3-VAL-002, P3-MAT-001: manifesto de execução retomada, validações novas, constantes iguais às do código antigo, critério da variante principal"
+  },
+  {
+   "arquivo": "tests/regressao/test_figuras_e_tabelas.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-003: lista montada da configuração igual à do código antigo; aviso de cenário ausente"
+  },
+  {
+   "arquivo": "docs/escolhas_de_implementacao.md",
+   "tipo": "alterado",
+   "motivo": "P3-VAL-002, P3-MAT-001, P3-MAT-002, P3-REV-001, P3-REV-002, P3-REV-004, P3-REV-005, P3-REV-006: E3-G-05, E3-G-16 a E3-G-22, E3-06-13, E3-06-14, E3-07-02"
+  },
+  {
+   "arquivo": "docs/mapa_figuras.md",
+   "tipo": "alterado",
+   "motivo": "P3-REV-007, P3-REV-003: A3-020 a A3-029 apontam para a função da seção; Tabela 3.5 e Figura 3.8 citam cenarios_das_restricoes"
+  },
+  {
+   "arquivo": "docs/fluxogramas/parte3.md",
+   "tipo": "alterado",
+   "motivo": "regerado por python -m abssm parte3 fluxograma (as etapas figuras, conferencias e resumos passam a mostrar configs/parte3.toml como entrada)"
+  },
+  {
+   "arquivo": "docs/execucao.md",
+   "tipo": "alterado",
+   "motivo": "regerado por python -m abssm execucao depois do perfil rápido desta rodada (coluna Observações)"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_02/logs/construtor_pytest.txt",
+   "tipo": "criado",
+   "motivo": "saída de python -m pytest -q -rsxX desta rodada"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_02/logs/construtor_rapido.txt",
+   "tipo": "criado",
+   "motivo": "saída de python -m abssm parte3 tudo --perfil rapido desta rodada"
+  }
+ ],
+ "respostas": [
+  {
+   "id_pendencia": "P3-VAL-001",
+   "resposta": "recusada",
+   "justificativa": "A pendência não aponta defeito do código da Parte 3 (o próprio parecer diz que a regressão com 1e-8 passa e que a correção está fora do alcance do construtor): a mudança é em ferramentas/referencia_parte3.py ou em kb/valores_referencia_parte3.json, que o construtor não pode editar. Reexecutado nesta rodada: python ferramentas/referencia_parte3.py --conferir continua terminando com código 1 ('DIFERENÇA em relação ao arquivo gravado'). Depende da decisão da autora ou da sessão principal (lacuna L3-V-001).",
+   "evidencias": [
+    {
+     "arquivo": "ferramentas/referencia_parte3.py",
+     "linha": 73
+    },
+    {
+     "arquivo": "kb/valores_referencia_parte3.json",
+     "linha": 3
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-VAL-002",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "configs/parte3.toml",
+     "linha": 82,
+     "nota": "(1) limite da taxa observada na configuração, mesmo valor"
+    },
+    {
+     "arquivo": "src/abssm/parte3/restricoes.py",
+     "linha": 178
+    },
+    {
+     "arquivo": "src/abssm/nucleo/kalman.py",
+     "linha": 20,
+     "nota": "(2) mantida no núcleo, com a origem e o motivo no comentário"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 32,
+     "nota": "(2) registrada como escolha"
+    },
+    {
+     "arquivo": "configs/parte3.toml",
+     "linha": 125,
+     "nota": "(3) tolerâncias do Apêndice B.1 na configuração"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 67
+    },
+    {
+     "arquivo": "src/abssm/parte3/parametros.py",
+     "linha": 17,
+     "nota": "(4) constante nomeada e comentada"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 33
+    },
+    {
+     "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+     "linha": 36
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-MAT-001",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 74,
+     "nota": "declaração alinhada ao código: variante principal sem efeito, convergência nos quatro cenários, lacuna aberta"
+    },
+    {
+     "arquivo": "src/abssm/parte3/resumos.py",
+     "linha": 132,
+     "nota": "o arquivo de resultados diz que a indicação é escolha"
+    },
+    {
+     "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+     "linha": 179
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-MAT-002",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 66,
+     "nota": "lista completada com os itens citados e a referência aos identificadores do arquivo"
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-001",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/infra/registro.py",
+     "linha": 158
+    },
+    {
+     "arquivo": "src/abssm/infra/registro.py",
+     "linha": 205,
+     "nota": "campos novos do manifesto"
+    },
+    {
+     "arquivo": "src/abssm/parte3/etapas.py",
+     "linha": 77
+    },
+    {
+     "arquivo": "src/abssm/parte3/etapas.py",
+     "linha": 88,
+     "nota": "o tempo também é gravado quando a etapa é interrompida"
+    },
+    {
+     "arquivo": "src/abssm/parte3/etapas.py",
+     "linha": 156,
+     "nota": "--so-emv soma o tempo da execução anterior"
+    },
+    {
+     "arquivo": "src/abssm/infra/relatorio.py",
+     "linha": 31,
+     "nota": "a tabela usa início original e duração acumulada"
+    },
+    {
+     "arquivo": "src/abssm/infra/relatorio.py",
+     "linha": 43,
+     "nota": "coluna Observações"
+    },
+    {
+     "arquivo": "tests/fumaca/test_cli.py",
+     "linha": 103
+    },
+    {
+     "arquivo": "tests/fumaca/test_cli.py",
+     "linha": 135
+    },
+    {
+     "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+     "linha": 119
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 34,
+     "nota": "inclui o limite: processo encerrado à força perde o tempo depois do último parcial"
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-002",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte3/etapas.py",
+     "linha": 257
+    },
+    {
+     "arquivo": "src/abssm/parte3/etapas.py",
+     "linha": 44
+    },
+    {
+     "arquivo": "src/abssm/figuras/fluxogramas.py",
+     "linha": 35
+    },
+    {
+     "arquivo": "src/abssm/cli.py",
+     "linha": 44
+    },
+    {
+     "arquivo": "tests/fumaca/test_cli.py",
+     "linha": 42
+    },
+    {
+     "arquivo": "tests/fumaca/test_cli.py",
+     "linha": 156
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-003",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte3/comparacao.py",
+     "linha": 160
+    },
+    {
+     "arquivo": "src/abssm/parte3/comparacao.py",
+     "linha": 191,
+     "nota": "cenário ausente: aviso no log"
+    },
+    {
+     "arquivo": "src/abssm/parte3/tabelas.py",
+     "linha": 138
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte3.py",
+     "linha": 319
+    },
+    {
+     "arquivo": "tests/regressao/test_figuras_e_tabelas.py",
+     "linha": 137
+    },
+    {
+     "arquivo": "tests/regressao/test_figuras_e_tabelas.py",
+     "linha": 154
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-004",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "configs/parte3.toml",
+     "linha": 125
+    },
+    {
+     "arquivo": "src/abssm/parte3/parametros.py",
+     "linha": 155
+    },
+    {
+     "arquivo": "src/abssm/parte3/conferencias.py",
+     "linha": 414
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 67
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-005",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte3/parametros.py",
+     "linha": 263
+    },
+    {
+     "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+     "linha": 52
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 36
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-006",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/nucleo/kalman.py",
+     "linha": 16,
+     "nota": "primeira alternativa da ação sugerida: docstrings corrigidas, valor e caminho numérico inalterados"
+    },
+    {
+     "arquivo": "src/abssm/nucleo/kalman.py",
+     "linha": 54
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 32
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-007",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte3/conferencias.py",
+     "linha": 144
+    },
+    {
+     "arquivo": "src/abssm/parte3/conferencias.py",
+     "linha": 268
+    },
+    {
+     "arquivo": "src/abssm/parte3/conferencias.py",
+     "linha": 426,
+     "nota": "só concatena as seções; mesma ordem e mesmo conteúdo (comparado com a saída da rodada 1: 64 itens iguais, salvo o texto do critério do Apêndice B.1)"
+    },
+    {
+     "arquivo": "docs/mapa_figuras.md",
+     "linha": 53
+    },
+    {
+     "arquivo": "docs/mapa_figuras.md",
+     "linha": 59
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-008",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte3/comparacao.py",
+     "linha": 85,
+     "nota": "uma função para os registros com custo e T_final"
+    },
+    {
+     "arquivo": "src/abssm/parte3/tabelas.py",
+     "linha": 91
+    },
+    {
+     "arquivo": "src/abssm/parte3/resumos.py",
+     "linha": 38
+    },
+    {
+     "arquivo": "src/abssm/parte3/dimensiona.py",
+     "linha": 171
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-009",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "configs/parte3.toml",
+     "linha": 91
+    },
+    {
+     "arquivo": "configs/parte3.toml",
+     "linha": 97
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte3.py",
+     "linha": 78
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte3.py",
+     "linha": 255
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 37
+    }
+   ]
+  }
+ ],
+ "escolhas": [
+  {
+   "programa": "PRG3-02",
+   "item": "valor devolvido como log-verossimilhança inválida e registro da ocorrência (E3-G-16)",
+   "escolha": "-1e10, valor do código antigo, mantido como constante do núcleo; ocorrência só em DEBUG, fora de execucao.log; o desfecho fica em emv_convergiu",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-01",
+   "item": "tolerância da validação de que o padrão semanal soma zero (E3-G-17)",
+   "escolha": "1e-12, constante nomeada em src/abssm/parte3/parametros.py",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-02",
+   "item": "tempo de execução retomada no manifesto e em docs/execucao.md (E3-G-18)",
+   "escolha": "bloco tempo no arquivo parcial; campos inicio_da_primeira_execucao, retomadas e duracao_acumulada_segundos; a tabela usa os acumulados; processo encerrado à força perde o tempo depois do último parcial",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-08",
+   "item": "configuração copiada no manifesto de cada etapa (E3-G-19)",
+   "escolha": "o arquivo que a etapa leu e o caminho dele; fluxogramas copia configs/parte3_fluxogramas.toml; opção --config-fluxogramas",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-02",
+   "item": "fração tratada aceita na configuração (E3-G-20)",
+   "escolha": "só 0,5, com mensagem de erro que explica o sorteio por inteiros herdado do código antigo",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-03",
+   "item": "limite da taxa observada e grades das Figuras 3.3 e 3.7 (E3-G-21)",
+   "escolha": "valores do código antigo levados para configs/parte3.toml: 1e-3; expoentes 3 a 5 (80 pontos), 2 a 4,3 (40 pontos); kappa_min de 0,3 a 1 (100 pontos)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-04",
+   "item": "linhas da Tabela 3.5 e da Figura 3.8 (E3-G-22)",
+   "escolha": "montadas de duracao_do_exemplo e duracoes_emv; cenário ausente do arquivo é pulado com aviso no log",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-06",
+   "item": "tolerâncias da identidade do Apêndice B.1 (E3-06-14)",
+   "escolha": "relativa 1e-12, absoluta 1e-18 e 1e-12 para o determinante, em configs/parte3.toml",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-06",
+   "item": "conferências além da lista do inventário (E3-06-13, completada)",
+   "escolha": "todas as de parte3_conferencias.json (64 itens), inclusive quantis, variância total, n = 254 e 684, totais das fronteiras, média aritmética, fator 4 e duração robusta",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-07",
+   "item": "cenários dos diagnósticos da máxima verossimilhança (E3-07-02, corrigida)",
+   "escolha": "três variantes gravadas; a indicada como principal é a das réplicas sem efeito, e a convergência é o mínimo e o máximo dos quatro cenários; o arquivo diz que a indicação é escolha (lacuna L3-M-008 aberta)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L3-C-001",
+   "pergunta": "As Figuras 3.1 e 3.5 foram desenhadas só a partir dos textos das caixas; disposição, setas e tons são escolhas (E3-08-02 a E3-08-07). Há os arquivos originais para comparar, ou a autora aprova as figuras geradas em figuras/fig_3_1_procedimento.pdf e figuras/fig_3_5_algoritmo.pdf? (mesma questão de L3-M-010, que continua aberta)",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  },
+  {
+   "id": "L3-C-002",
+   "pergunta": "Continua sem resposta (L3-M-008): a convergência, as frações de sigma_xi abaixo de 0,005 e as médias de phi da linha 4982 vêm das réplicas sem efeito, das com efeito ou das duas? O programa de resumos grava as três variantes e indica como principal a das réplicas sem efeito (escolha E3-07-02, proposta no inventário); só a resposta da autora ou a execução completa permite confirmar.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  }
+ ]
+}

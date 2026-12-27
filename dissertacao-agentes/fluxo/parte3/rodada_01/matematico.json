@@ -1,0 +1,58 @@
+{
+ "agente": "matematico",
+ "parte": "parte3",
+ "rodada": 1,
+ "veredito": "mudancas_necessarias",
+ "resumo": "Auditados, função por função, os módulos declarados pelo construtor que fazem conta (nucleo/poder, sistema, kalman, emv; parte3/dimensiona, sugestor, geradores, analises, simulacao, restricoes, comparacao, tabelas, formulas, conferencias, resumos; figuras/parte3; configs/parte3.toml e parte3_fluxogramas.toml) contra o texto (Capítulo 3 e Apêndices B.1 e B.5, lidos nas linhas citadas) e, linha a linha, contra os quatro programas de legado/parte3. Resultado: (1) toda equação do inventário tem função com o número na docstring: (3.1)-(3.2) em analises.rejeita, (3.3)-(3.4) em nucleo/poder, (3.5) e (3.9) em formulas.total_exigido, (3.6) e (3.10) em monta_sistema, (3.7) e (3.19) em variancia_planejada, (3.8) em variancia_efeito_constante, (3.11) a (3.13), (3.16), (3.20) a (3.22), (3.25), (B.1) e (B.6) em formulas, (3.14)-(3.15) em dimensiona, (3.17)-(3.18) em restricoes, (3.23) em fator_de_pior_caso e previsoes; (2) índices de tempo, dimensões, sinais e parametrização conferem com o texto: transição com phi em tau_t e 1 - phi em tau_bar, previsão só entre períodos, alvo tau_bar, desvios-padrão (não variâncias) na configuração, log dos desvios e logit de phi na verossimilhança, piso com T - 1; (3) PRG3-01 a PRG3-04 são a mesma conta do código antigo: mesma ordem de sorteios, mesmas sementes (filhas criadas de uma vez iguais às de spawn(1) sucessivos), forma de Joseph, bisseção, proximo e as divergências D1 a D11 mantidas como no código antigo; as formas fechadas com pi (1-pi) no divisor são idênticas bit a bit a 4 sigma^2/N com pi = 1/2; não encontrei diferença de conta; (4) PRG3-05 a PRG3-08 seguem o texto e as escolhas do inventário, com duas ressalvas de declaração, abaixo; (5) os testes da Seção 7 da especificação existem (itens 1 a 26) e testam a identidade certa, com tolerâncias justificadas; rodei 214 testes unitários e de regressão (sem o marcado como lento) e todos passam; (6) os valores de configs/parte3.toml são os do texto e os do código antigo; (7) os nomes de variável não reintroduzem os conflitos de notação (n_periodos e transicao; variancia_inicial no lugar de kappa; a chave 'T' só permanece nos arquivos de resultados, escolha E3-G-06). Não conferido por mim: nenhum número de Monte Carlo (Tabelas 3.4 a 3.6, linhas 4928 e 4982), porque não há execução completa. Observação sobre a especificação: a Seção 8 e a divergência D5 ainda dão L3-M-005 como aberta, mas a autora confirmou kappa = 4/9 no segundo ponto de controle (fluxo/parte3/APROVACAO.md:18); o código usa 4/9 e está de acordo. Uma pendência bloqueante (declaração de escolha que contradiz o código) e uma melhoria.",
+ "pendencias": [
+  {
+   "id": "P3-MAT-001",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "PRG3-07: o programa de resumos marca uma variante como principal para os diagnósticos da máxima verossimilhança (campo variante_principal = 'sem_efeito', mais a convergência pelo mínimo e máximo dos quatro cenários), como propõe o inventário (PRG3-07, escolha 2). A declaração do construtor e docs/escolhas_de_implementacao.md (E3-07-02) dizem o contrário: 'nenhuma é marcada como a do texto', e não registram que a variante principal é a das réplicas sem efeito nem que a convergência é resumida sobre os quatro cenários. O texto não diz de quais réplicas vêm os números (lacuna L3-M-008), de modo que isto é escolha aplicada e a declaração não a descreve.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/resumos.py", "linha": 131, "nota": "return dict(variantes=variantes, variante_principal=\"sem_efeito\", convergencia=dict(minimo=..., maximo=...))"},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 66, "nota": "E3-07-02: 'gravam-se três variantes ...; nenhuma é marcada como \"a do texto\"'"},
+    {"arquivo": "fluxo/parte3/rodada_01/construtor.json", "linha": 413, "nota": "escolha E3-07-02 declarada: 'nenhuma marcada como a do texto'"}
+   ],
+   "fonte": "contexto/dissertacao_AnaOvidio.md:4982 (não diz se as réplicas são as sem efeito, as com efeito ou as duas); fluxo/parte3/inventario.json, PRG3-07, nao_determinado_pelo_texto, item 2 ('Valor principal comparado com o texto: ... nos cenários sem efeito')",
+   "acao_sugerida": "Alinhar a declaração ao código, sem mudar a conta: em docs/escolhas_de_implementacao.md (E3-07-02) e nas escolhas do parecer, registrar que as três variantes são gravadas, que a variante indicada como principal é a das réplicas sem efeito (justificativa do inventário: o trecho trata do erro tipo I) e que a convergência é o mínimo e o máximo dos quatro cenários; manter a ressalva de que a lacuna L3-M-008 segue aberta. Alternativa: retirar o campo variante_principal e deixar só as três variantes."
+  },
+  {
+   "id": "P3-MAT-002",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "PRG3-06: a escolha E3-06-13 lista as conferências feitas além das do inventário (coluna Planejado, identidade do Apêndice B.1, regra dos 16, avaliações da bisseção), mas o programa faz outras que a lista não cita: quantis 1,96, 0,84 e 2,80 (linha 4348), variância total 3,45 (linha 4530), n = 254 e n = 684 (linha 4570), totais das fronteiras 7.070 a 7.168 e 35.280 a 10.640 e durações inviáveis (linha 4594), média aritmética 10 (linha 4760), fator 4 com kappa_min = 0,5 (linha 4880) e duração robusta 49 (linha 4880). Todas seguem a regra geral E3-06-11 e coincidem com o texto; falta só completar a lista.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 130, "nota": "quantil_alfa, quantil_poder e soma_quantis"},
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 214, "nota": "totais_efeito_constante e totais_efeito_variavel"},
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 283, "nota": "fator_quadruplica"},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 59, "nota": "E3-06-13 com a lista incompleta"}
+   ],
+   "fonte": "contexto/dissertacao_AnaOvidio.md:4348; contexto/dissertacao_AnaOvidio.md:4594; contexto/dissertacao_AnaOvidio.md:4880",
+   "acao_sugerida": "Completar a linha E3-06-13 de docs/escolhas_de_implementacao.md com os itens acima (ou dizer que a lista completa é a dos identificadores de parte3_conferencias.json)."
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L3-M-003",
+   "pergunta": "Confirma que 'pular' significa só não resolver a numeração da expressão que o texto chama de 'equação (3.4)' (variância do efeito global com regiões), sem retirar cálculo? O código a usa na Figura 3.6, na coluna Planejado da Tabela 3.6 e no desenho com grafo da Tabela 3.5; as docstrings a citam como expressão sem número da Seção 3.4.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4792"
+  },
+  {
+   "id": "L3-M-004",
+   "pergunta": "'do efeito tau não ser constante ao longo de todo o teste' contraria a hipótese da Proposição 3.2.1 e o fim do mesmo parágrafo. É 'ser constante'? Não altera o código.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4474"
+  },
+  {
+   "id": "L3-M-008",
+   "pergunta": "A convergência (98,6% a 99,5%), as frações de sigma_xi abaixo de 0,005 e as médias de phi vêm das réplicas sem efeito, das com efeito ou das duas? Existem os arquivos JSON da execução completa original? O programa grava as três variantes; só a execução completa permite comparar.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  },
+  {
+   "id": "L3-M-010",
+   "pergunta": "Há os arquivos originais das Figuras 3.1 e 3.5 para conferir disposição, setas e cores? O contexto traz só os textos das caixas; as ligações e a geometria do código são escolhas (E3-08-02 a E3-08-07).",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  }
+ ]
+}

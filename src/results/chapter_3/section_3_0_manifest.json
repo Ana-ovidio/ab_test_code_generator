@@ -1,0 +1,64 @@
+{
+ "pipeline": "ProcedureOverviewETL",
+ "profile": "full",
+ "started_at": "2026-12-27T19:27:57+00:00",
+ "seconds": 0.538,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "seeds": {},
+ "replicas": {},
+ "notes": [],
+ "configuration_file": "/Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3_flowcharts.toml",
+ "configuration": {
+  "figure_3_1": {
+   "steps": [
+    "Entradas: $\\delta$, $\\alpha$, $1-\\beta$ e parâmetros de planejamento",
+    "Variância do efeito, $V(n,T)$, pela recursão do filtro",
+    "Poder e efeito mínimo detectável",
+    "Problema: minimizar $J(n,T)$ com erro tipo I $\\leq\\alpha$ e poder $\\geq 1-\\beta$",
+    "Ponto de partida pelas fórmulas: enumeração em $T$ e bisseção em $n$",
+    "Simulação: calibra o valor crítico $c$ e verifica as duas restrições",
+    "Saída: $n^{*}$, $T^{*}$ e $c^{*}$"
+   ],
+   "note": "Com interferência: alvo passa ao efeito global; grafo conhecido ou candidato",
+   "label_accepted": "aceito",
+   "label_not_accepted": "não aceito: aumenta $n$ ou $T$"
+  },
+  "figure_3_5": {
+   "inputs": "Entradas: $\\delta$, $\\alpha$, $1-\\beta$, duração $T$ e parâmetros de planejamento",
+   "step_a": "a) Ponto de partida: $n^{(0)}=n^{*}(T)$ pelas expressões analíticas, com $c=z_{1-\\alpha/2}$",
+   "step_b": "b) Calibração: $R$ réplicas sem efeito; $c$ passa a ser o quantil $1-\\alpha_c$ de $|Z|$, no mínimo $z_{1-\\alpha/2}$",
+   "step_c": "c) Atualização: menor $n$ com poder analítico de pelo menos $1-\\beta_c$ para o valor crítico $c$",
+   "step_d": "d) Verificação: $R$ réplicas novas, sem efeito e com efeito; calculam-se $\\hat{\\alpha}^{+}_{R}$ e $\\widehat{\\mathrm{Poder}}^{-}_{R}$",
+   "decision_error": "$\\hat{\\alpha}^{+}_{R}\\leq\\alpha$?",
+   "decision_power": "$\\widehat{\\mathrm{Poder}}^{-}_{R}\\geq 1-\\beta$?",
+   "accepted": "Desenho aceito na duração $T$: $(n,T,c)$",
+   "repeat": "Repete-se para cada $T\\in\\mathcal{T}$ e escolhe-se o desenho aceito de menor custo",
+   "increase": "Aumenta $n$ (ou $T$, se $n$ é fixo)",
+   "infeasible": "Duração $T$ inviável",
+   "label_yes_error": "sim",
+   "label_yes_power": "sim",
+   "label_no_error": "não",
+   "label_recalibrate": "recalibra",
+   "label_no_power": "não",
+   "label_repeat_check": "repete a verificação",
+   "label_limit": "se $n>n_{\\max}$ ou após oito verificações"
+  }
+ },
+ "files": [
+  {
+   "file": "section_3_0_checks.json",
+   "sha256": "417be360ae602b963ace6e732d036b545865f37f574707baf542978921d6a62a"
+  },
+  {
+   "file": "fig_3_1_procedure.pdf",
+   "sha256": "b3109dac0218e1fca5211230ad7db46e355c2ab7e0edfefcf45ef7dc9a3cee68"
+  }
+ ]
+}

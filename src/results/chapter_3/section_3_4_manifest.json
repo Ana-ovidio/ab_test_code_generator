@@ -1,0 +1,269 @@
+{
+ "pipeline": "KnownGraphSizingETL",
+ "profile": "full",
+ "started_at": "2026-12-27T19:28:02+00:00",
+ "seconds": 1.124,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "seeds": {
+  "baseline_dispersion": 7
+ },
+ "replicas": {
+  "dispersion_trajectories": 4000
+ },
+ "notes": [],
+ "configuration_file": "/Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3.toml",
+ "configuration": {
+  "model": {
+   "error_sd": 1.5,
+   "baseline_sds": [
+    0.1,
+    0.005,
+    0.05
+   ],
+   "initial_level": 10.0,
+   "initial_slope": 0.03,
+   "weekly_pattern": [
+    -0.8,
+    -1.2,
+    -1.0,
+    -0.4,
+    0.4,
+    1.4,
+    1.6
+   ],
+   "seasonal_period": 7,
+   "treated_fraction": 0.5,
+   "diffuse_initial_variance": 10000000.0
+  },
+  "test": {
+   "delta": 0.1,
+   "alpha": 0.05,
+   "power": 0.8,
+   "normal_critical_value": 1.959964,
+   "limits_quantile": 1.96
+  },
+  "varying_effect": {
+   "phi": 0.7,
+   "shock_sd": 0.04,
+   "novelty_deviation": 0.3
+  },
+  "graph": {
+   "regions": 100,
+   "region_size": 10,
+   "direct_effect": 0.1,
+   "spillover_effect": 0.1,
+   "candidate_blocks": [
+    5,
+    10,
+    20
+   ],
+   "fine_block": 5,
+   "coarse_block": 20,
+   "curve_regions": [
+    50,
+    100,
+    200
+   ]
+  },
+  "optimization": {
+   "n_min": 20,
+   "n_max": 5000,
+   "step": 2,
+   "unit_cost": 1.0,
+   "period_cost": 200.0,
+   "durations": [
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ],
+   "example_duration": 28
+  },
+  "mle": {
+   "start_baseline_sds": [
+    0.05,
+    0.01,
+    0.1
+   ],
+   "start_phi": 0.5,
+   "start_effect_shock_sd": 0.02,
+   "log_sd_bounds": [
+    -9.0,
+    1.0
+   ],
+   "logit_phi_bounds": [
+    -4.0,
+    4.0
+   ],
+   "skipped_periods": 8,
+   "initial_variance": 10000.0,
+   "gradient_step": 0.0001,
+   "zero_shock_sd_threshold": 0.005
+  },
+  "simulation": {
+   "seed": 20261207,
+   "dispersion_seed": 7,
+   "dispersion_trajectories": 4000,
+   "chunk_size": 50
+  },
+  "constraints": {
+   "seed": 20261208,
+   "mle_seed": 20261209,
+   "calibration_alpha": 0.04,
+   "calibration_power": 0.82,
+   "max_checks": 8,
+   "mle_calibration_alpha": 0.025,
+   "mle_calibration_power": 0.86,
+   "mle_max_checks": 4,
+   "mle_durations": [
+    28,
+    42,
+    56
+   ],
+   "novelty_duration": 28,
+   "graph_start_duration": 7,
+   "graph_chunk_size": 50,
+   "mle_chunk_size": 20,
+   "observed_rate_bound": 0.001
+  },
+  "figures": {
+   "frontier_appearance": "standard",
+   "panel_b_durations": [
+    14,
+    28,
+    56
+   ],
+   "rho_max_curves": [
+    1.0,
+    0.5
+   ],
+   "panel_a_total_exponents": [
+    3.0,
+    5.0
+   ],
+   "panel_a_total_points": 80,
+   "panel_b_n_exponents": [
+    2.0,
+    4.3
+   ],
+   "panel_b_n_points": 40,
+   "kappa_min_range": [
+    0.3,
+    1.0
+   ],
+   "kappa_min_points": 100
+  },
+  "graph_table": {
+   "n_periods": 21,
+   "region_sizes": [
+    10,
+    20
+   ]
+  },
+  "checks": {
+   "treated_fractions": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "sd_scales": [
+    0.5,
+    1.0,
+    3.0
+   ],
+   "eq_3_8_relative_tolerance": 1e-06,
+   "floor_n": 1000000000.0,
+   "floor_durations": [
+    14,
+    28,
+    56
+   ],
+   "floor_tolerance": 5e-06,
+   "approximation_durations": [
+    28,
+    56,
+    84,
+    112
+   ],
+   "approximation_n": [
+    100,
+    254,
+    300,
+    684
+   ],
+   "sensitivity_scales": [
+    0.5,
+    2.0
+   ],
+   "drawn_fractions_seed": 20261210,
+   "calibration_quantile": 0.98,
+   "margin_replicas": 10000,
+   "margin_quantile": 0.975,
+   "same_critical_cost_durations": [
+    42,
+    49
+   ],
+   "harmonic_example_neighbors": [
+    2,
+    18
+   ],
+   "example_rho_max": [
+    1.0,
+    0.5
+   ],
+   "literal_kappa": 0.44,
+   "b1_relative_tolerance": 1e-12,
+   "b1_absolute_tolerance": 1e-18,
+   "b1_determinant_tolerance": 1e-12
+  },
+  "profiles": {
+   "full": {
+    "simulation": 10000,
+    "simulation_mle": 800,
+    "simulation_graph": 4000,
+    "constraints": 10000,
+    "constraints_mle_calibration": 2000,
+    "constraints_mle": 1000,
+    "drawn_fractions": 1000
+   },
+   "quick": {
+    "simulation": 200,
+    "simulation_mle": 4,
+    "simulation_graph": 40,
+    "constraints": 400,
+    "constraints_mle_calibration": 8,
+    "constraints_mle": 4,
+    "drawn_fractions": 50
+   }
+  }
+ },
+ "files": [
+  {
+   "file": "section_3_4_known_graph.json",
+   "sha256": "44c0124793734fd329cde1db9e2e28721d65a7941df08700fd45a44b0816a87b"
+  },
+  {
+   "file": "section_3_4_checks.json",
+   "sha256": "a7239ac424bbc8272e54bc7154d96dd52ff8dbc98f2f71559ee9e7a8962708fa"
+  },
+  {
+   "file": "tab_3_3_graph_standard_errors.tex",
+   "sha256": "02354b3ff36fa109448fd2524050bb7351d9f17b6c59c9cb2a55a922985005de"
+  },
+  {
+   "file": "fig_3_6_known_graph.pdf",
+   "sha256": "03aa9701a926a5fad252bd1b44529dda08ea26cf83dd1b0de47e16429ca2cf32"
+  }
+ ]
+}

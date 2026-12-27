@@ -1,0 +1,22 @@
+# dados reais: nunca versionar
+dados/reais/*
+!dados/reais/LEIAME.md
+fluxo/esquema_dados_reais.md
+
+# texto da dissertação (arquivo de contexto): fica local
+contexto/*
+!contexto/LEIAME.md
+
+# saídas e arquivos gerados
+resultados/
+kb/.indice/
+fluxo/**/logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# configuração pessoal do Claude Code
+.claude/settings.local.json

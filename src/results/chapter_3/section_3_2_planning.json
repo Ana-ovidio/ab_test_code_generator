@@ -1,0 +1,308 @@
+{
+ "parameters": {
+  "error_sd": 1.5,
+  "baseline_sds": [
+   0.1,
+   0.005,
+   0.05
+  ],
+  "delta": 0.1,
+  "alpha": 0.05,
+  "power": 0.8,
+  "phi": 0.7,
+  "shock_sd": 0.04,
+  "novelty_deviation": 0.3,
+  "regions": 100,
+  "region_size": 10,
+  "direct_effect": 0.1,
+  "spillover_effect": 0.1,
+  "baseline_dispersion": 1.2033281494917765
+ },
+ "plan": {
+  "n_constant": 254,
+  "n_varying": 684,
+  "T": 28,
+  "T_graph": 21,
+  "T_robust": 49,
+  "kappa_fine": 0.4444444444444444,
+  "power_constant_under_varying": 0.556398147670219,
+  "frontier_constant": [
+   {
+    "T": 7,
+    "n": 1010,
+    "feasible": true,
+    "total": 7070,
+    "cost": 7070.0,
+    "iterations": 12,
+    "power": 0.8003342737056216,
+    "mde": 0.09995749987853468
+   },
+   {
+    "T": 14,
+    "n": 506,
+    "feasible": true,
+    "total": 7084,
+    "cost": 7084.0,
+    "iterations": 11,
+    "power": 0.8011090924523482,
+    "mde": 0.09985867879624838
+   },
+   {
+    "T": 21,
+    "n": 338,
+    "feasible": true,
+    "total": 7098,
+    "cost": 7098.0,
+    "iterations": 11,
+    "power": 0.8018813336706474,
+    "mde": 0.09976015022881198
+   },
+   {
+    "T": 28,
+    "n": 254,
+    "feasible": true,
+    "total": 7112,
+    "cost": 7112.0,
+    "iterations": 11,
+    "power": 0.8026510033103932,
+    "mde": 0.09966191273554798
+   },
+   {
+    "T": 35,
+    "n": 202,
+    "feasible": true,
+    "total": 7070,
+    "cost": 7070.0,
+    "iterations": 12,
+    "power": 0.80033427370899,
+    "mde": 0.09995749987810515
+   },
+   {
+    "T": 42,
+    "n": 170,
+    "feasible": true,
+    "total": 7140,
+    "cost": 7140.0,
+    "iterations": 11,
+    "power": 0.804182651660188,
+    "mde": 0.09946630525999474
+   },
+   {
+    "T": 49,
+    "n": 146,
+    "feasible": true,
+    "total": 7154,
+    "cost": 7154.0,
+    "iterations": 11,
+    "power": 0.8049446422826858,
+    "mde": 0.0993689324464001
+   },
+   {
+    "T": 56,
+    "n": 128,
+    "feasible": true,
+    "total": 7168,
+    "cost": 7168.0,
+    "iterations": 11,
+    "power": 0.8057040851512057,
+    "mde": 0.09927184504419503
+   }
+  ],
+  "frontier_varying": [
+   {
+    "T": 7,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 14,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 21,
+    "n": 1680,
+    "feasible": true,
+    "total": 35280,
+    "cost": 35280.0,
+    "iterations": 12,
+    "power": 0.8000451288087093,
+    "mde": 0.0999943685644502
+   },
+   {
+    "T": 28,
+    "n": 684,
+    "feasible": true,
+    "total": 19152,
+    "cost": 19152.0,
+    "iterations": 11,
+    "power": 0.8002058212726219,
+    "mde": 0.09997387937294384
+   },
+   {
+    "T": 35,
+    "n": 418,
+    "feasible": true,
+    "total": 14630,
+    "cost": 14630.0,
+    "iterations": 11,
+    "power": 0.8001351272848113,
+    "mde": 0.09998289343924831
+   },
+   {
+    "T": 42,
+    "n": 300,
+    "feasible": true,
+    "total": 12600,
+    "cost": 12600.0,
+    "iterations": 12,
+    "power": 0.8012752506710288,
+    "mde": 0.09983748212206976
+   },
+   {
+    "T": 49,
+    "n": 232,
+    "feasible": true,
+    "total": 11368,
+    "cost": 11368.0,
+    "iterations": 12,
+    "power": 0.8005958711178639,
+    "mde": 0.0999241395142312
+   },
+   {
+    "T": 56,
+    "n": 190,
+    "feasible": true,
+    "total": 10640,
+    "cost": 10640.0,
+    "iterations": 12,
+    "power": 0.8018328545831819,
+    "mde": 0.09976633665333154
+   }
+  ],
+  "graph": [
+   {
+    "T": 7,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 14,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 21,
+    "n": 200,
+    "feasible": true,
+    "total": 4200,
+    "cost": 4200.0,
+    "iterations": 0,
+    "power": 0.863260889370522,
+    "mde": 0.18340680465441028
+   },
+   {
+    "T": 28,
+    "n": 200,
+    "feasible": true,
+    "total": 5600,
+    "cost": 5600.0,
+    "iterations": 0,
+    "power": 0.9415249567672048,
+    "mde": 0.1588349520640311
+   },
+   {
+    "T": 35,
+    "n": 200,
+    "feasible": true,
+    "total": 7000,
+    "cost": 7000.0,
+    "iterations": 0,
+    "power": 0.9763770535847954,
+    "mde": 0.14206630001066242
+   },
+   {
+    "T": 42,
+    "n": 200,
+    "feasible": true,
+    "total": 8400,
+    "cost": 8400.0,
+    "iterations": 0,
+    "power": 0.9908755744920661,
+    "mde": 0.1296881952973113
+   },
+   {
+    "T": 49,
+    "n": 200,
+    "feasible": true,
+    "total": 9800,
+    "cost": 9800.0,
+    "iterations": 0,
+    "power": 0.9966022456804717,
+    "mde": 0.12006793791085725
+   },
+   {
+    "T": 56,
+    "n": 200,
+    "feasible": true,
+    "total": 11200,
+    "cost": 11200.0,
+    "iterations": 0,
+    "power": 0.9987728213418452,
+    "mde": 0.11231327170068546
+   }
+  ],
+  "graph_robust": [
+   {
+    "T": 7,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 14,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 21,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 28,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 35,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 42,
+    "n": null,
+    "feasible": false
+   },
+   {
+    "T": 49,
+    "n": 400,
+    "feasible": true,
+    "total": 19600,
+    "cost": 19600.0,
+    "iterations": 0,
+    "power": 0.8347784353777987,
+    "mde": 0.19102691948124684
+   },
+   {
+    "T": 56,
+    "n": 400,
+    "feasible": true,
+    "total": 22400,
+    "cost": 22400.0,
+    "iterations": 0,
+    "power": 0.8801510336160047,
+    "mde": 0.17868932108818877
+   }
+  ]
+ }
+}

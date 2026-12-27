@@ -1,0 +1,58 @@
+% AMOSTRA PARA TESTE DAS FERRAMENTAS. Não é o texto da dissertação.
+\chapter{Dimensionamento do experimento}
+\label{cap:dimensionamento}
+
+Neste capítulo, formulamos essa decisão como um problema de otimização, cuja solução é a menor
+amostra que mantém o nível de significância em 5\% e o poder do teste em pelo menos 80\%. % comentário com 99,9
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figuras/fig_3_fluxo.pdf}
+\caption{Procedimento de dimensionamento.}
+\label{fig:dim_fluxo}
+\end{figure}
+
+\section{Poder e efeito mínimo detectável}
+\label{sec:dim_mde}
+
+O efeito mínimo detectável é
+\begin{equation}
+\mathrm{MDE} = q_{\alpha\beta}\,\sqrt{V(n,T)}, \qquad q_{\alpha\beta} = z_{1-\alpha/2} + z_{1-\beta}.
+\label{eq:dim_mde}
+\end{equation}
+
+\section{Dimensionamento com grafo conhecido}
+\label{sec:dim_grafo}
+
+No exemplo, com $r=100$ regiões por período, $\sigma_\varepsilon=1{,}5$ e efeito global de $0{,}20$,
+a equação \eqref{eq:dim_T_grafo} exige $1.766$ regiões-período, ou 18 períodos. A menor duração em
+semanas inteiras é $T=21$, com poder planejado de 0,86 para qualquer tamanho de região.
+Os valores são calculados por parte3_dimensiona.py.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figuras/fig_3_grafo_conhecido}
+\caption{Poder planejado para o efeito global em função da duração, com $\sigma_\varepsilon=1{,}5$.}
+\label{fig:dim_grafo}
+\end{figure}
+
+\begin{table}[H]
+\caption{Fronteira entre duração e tráfego.}
+\label{tab:dim_fronteira}
+\centering
+\input{tabelas/tab_3_fronteira}
+\end{table}
+
+\begin{table}[H]
+\caption{Entradas do procedimento.}
+\label{tab:dim_entradas}
+\centering
+\begin{tabular}{lr}
+\toprule
+Entrada & Valor \\
+\midrule
+$\alpha$ & 0,05 \\
+Poder & 0,80 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,18 @@
+[project]
+name = "ab-test-dissertation"
+version = "0.1.0"
+description = "Code of the dissertation on A/B tests with trend, seasonality and interference between units"
+requires-python = ">=3.12"
+dependencies = ["numpy==2.5.5", "scipy==1.18.1", "matplotlib==3.11.2"]
+
+[project.optional-dependencies]
+notebooks = ["ipykernel", "nbclient", "nbformat", "jupyterlab"]
+tests = ["pytest", "nbclient", "nbformat", "ipykernel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["slow: runs Monte Carlo in the quick profile (about a minute or more)"]
+
+[tool.ruff]
+line-length = 120

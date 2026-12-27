@@ -1,0 +1,39 @@
+# Texts of the flowcharts of Chapter 3 (Figures 3.1 and 3.5). ctx:N = line N of the exported text.
+#
+# The texts are in Portuguese because they are printed in the dissertation; the symbols use the mathematical
+# notation of Matplotlib. Line breaks, positions and links between the boxes do not come from the text: they
+# are choices of the drawing code.
+
+[figure_3_1]
+steps = [
+    'Entradas: $\delta$, $\alpha$, $1-\beta$ e parâmetros de planejamento',                    # ctx:4266-4268
+    'Variância do efeito, $V(n,T)$, pela recursão do filtro',                                  # ctx:4270-4272
+    'Poder e efeito mínimo detectável',                                                        # ctx:4274-4276
+    'Problema: minimizar $J(n,T)$ com erro tipo I $\leq\alpha$ e poder $\geq 1-\beta$',        # ctx:4278-4280
+    'Ponto de partida pelas fórmulas: enumeração em $T$ e bisseção em $n$',                    # ctx:4282-4284
+    'Simulação: calibra o valor crítico $c$ e verifica as duas restrições',                    # ctx:4286-4288
+    'Saída: $n^{*}$, $T^{*}$ e $c^{*}$',                                                       # ctx:4290
+]
+note = 'Com interferência: alvo passa ao efeito global; grafo conhecido ou candidato'         # ctx:4292
+label_accepted = 'aceito'                                                                       # ctx:4294
+label_not_accepted = 'não aceito: aumenta $n$ ou $T$'                                           # ctx:4294
+
+[figure_3_5]
+inputs = 'Entradas: $\delta$, $\alpha$, $1-\beta$, duração $T$ e parâmetros de planejamento'                       # ctx:4656
+step_a = 'a) Ponto de partida: $n^{(0)}=n^{*}(T)$ pelas expressões analíticas, com $c=z_{1-\alpha/2}$'              # ctx:4658
+step_b = 'b) Calibração: $R$ réplicas sem efeito; $c$ passa a ser o quantil $1-\alpha_c$ de $|Z|$, no mínimo $z_{1-\alpha/2}$'   # ctx:4660
+step_c = 'c) Atualização: menor $n$ com poder analítico de pelo menos $1-\beta_c$ para o valor crítico $c$'         # ctx:4662
+step_d = 'd) Verificação: $R$ réplicas novas, sem efeito e com efeito; calculam-se $\hat{\alpha}^{+}_{R}$ e $\widehat{\mathrm{Poder}}^{-}_{R}$'   # ctx:4664-4666
+decision_error = '$\hat{\alpha}^{+}_{R}\leq\alpha$?'                                             # ctx:4668
+decision_power = '$\widehat{\mathrm{Poder}}^{-}_{R}\geq 1-\beta$?'                              # ctx:4670
+accepted = 'Desenho aceito na duração $T$: $(n,T,c)$'                                            # ctx:4672
+repeat = 'Repete-se para cada $T\in\mathcal{T}$ e escolhe-se o desenho aceito de menor custo'  # ctx:4674
+increase = 'Aumenta $n$ (ou $T$, se $n$ é fixo)'                                                # ctx:4676
+infeasible = 'Duração $T$ inviável'                                                              # ctx:4678
+label_yes_error = 'sim'                                                                        # ctx:4680
+label_yes_power = 'sim'                                                                       # ctx:4682
+label_no_error = 'não'                                                                        # ctx:4684
+label_recalibrate = 'recalibra'                                                                 # ctx:4686
+label_no_power = 'não'                                                                       # ctx:4688
+label_repeat_check = 'repete a verificação'                                             # ctx:4690
+label_limit = 'se $n>n_{\max}$ ou após oito verificações'                                    # ctx:4692

@@ -1,0 +1,83 @@
+{
+ "agente": "construtor",
+ "parte": "parte3",
+ "rodada": 5,
+ "veredito": "aprovado",
+ "resumo": "ATENÇÃO: a execução completa da autora NÃO reproduz todos os números do texto. O veredito 'aprovado' segue só a definição do contrato (não havia pendência aberta na rodada 4 e não há contestação); não significa que o texto foi reproduzido. Comparei as saídas do perfil completo (resultados/, figuras/, tabelas/, copiadas pela sessão principal; fluxo/parte3/APROVACAO.md:37) com o texto. COINCIDEM no arredondamento impresso: Tabela 3.4 inteira (16 linhas de desenhos, c, n e J); Tabela 3.6 inteira, inclusive as duas linhas de hiperparâmetros estimados; Tabela 3.5 nas linhas de hiperparâmetros conhecidos e de grafo (6 de 9 linhas) e nas colunas das fórmulas e de c das linhas de T = 42 e T = 56; os resumos da linha 4928 com hiperparâmetros conhecidos (c entre 2,03 e 2,11, 11% a 16%, 7.840 a 8.288, 20% a 27% e 61%, 0,039 a 0,048, 0,047 a 0,055 com média 0,052, 0,797 a 0,808, três dos 14, c médio 2,07, novidade n = 862) e, da linha 4982, 36% e 43%, 0,28 e 0,31, 0,09 e 0,11, médias de phi 0,35 e 0,56, 0,144 e dez de doze; a etapa conferencias dá 62 comparados e 0 divergentes, com o item das frações sorteadas (1.000 sorteios) conferindo. DIVERGEM, todos nos cenários de hiperparâmetros estimados da etapa restricoes (L-BFGS-B), mais dois números do texto corrido: (1) Tabela 3.5, T = 28: erro tipo I 0,135 gerado, 0,136 no texto (270 rejeições em 2.000; o texto corresponde a 271 ou 272). (2) Tabela 3.5, T = 56, desenho aceito: (502; 56), 0,025 [0,035], 0,869 [0,848] gerado; (500; 56), 0,033 [0,044], 0,863 [0,842] no texto; logo J = 39.312 gerado e 39.200 no texto (linha 4928). (3) Linha 4928, T = 42: última verificação com n = 4.698 e limite inferior do poder 0,796 gerado; n = 4.774 e 0,797 no texto. (4) Linha 4982: convergência de 99,0% a 99,6% gerada; 98,6% a 99,5% no texto. (5) Linha 4928: maior limite inferior do poder nas fronteiras 0,8235 (T = 42, efeito constante: 0,8308 - 1,96 x 0,00375), que imprime 0,823; o texto diz 0,824. Este não depende de máxima verossimilhança: a Tabela 3.4 coincide inteira, então parece arredondamento do texto. Pela regra de ferramentas/compativel_mc.py as taxas de (1) a (4) são estatisticamente compatíveis (fluxo/parte3/rodada_05/logs/construtor_compativel_mc.txt), mas essa regra é a de programa inferido; PRG3-03 é migrado, com as mesmas sementes, e o esperado era igualdade. Os valores de n, J não são taxas e diferem. A CAUSA NÃO É A MIGRAÇÃO, no ponto que testei: rodei o código antigo (legado/parte3/parte3_restricoes.py, sem alterá-lo) na calibração de emv_T28 com as 2.000 réplicas e a semente do seu main(), nesta máquina, e ele dá erro inicial 0,135 e c = 3.1586789159840922, idênticos em todos os dígitos ao resultado do código novo (fluxo/parte3/rodada_05/logs/construtor_diag_emv_legado.txt). Testei só esse cenário (38 s); não refiz T = 42 nem T = 56 com o código antigo, porque seria repetir a execução completa. A hipótese, não confirmada, é diferença de ambiente no otimizador: o texto declara Python 3.13 (linha 4892) e a execução foi em 3.12.16 (NumPy 2.5.5 e SciPy 1.18.1 batem com o texto); não há Python 3.13 nesta máquina para testar. Também é possível que os números do texto venham de outra execução. Não alterei src/, tests/ nem configs/: não há correção de código que faça o programa migrado dar os números do texto sem deixar de coincidir com o código antigo. Cabe à autora decidir (lacuna L3-C-003). Alterado nesta rodada: docs/execucao.md, regerado por python -m abssm execucao, agora com as sete linhas do perfil completo (simulacao 4 min 17 s, restricoes 19 min 00 s); docs/escolhas_de_implementacao.md, linha de E3-07-02, com o que a execução completa mostrou. Executado: python -m pytest -q, 257 passam em 2 min 39 s (fluxo/parte3/rodada_05/logs/construtor_pytest.txt); python -m abssm parte3 tudo --perfil rapido --do-zero, código 0 (fluxo/parte3/rodada_05/logs/construtor_rapido.txt); python ferramentas/referencia_parte3.py --conferir, confere (maior diferença 3,3e-9). As 34 saídas do perfil completo têm as mesmas somas SHA-256 antes e depois do meu trabalho (fluxo/parte3/rodada_05/logs/construtor_sha_completo_antes.txt e _depois.txt). Observações: os manifestos do perfil completo registram arquivo_de_configuracao = dissertacao-agentes/configs/parte3.toml e commit 1528dc6, porque a autora rodou da pasta de cima; as Figuras 3.8 e 3.9 foram geradas dos mesmos JSON e não as comparei visualmente com o texto (a Figura 3.8 herda as divergências (1) e (2)). Não rodei a execução completa.",
+ "alteracoes": [
+  {
+   "arquivo": "docs/execucao.md",
+   "tipo": "alterado",
+   "motivo": "regerado por python -m abssm execucao a partir dos manifestos; passa a incluir as linhas do perfil completo da execução da autora"
+  },
+  {
+   "arquivo": "docs/escolhas_de_implementacao.md",
+   "tipo": "alterado",
+   "motivo": "E3-07-02: registrado que a execução completa reproduz frações, taxas condicionais e médias de phi com a variante sem efeito, e que a faixa de convergência não coincide"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_05/logs/construtor_pytest.txt",
+   "tipo": "criado",
+   "motivo": "saída de python -m pytest -q -rsxX"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_05/logs/construtor_rapido.txt",
+   "tipo": "criado",
+   "motivo": "saída de python -m abssm parte3 tudo --perfil rapido --do-zero"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_05/logs/construtor_execucao.txt",
+   "tipo": "criado",
+   "motivo": "saída de python -m abssm execucao"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_05/logs/construtor_diag_emv_legado.txt",
+   "tipo": "criado",
+   "motivo": "código antigo, calibração de emv_T28 com 2.000 réplicas nesta máquina: mesmo resultado do código novo"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_05/logs/construtor_compativel_mc.txt",
+   "tipo": "criado",
+   "motivo": "regra de ferramentas/compativel_mc.py aplicada às taxas que divergem do texto"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_05/logs/construtor_sha_completo_antes.txt",
+   "tipo": "criado",
+   "motivo": "somas das saídas do perfil completo antes do trabalho"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_05/logs/construtor_sha_completo_depois.txt",
+   "tipo": "criado",
+   "motivo": "somas das saídas do perfil completo depois do trabalho (iguais)"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_05/logs/construtor_sha_codigo_antes.txt",
+   "tipo": "criado",
+   "motivo": "somas de src/, tests/, configs/, docs/ e pyproject.toml no início da rodada"
+  }
+ ],
+ "respostas": [],
+ "escolhas": [],
+ "lacunas": [
+  {
+   "id": "L3-C-001",
+   "pergunta": "As Figuras 3.1 e 3.5 foram desenhadas só a partir dos textos das caixas; disposição, setas e tons são escolhas (E3-08-02 a E3-08-07). Há os arquivos originais para comparar, ou a autora aprova as figuras geradas em figuras/fig_3_1_procedimento.pdf e figuras/fig_3_5_algoritmo.pdf? (mesma questão de L3-M-010)",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  },
+  {
+   "id": "L3-C-002",
+   "pergunta": "Em parte respondida pela execução completa: as frações de sigma_xi abaixo de 0,005, as taxas condicionais e as médias de phi da linha 4982 coincidem com a variante das réplicas sem efeito e não com as outras duas. Falta a convergência: o código dá 99,0% a 99,6% nos quatro cenários e o texto, 98,6% a 99,5%. De que réplicas e de que execução vem a faixa do texto?",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  },
+  {
+   "id": "L3-C-003",
+   "pergunta": "Nos cenários de hiperparâmetros estimados da etapa restricoes, a execução completa de 24/12/2026 difere do texto: Tabela 3.5, T = 28, erro 0,135 (texto 0,136); T = 56, desenho aceito (502; 56) com 0,025 [0,035] e 0,869 [0,848] (texto (500; 56), 0,033 [0,044], 0,863 [0,842]); J = 39.312 (texto 39.200); T = 42, n = 4.698 e limite 0,796 (texto 4.774 e 0,797). O código antigo, nesta máquina, dá o mesmo que o novo no cenário testado (T = 28). Em que ambiente (Python 3.13?) e com que versão dos programas foram gerados os números do texto? A autora prefere atualizar o texto com os números desta execução ou refazer a execução no ambiente original?",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4904"
+  },
+  {
+   "id": "L3-C-004",
+   "pergunta": "O texto diz que o limite inferior do poder nos desenhos aceitos das duas fronteiras ficou 'entre 0,812 e 0,824'; a execução completa, cuja Tabela 3.4 coincide inteira com o texto, dá máximo 0,8235 (T = 42, efeito constante), que imprime 0,823. É arredondamento do texto (0,824 -> 0,823)?",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4928"
+  }
+ ]
+}

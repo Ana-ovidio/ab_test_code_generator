@@ -1,0 +1,9 @@
+{
+ "alpha": 0.05,
+ "power": 0.8,
+ "alpha_quantile": 1.959963984540054,
+ "power_quantile": 0.8416212335729143,
+ "quantile_sum": 2.8015852181129683,
+ "neglected_term": 9.60562226529305e-07,
+ "per_group_rule_of_16": 15.697759468698177
+}

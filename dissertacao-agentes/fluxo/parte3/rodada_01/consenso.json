@@ -1,0 +1,170 @@
+{
+ "parte": "parte3",
+ "rodada": 1,
+ "consenso": false,
+ "estagnado": false,
+ "invalidos": {},
+ "motivos": [
+  "validador: veredito 'mudancas_necessarias'",
+  "matematico: veredito 'mudancas_necessarias'",
+  "revisor: veredito 'mudancas_necessarias'",
+  "pendência bloqueante aberta: P3-VAL-001 (validador)",
+  "pendência bloqueante aberta: P3-VAL-002 (validador)",
+  "pendência bloqueante aberta: P3-MAT-001 (matematico)",
+  "pendência melhoria aberta: P3-MAT-002 (matematico)",
+  "pendência bloqueante aberta: P3-REV-001 (revisor)",
+  "pendência bloqueante aberta: P3-REV-002 (revisor)",
+  "pendência bloqueante aberta: P3-REV-003 (revisor)",
+  "pendência bloqueante aberta: P3-REV-004 (revisor)",
+  "pendência melhoria aberta: P3-REV-005 (revisor)",
+  "pendência melhoria aberta: P3-REV-006 (revisor)",
+  "pendência melhoria aberta: P3-REV-007 (revisor)",
+  "pendência melhoria aberta: P3-REV-008 (revisor)",
+  "pendência melhoria aberta: P3-REV-009 (revisor)",
+  "validador: há verificação com resultado 'falhou'"
+ ],
+ "abertas": [
+  {
+   "id": "P3-VAL-001",
+   "severidade": "bloqueante",
+   "agente": "validador",
+   "descricao": "python ferramentas/referencia_parte3.py --conferir termina com código 1 ('DIFERENÇA em relação ao arquivo gravado') nesta máquina. O recálculo com o código antigo difere de kb/valores_referencia_parte3.json em 14 campos de ponto flutuante do efeito variável (poder e mde do caso B em T = 21, 28, 35, 42, 49, 56 e no ótimo; variancias.variavel_n254_T28 e variavel_n684_T28), com diferença máxima de 3,3e-9, abaixo da tolerancia_sugerida de 1e-8 do próprio arquivo; nenhum n, T, total ou custo difere. A ferramenta compara por igualdade depois de arredondar em 10 casas. Não é defeito do código novo (os testes de regressão com 1e-8 passam e a comparação de ponta a ponta com o código antigo é idêntica), mas a conferência prescrita falha e o validador não pode trocar a tolerância. A correção está fora do alcance do construtor (ferramentas/ e kb/): cabe à sessão principal ou à autora."
+  },
+  {
+   "id": "P3-VAL-002",
+   "severidade": "bloqueante",
+   "agente": "validador",
+   "descricao": "Quatro constantes numéricas de tolerância ou valor-limite estão escritas no código e não constam de configs/parte3.toml nem de docs/escolhas_de_implementacao.md: (1) LIMITE_DA_TAXA_OBSERVADA = 1e-3, que limita o poder observado antes de inverter a normal na atualização de n; (2) VEROSSIMILHANCA_INVALIDA = -1e10, devolvida quando a covariância da inovação é inválida; (3) rtol=1e-12, atol=1e-18 e '< 1e-12' na conferência da identidade do Apêndice B.1 (programa inferido PRG3-06); (4) '< 1e-12' na validação de que o padrão semanal soma zero. As duas primeiras têm o mesmo valor do código antigo (legado/parte3/parte3_restricoes.py:211 e :62; legado/parte3/parte3_simulacao.py:70) e estão comentadas no código, mas outros valores que só o código antigo fixa (por exemplo variancia_inicial_difusa) estão na configuração e estes não."
+  },
+  {
+   "id": "P3-MAT-001",
+   "severidade": "bloqueante",
+   "agente": "matematico",
+   "descricao": "PRG3-07: o programa de resumos marca uma variante como principal para os diagnósticos da máxima verossimilhança (campo variante_principal = 'sem_efeito', mais a convergência pelo mínimo e máximo dos quatro cenários), como propõe o inventário (PRG3-07, escolha 2). A declaração do construtor e docs/escolhas_de_implementacao.md (E3-07-02) dizem o contrário: 'nenhuma é marcada como a do texto', e não registram que a variante principal é a das réplicas sem efeito nem que a convergência é resumida sobre os quatro cenários. O texto não diz de quais réplicas vêm os números (lacuna L3-M-008), de modo que isto é escolha aplicada e a declaração não a descreve."
+  },
+  {
+   "id": "P3-MAT-002",
+   "severidade": "melhoria",
+   "agente": "matematico",
+   "descricao": "PRG3-06: a escolha E3-06-13 lista as conferências feitas além das do inventário (coluna Planejado, identidade do Apêndice B.1, regra dos 16, avaliações da bisseção), mas o programa faz outras que a lista não cita: quantis 1,96, 0,84 e 2,80 (linha 4348), variância total 3,45 (linha 4530), n = 254 e n = 684 (linha 4570), totais das fronteiras 7.070 a 7.168 e 35.280 a 10.640 e durações inviáveis (linha 4594), média aritmética 10 (linha 4760), fator 4 com kappa_min = 0,5 (linha 4880) e duração robusta 49 (linha 4880). Todas seguem a regra geral E3-06-11 e coincidem com o texto; falta só completar a lista."
+  },
+  {
+   "id": "P3-REV-001",
+   "severidade": "bloqueante",
+   "agente": "revisor",
+   "descricao": "Em execução retomada, o manifesto registra só o tempo do trecho final: início e duração são medidos a partir da retomada, o arquivo parcial não guarda o tempo já gasto, e docs/execucao.md não mostra a coluna de observações. A tabela de máquina e tempo sairia com duração menor que a real justamente nas execuções completas, que são as longas e retomáveis, e exigiria correção manual."
+  },
+  {
+   "id": "P3-REV-002",
+   "severidade": "bloqueante",
+   "agente": "revisor",
+   "descricao": "O manifesto da etapa fluxogramas copia configs/parte3.toml, que a etapa não usa, e não copia configs/parte3_fluxogramas.toml, que é a configuração de fato lida (textos das Figuras 3.1 e 3.5). O campo 'configuração usada (cópia)' fica errado para essa etapa, e a opção --config não alcança esse arquivo."
+  },
+  {
+   "id": "P3-REV-003",
+   "severidade": "bloqueante",
+   "agente": "revisor",
+   "descricao": "Valores de planejamento repetidos como literais no código: a duração do exemplo (28) e as durações com hiperparâmetros estimados (28, 42, 56, nos nomes emv_T28, emv_T42, emv_T56) estão escritas em CENARIOS_DAS_RESTRICOES, embora existam em configs/parte3.toml (otimizacao.duracao_do_exemplo, restricoes.duracoes_emv) e os nomes dos cenários sejam gerados da configuração em restricoes.py. Se a configuração mudar, a Tabela 3.5 e a Figura 3.8 perdem linhas em silêncio, porque o cenário ausente é pulado."
+  },
+  {
+   "id": "P3-REV-004",
+   "severidade": "bloqueante",
+   "agente": "revisor",
+   "descricao": "A conferência do Apêndice B.1 aplica três tolerâncias (relativa 1e-12, absoluta 1e-18 e 1e-12 para o determinante) escritas no código e sem registro em docs/escolhas_de_implementacao.md. As demais tolerâncias de PRG3-06 estão em configs/parte3.toml e na tabela de escolhas; a linha E3-06-13 cita a conferência, mas não a tolerância."
+  },
+  {
+   "id": "P3-REV-005",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "A configuração aceita qualquer fracao_tratada entre 0 e 1, mas os cenários com grafo sorteiam o tratamento por inteiros 0/1, isto é, sempre com probabilidade 1/2. Um valor diferente de 0,5 seria usado nas fórmulas e ignorado na geração, sem aviso."
+  },
+  {
+   "id": "P3-REV-006",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "O valor sentinela da log-verossimilhança (-1e10) é registrado em nível DEBUG, mas o log das etapas é configurado em INFO e os processos filhos não têm manipulador de log; na prática a ocorrência nunca chega a execucao.log, ao contrário do que dizem as docstrings."
+  },
+  {
+   "id": "P3-REV-007",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "A função conferencias tem cerca de 200 linhas e reúne todas as seções do capítulo; o mapa de figuras aponta os artefatos A3-020 e A3-026 para ela inteira, o que enfraquece a ligação número-código pedida pela autora."
+  },
+  {
+   "id": "P3-REV-008",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "Duplicação pequena: a chave de ordenação 'menor custo e, em empate, menor duração' está escrita quatro vezes, e dimensiona repete a conta do custo em vez de chamar custo_do_desenho, definida no mesmo módulo."
+  },
+  {
+   "id": "P3-REV-009",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "Três faixas que o inventário lista como parâmetros com origem no texto (fig_3_3_N, fig_3_3_n e fig_3_7_kappa_min) estão como literais nas funções das figuras, enquanto as demais curvas (regiões, rho_max, durações do painel b) vêm da configuração."
+  }
+ ],
+ "nao_verificados": [
+  {
+   "descricao": "9a. Texto x código, Monte Carlo: Tabelas 3.4, 3.5 e 3.6 (taxas simuladas), Figuras 3.8 e 3.9 e resumos de PRG3-07 (A3-030 e A3-031) contra o texto",
+   "motivo": "não há resultados do perfil completo em resultados/ (só resultados/rapido/); a execução completa usa 10.000 réplicas sem grafo, 800 e 2.000/1.000 com máxima verossimilhança e 4.000 com grafo, e não há registro do seu tempo (docs/execucao.md só tem linhas do perfil rápido: 10 s e 57 s com 200/4/40 e 400/8/4 réplicas); não cabe em 15 minutos. Fica para a autora"
+  },
+  {
+   "descricao": "9b. Texto x código, sorteio simples: variância com frações sorteadas entre 0,1% e 0,5% acima da equação (3.8) (linha 4474), com os 1.000 sorteios do perfil completo",
+   "motivo": "a etapa conferencias do perfil completo lê resultados/parte3_simulacao.json, que só existe depois da simulação completa; no perfil rápido (50 sorteios) só se conferiu que a etapa roda e grava o item"
+  },
+  {
+   "descricao": "11b. Compilação do texto em LaTeX com as figuras e tabelas geradas",
+   "motivo": "não há fonte LaTeX em contexto/ (só dissertacao_AnaOvidio.md) e latexmk e pdflatex não estão instalados"
+  }
+ ],
+ "lacunas": [
+  {
+   "agente": "construtor",
+   "id": "L3-C-001",
+   "pergunta": "As Figuras 3.1 e 3.5 foram desenhadas só a partir dos textos das caixas; disposição, setas e tons são escolhas (E3-08-02 a E3-08-07). Há os arquivos originais para comparar, ou a autora aprova as figuras geradas em figuras/fig_3_1_procedimento.pdf e figuras/fig_3_5_algoritmo.pdf? (mesma questão de L3-M-010, que continua aberta)",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  },
+  {
+   "agente": "construtor",
+   "id": "L3-C-002",
+   "pergunta": "Continua sem resposta (L3-M-008): a convergência, as frações de sigma_xi abaixo de 0,005 e as médias de phi da linha 4982 vêm das réplicas sem efeito, das com efeito ou das duas? O programa de resumos grava as três variantes e não marca nenhuma como a do texto.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  },
+  {
+   "agente": "validador",
+   "id": "L3-V-001",
+   "pergunta": "A conferência python ferramentas/referencia_parte3.py --conferir compara por igualdade em 10 casas e falha nesta máquina por diferenças de até 3,3e-9 (o arquivo sugere tolerância de 1e-8). A autora prefere que a ferramenta passe a usar a tolerância do arquivo, ou que kb/valores_referencia_parte3.json seja regravado nesta máquina? Nenhum agente pode alterar ferramentas/ ou kb/.",
+   "onde": "kb/valores_referencia_parte3.json:3"
+  },
+  {
+   "agente": "matematico",
+   "id": "L3-M-003",
+   "pergunta": "Confirma que 'pular' significa só não resolver a numeração da expressão que o texto chama de 'equação (3.4)' (variância do efeito global com regiões), sem retirar cálculo? O código a usa na Figura 3.6, na coluna Planejado da Tabela 3.6 e no desenho com grafo da Tabela 3.5; as docstrings a citam como expressão sem número da Seção 3.4.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4792"
+  },
+  {
+   "agente": "matematico",
+   "id": "L3-M-004",
+   "pergunta": "'do efeito tau não ser constante ao longo de todo o teste' contraria a hipótese da Proposição 3.2.1 e o fim do mesmo parágrafo. É 'ser constante'? Não altera o código.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4474"
+  },
+  {
+   "agente": "matematico",
+   "id": "L3-M-008",
+   "pergunta": "A convergência (98,6% a 99,5%), as frações de sigma_xi abaixo de 0,005 e as médias de phi vêm das réplicas sem efeito, das com efeito ou das duas? Existem os arquivos JSON da execução completa original? O programa grava as três variantes; só a execução completa permite comparar.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  },
+  {
+   "agente": "matematico",
+   "id": "L3-M-010",
+   "pergunta": "Há os arquivos originais das Figuras 3.1 e 3.5 para conferir disposição, setas e cores? O contexto traz só os textos das caixas; as ligações e a geometria do código são escolhas (E3-08-02 a E3-08-07).",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  }
+ ],
+ "vereditos": {
+  "construtor": "aprovado",
+  "validador": "mudancas_necessarias",
+  "matematico": "mudancas_necessarias",
+  "revisor": "mudancas_necessarias"
+ }
+}

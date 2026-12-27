@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abssm"
+version = "0.1.0"
+description = "Testes A/B com modelos em espaço de estados: código da dissertação (simulações e dimensionamento)"
+# O texto declara Python 3.13 (contexto/dissertacao_AnaOvidio.md:4892); a autora aceita "acima de 3.12"
+# (fluxo/parte3/APROVACAO.md:36). O ambiente registrado em fluxo/ambiente.json é 3.12.16.
+requires-python = ">=3.12"
+# Versões fixadas nas do ambiente registrado (fluxo/ambiente.json); o texto cita NumPy 2.5, SciPy 1.18 e
+# Matplotlib 3.11 (contexto/dissertacao_AnaOvidio.md:4892).
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "matplotlib==3.11.2",
+]
+
+[project.optional-dependencies]
+testes = ["pytest>=9"]
+
+[project.scripts]
+abssm = "abssm.cli:principal"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# O código antigo é importado pelos testes de regressão sem ser alterado; os módulos de legado/parte3 se
+# importam pelo nome, por isso a pasta entra no caminho de importação dos testes (e só dos testes).
+pythonpath = ["legado/parte3"]
+markers = [
+    "lento: regressão de ponta a ponta contra o código antigo, com otimizações (dezenas de segundos)",
+]

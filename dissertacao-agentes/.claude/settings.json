@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python ferramentas/*)",
+      "Bash(python3 ferramentas/*)",
+      "Bash(python -m unittest *)",
+      "Bash(python3 -m unittest *)",
+      "Bash(python -m pytest *)",
+      "Bash(python3 -m pytest *)",
+      "Bash(python -m abssm *)",
+      "Bash(python3 -m abssm *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "deny": [
+      "WebSearch",
+      "WebFetch",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(git push *)",
+      "Read(/dados/reais/**)",
+      "Edit(/contexto/**)",
+      "Edit(/legado/**)",
+      "Edit(/kb/**)"
+    ]
+  }
+}

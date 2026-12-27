@@ -1,0 +1,334 @@
+{
+ "_nota": "Exemplo conferido contra o texto de 21/12/2026 e o código de legado/parte3. Mostra o formato com dados reais. As listas de equações e de parâmetros estão incompletas de propósito: o agente matemático as preenche lendo o capítulo. Se o texto mudar, os números de linha mudam e o exemplo deixa de passar na conferência.",
+ "parte": "parte3",
+ "fontes_lidas": [
+  "contexto/dissertacao_AnaOvidio.md",
+  "legado/parte3/parte3_dimensiona.py",
+  "legado/parte3/parte3_simulacao.py",
+  "legado/parte3/parte3_restricoes.py",
+  "legado/parte3/parte3_figuras.py"
+ ],
+ "programas": [
+  {
+   "id": "PRG3-01",
+   "nome": "dimensiona",
+   "finalidade": "poder, MDE, variância planejada pela recursão de covariância e menor n por duração (problema 3.15)",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte3/parte3_dimensiona.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4892"
+   ],
+   "depende_de": []
+  },
+  {
+   "id": "PRG3-02",
+   "nome": "simulacao",
+   "finalidade": "taxas de rejeição por Monte Carlo com o valor crítico de 1,96 nos desenhos das fórmulas (Tabela 3.6, Figura 3.9)",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte3/parte3_simulacao.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4892"
+   ],
+   "depende_de": [
+    "PRG3-01"
+   ]
+  },
+  {
+   "id": "PRG3-03",
+   "nome": "restricoes",
+   "finalidade": "algoritmo da Subseção 3.3.1: calibra o valor crítico e aceita o desenho pelas restrições simuladas (Tabelas 3.4 e 3.5, Figura 3.8)",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte3/parte3_restricoes.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4892",
+    "contexto/dissertacao_AnaOvidio.md:4648"
+   ],
+   "depende_de": [
+    "PRG3-01",
+    "PRG3-02"
+   ]
+  },
+  {
+   "id": "PRG3-04",
+   "nome": "figuras",
+   "finalidade": "figuras em PDF e tabelas em LaTeX do capítulo",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte3/parte3_figuras.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4892"
+   ],
+   "depende_de": [
+    "PRG3-01",
+    "PRG3-02",
+    "PRG3-03"
+   ]
+  },
+  {
+   "id": "PRG3-05",
+   "nome": "tabela_erros_padrao_grafo",
+   "finalidade": "Tabela 3.3: erros-padrão planejados dos efeitos direto, de vizinhança e global para dois tamanhos de região",
+   "origem": "inferido_do_texto",
+   "codigo": null,
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4794"
+   ],
+   "depende_de": [
+    "PRG3-01"
+   ],
+   "nao_determinado_pelo_texto": [
+    {
+     "item": "nome e formato do arquivo da tabela",
+     "escolha": "tabelas/tab_3_3_erros_padrao_grafo.tex, só o ambiente tabular, como as demais tabelas do capítulo",
+     "justificativa": "nenhum programa antigo grava esta tabela; os valores saem de variancia() em legado/parte3/parte3_dimensiona.py:109"
+    }
+   ]
+  }
+ ],
+ "artefatos": [
+  {
+   "id": "A3-001",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4296,
+    "numero": "3.1"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "fluxograma do procedimento; nenhum programa de legado/parte3 o gera"
+  },
+  {
+   "id": "A3-002",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4366,
+    "numero": "3.2"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_poder_mde"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-003",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4568,
+    "numero": "3.3"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_variancia"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-004",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4616,
+    "numero": "3.4"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_fronteira"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-005",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4694,
+    "numero": "3.5"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "fluxograma do algoritmo; nenhum programa de legado/parte3 o gera"
+  },
+  {
+   "id": "A3-006",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4822,
+    "numero": "3.6"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_grafo_conhecido"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-007",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4868,
+    "numero": "3.7"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_grafo_candidato"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-008",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4926,
+    "numero": "3.8"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_restricoes"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-009",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4976,
+    "numero": "3.9"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "fig_simulacao"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-010",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4298,
+    "numero": "3.1"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "lista as entradas do dimensionamento; só texto"
+  },
+  {
+   "id": "A3-011",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4596,
+    "numero": "3.2"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "tabelas"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-012",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4794,
+    "numero": "3.3"
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG3-05",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.md:4794"
+   ]
+  },
+  {
+   "id": "A3-013",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4894,
+    "numero": "3.4"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "tabelas_restricoes"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-014",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4900,
+    "numero": "3.5"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "tabelas_restricoes"
+   },
+   "programa": "PRG3-04"
+  },
+  {
+   "id": "A3-015",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.md",
+    "linha": 4934,
+    "numero": "3.6"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte3/parte3_figuras.py",
+    "funcao": "tabelas"
+   },
+   "programa": "PRG3-04"
+  }
+ ],
+ "equacoes": [
+  {
+   "numero": "3.17",
+   "origem": "contexto/dissertacao_AnaOvidio.md:4636",
+   "descricao": "limites de 95% das taxas simuladas de erro tipo I e de poder",
+   "implementada_em": "legado/parte3/parte3_restricoes.py:250",
+   "programa": "PRG3-03"
+  }
+ ],
+ "parametros": [
+  {
+   "nome": "SIGMA",
+   "valor": 1.5,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.md:4884",
+   "origem_codigo": "legado/parte3/parte3_simulacao.py:20",
+   "confere": true
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L3-M-001",
+   "pergunta": "As Figuras 3.1 e 3.5 foram desenhadas por algum programa? Qual?",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  }
+ ]
+}

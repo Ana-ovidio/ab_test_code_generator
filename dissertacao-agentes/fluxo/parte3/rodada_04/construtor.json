@@ -1,0 +1,66 @@
+{
+ "agente": "construtor",
+ "parte": "parte3",
+ "rodada": 4,
+ "veredito": "aprovado",
+ "resumo": "Rodada 4: nenhum arquivo de código, teste, configuração ou documentação foi alterado. A única pendência aberta da rodada 3 (P3-VAL-001, bloqueante, do validador) não pedia mudança no código construído e foi resolvida fora dele: depois da rodada 3 a sessão principal alterou ferramentas/referencia_parte3.py (decisão registrada em fluxo/parte3/APROVACAO.md:22), que agora compara os números de ponto flutuante pela diferença absoluta com a tolerancia_sugerida do arquivo de referência (1e-8) e inteiros, textos e estrutura por igualdade; kb/valores_referencia_parte3.json não mudou. Reexecutado nesta rodada: python ferramentas/referencia_parte3.py --conferir termina com código 0 ('valores de referência conferem com o código antigo', maior diferença 3,3e-9; fluxo/parte3/rodada_04/logs/construtor_referencia.txt). A pendência é respondida como 'recusada' só porque o contrato não permite 'implementada' sem alteração do código pelo construtor; não é discordância. python -m pytest -q: 257 testes passam, 0 pulados (2 min 49 s; logs/construtor_pytest.txt). python -m abssm parte3 tudo --perfil rapido --do-zero termina com código 0 em 55 s (logs/construtor_rapido.txt). Não feito: execução completa (proibida ao construtor); Tabelas 3.4 a 3.6, Figuras 3.8 e 3.9, resumos de PRG3-07 e a conferência do sorteio simples com 1.000 sorteios seguem sem comparação com o texto e ficam para a autora. A alteração da ferramenta de conferência foi feita pela sessão principal a partir de uma leitura da resposta da autora que o próprio APROVACAO.md marca como interpretação; o construtor não a avaliou além de reexecutar o comando.",
+ "alteracoes": [
+  {
+   "arquivo": "fluxo/parte3/rodada_04/logs/construtor_pytest.txt",
+   "tipo": "criado",
+   "motivo": "saída de python -m pytest -q -rsxX desta rodada"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_04/logs/construtor_referencia.txt",
+   "tipo": "criado",
+   "motivo": "saída de python ferramentas/referencia_parte3.py --conferir desta rodada (P3-VAL-001)"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_04/logs/construtor_rapido.txt",
+   "tipo": "criado",
+   "motivo": "saída de python -m abssm parte3 tudo --perfil rapido --do-zero desta rodada"
+  }
+ ],
+ "respostas": [
+  {
+   "id_pendencia": "P3-VAL-001",
+   "resposta": "recusada",
+   "justificativa": "Nenhuma alteração do construtor: não havia o que mudar em src/, tests/ ou configs/. A causa foi tratada pela sessão principal em ferramentas/referencia_parte3.py, que passou a comparar floats com a tolerância de 1e-8 declarada no arquivo de referência (decisão em fluxo/parte3/APROVACAO.md). Reexecutado nesta rodada, o comando --conferir termina com código 0 (maior diferença 3,3e-9). Marcada como recusada, e não implementada, porque o código construído não foi alterado; cabe ao validador reexecutar e encerrar.",
+   "evidencias": [
+    {
+     "arquivo": "fluxo/parte3/APROVACAO.md",
+     "linha": 22,
+     "nota": "decisão sobre P3-VAL-001 depois da rodada 03"
+    },
+    {
+     "arquivo": "ferramentas/referencia_parte3.py",
+     "linha": 67,
+     "nota": "compara: floats por diferença absoluta, demais por igualdade"
+    },
+    {
+     "arquivo": "ferramentas/referencia_parte3.py",
+     "linha": 105,
+     "nota": "tolerância lida de tolerancia_sugerida do arquivo gravado"
+    },
+    {
+     "arquivo": "kb/valores_referencia_parte3.json",
+     "linha": 3,
+     "nota": "tolerancia_sugerida 1e-08"
+    }
+   ]
+  }
+ ],
+ "escolhas": [],
+ "lacunas": [
+  {
+   "id": "L3-C-001",
+   "pergunta": "As Figuras 3.1 e 3.5 foram desenhadas só a partir dos textos das caixas; disposição, setas e tons são escolhas (E3-08-02 a E3-08-07). Há os arquivos originais para comparar, ou a autora aprova as figuras geradas em figuras/fig_3_1_procedimento.pdf e figuras/fig_3_5_algoritmo.pdf? (mesma questão de L3-M-010, que continua aberta)",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  },
+  {
+   "id": "L3-C-002",
+   "pergunta": "Continua sem resposta (L3-M-008; a autora respondeu 'nao sei responder'): a convergência, as frações de sigma_xi abaixo de 0,005 e as médias de phi da linha 4982 vêm das réplicas sem efeito, das com efeito ou das duas? O programa de resumos grava as três variantes e indica como principal a das réplicas sem efeito (escolha E3-07-02); só a execução completa permite confirmar.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  }
+ ]
+}

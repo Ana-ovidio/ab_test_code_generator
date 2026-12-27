@@ -1,0 +1,7 @@
+{
+  "_comentario": "Liga cada parte do fluxo aos capítulos e apêndices do texto de contexto. Os prefixos são os da numeração de seções, figuras, tabelas e equações (Figura 3.4 -> prefixo 3; Seção A.2 -> prefixo A). Se a numeração dos capítulos mudar, edite só este arquivo.",
+  "parte1": {"prefixos": ["1"], "descricao": "Testes A/B sem interferência"},
+  "parte2": {"prefixos": ["2", "A"], "descricao": "Testes A/B com interferência (e Apêndice A)"},
+  "parte3": {"prefixos": ["3", "B"], "descricao": "Dimensionamento do experimento (e Apêndice B)"},
+  "reais": {"prefixos": [], "descricao": "Aplicação a dados reais (capítulo ainda não escrito)"}
+}

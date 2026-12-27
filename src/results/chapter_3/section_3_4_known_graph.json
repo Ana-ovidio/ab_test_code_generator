@@ -1,0 +1,93 @@
+{
+ "T_graph": 21,
+ "durations": [
+  {
+   "T": 7,
+   "n": null,
+   "feasible": false
+  },
+  {
+   "T": 14,
+   "n": null,
+   "feasible": false
+  },
+  {
+   "T": 21,
+   "n": 200,
+   "feasible": true,
+   "total": 4200,
+   "cost": 4200.0,
+   "iterations": 0,
+   "power": 0.863260889370522,
+   "mde": 0.18340680465441028
+  },
+  {
+   "T": 28,
+   "n": 200,
+   "feasible": true,
+   "total": 5600,
+   "cost": 5600.0,
+   "iterations": 0,
+   "power": 0.9415249567672048,
+   "mde": 0.1588349520640311
+  },
+  {
+   "T": 35,
+   "n": 200,
+   "feasible": true,
+   "total": 7000,
+   "cost": 7000.0,
+   "iterations": 0,
+   "power": 0.9763770535847954,
+   "mde": 0.14206630001066242
+  },
+  {
+   "T": 42,
+   "n": 200,
+   "feasible": true,
+   "total": 8400,
+   "cost": 8400.0,
+   "iterations": 0,
+   "power": 0.9908755744920661,
+   "mde": 0.1296881952973113
+  },
+  {
+   "T": 49,
+   "n": 200,
+   "feasible": true,
+   "total": 9800,
+   "cost": 9800.0,
+   "iterations": 0,
+   "power": 0.9966022456804717,
+   "mde": 0.12006793791085725
+  },
+  {
+   "T": 56,
+   "n": 200,
+   "feasible": true,
+   "total": 11200,
+   "cost": 11200.0,
+   "iterations": 0,
+   "power": 0.9987728213418452,
+   "mde": 0.11231327170068546
+  }
+ ],
+ "planned_standard_errors": [
+  {
+   "units_per_region": 10,
+   "n": 1000,
+   "effective_neighbors": 9,
+   "direct": 0.020701966779716113,
+   "spillover": 0.06210590032583993,
+   "global": 0.06546536705578745
+  },
+  {
+   "units_per_region": 20,
+   "n": 2000,
+   "effective_neighbors": 19,
+   "direct": 0.014638501094031947,
+   "spillover": 0.06380774693841268,
+   "global": 0.06546536705459509
+  }
+ ]
+}

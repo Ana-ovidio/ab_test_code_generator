@@ -1,0 +1,218 @@
+{
+ "name": "section_3_5",
+ "failed": [],
+ "checks": [
+  {
+   "id": "kappa_fine_candidate",
+   "description": "kappa = (m_cand - 1)/(m - 1) with m = 10 and m_cand = 5",
+   "reference": "dissertacao_AnaOvidio.md:4880",
+   "computed": 0.4444444444444444,
+   "expected": "0.44",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "f_min_rho_1",
+   "description": "f_min with rho_max = 1 and kappa = 4/9",
+   "reference": "dissertacao_AnaOvidio.md:4860",
+   "computed": 0.4444444444444444,
+   "expected": "0.44",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "worst_case_duration_rho_1",
+   "description": "duration of equation (3.25) with 200 blocks and rho_max = 1",
+   "reference": "dissertacao_AnaOvidio.md:4860",
+   "computed": {
+    "exact": 44.70182286203503,
+    "periods": 45,
+    "whole_weeks": 49
+   },
+   "expected": "45 períodos; 49 em semanas inteiras",
+   "passed": true,
+   "criterion": "ceiling and multiple of 7"
+  },
+  {
+   "id": "worst_case_duration_rho_1_literal_kappa",
+   "description": "same computation with the literal kappa = 0.44 (recorded; the author confirmed 4/9)",
+   "reference": "dissertacao_AnaOvidio.md:4860",
+   "computed": {
+    "exact": 45.609450935654564,
+    "periods": 46
+   },
+   "expected": null,
+   "passed": null,
+   "criterion": "not compared"
+  },
+  {
+   "id": "f_min_rho_0.5",
+   "description": "f_min with rho_max = 0.5 and kappa = 4/9",
+   "reference": "dissertacao_AnaOvidio.md:4860",
+   "computed": 0.7222222222222222,
+   "expected": "0.72",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "worst_case_duration_rho_0.5",
+   "description": "duration of equation (3.25) with 200 blocks and rho_max = 0.5",
+   "reference": "dissertacao_AnaOvidio.md:4860",
+   "computed": {
+    "exact": 16.92850096550439,
+    "periods": 17,
+    "whole_weeks": 21
+   },
+   "expected": "17 períodos; 21 em semanas inteiras",
+   "passed": true,
+   "criterion": "ceiling and multiple of 7"
+  },
+  {
+   "id": "worst_case_duration_rho_0.5_literal_kappa",
+   "description": "same computation with the literal kappa = 0.44 (recorded; the author confirmed 4/9)",
+   "reference": "dissertacao_AnaOvidio.md:4860",
+   "computed": {
+    "exact": 17.033159145722845,
+    "periods": 18
+   },
+   "expected": null,
+   "passed": null,
+   "criterion": "not compared"
+  },
+  {
+   "id": "factor_quadruples",
+   "description": "1/f_min^2 with rho_max = 1 and kappa_min = 0.5",
+   "reference": "dissertacao_AnaOvidio.md:4880",
+   "computed": 4.0,
+   "expected": "4",
+   "passed": true,
+   "criterion": "rounded to 6 decimal places"
+  },
+  {
+   "id": "planned_power_graph_m5_2places",
+   "description": "planned power 'graph_m5'",
+   "reference": "dissertacao_AnaOvidio.md:4880",
+   "computed": 0.8770556990491044,
+   "expected": "0.88",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "planned_power_graph_m10_2places",
+   "description": "planned power 'graph_m10'",
+   "reference": "dissertacao_AnaOvidio.md:4880",
+   "computed": 0.8632608892629811,
+   "expected": "0.86",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "planned_power_graph_m20_2places",
+   "description": "planned power 'graph_m20'",
+   "reference": "dissertacao_AnaOvidio.md:4880",
+   "computed": 0.579389264412898,
+   "expected": "0.58",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "planned_power_spillover_m5_2places",
+   "description": "planned power 'spillover_m5'",
+   "reference": "dissertacao_AnaOvidio.md:4880",
+   "computed": 0.4842005934494979,
+   "expected": "0.48",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "planned_power_constant_diff_means_3places",
+   "description": "planned power 'constant_diff_means'",
+   "reference": "dissertacao_AnaOvidio.md:4934",
+   "computed": 0.6213894255061666,
+   "expected": "0.621",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "planned_power_constant_ss_3places",
+   "description": "planned power 'constant_ss'",
+   "reference": "dissertacao_AnaOvidio.md:4936",
+   "computed": 0.8026510032486489,
+   "expected": "0.803",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "planned_power_varying_ss_3places",
+   "description": "planned power 'varying_ss'",
+   "reference": "dissertacao_AnaOvidio.md:4940",
+   "computed": 0.8002058212726219,
+   "expected": "0.800",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "planned_power_varying_n_constant_3places",
+   "description": "planned power 'varying_n_constant'",
+   "reference": "dissertacao_AnaOvidio.md:4948",
+   "computed": 0.556398147670219,
+   "expected": "0.556",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "planned_power_graph_m10_3places",
+   "description": "planned power 'graph_m10'",
+   "reference": "dissertacao_AnaOvidio.md:4952",
+   "computed": 0.8632608892629811,
+   "expected": "0.863",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "planned_power_graph_m5_3places",
+   "description": "planned power 'graph_m5'",
+   "reference": "dissertacao_AnaOvidio.md:4954",
+   "computed": 0.8770556990491044,
+   "expected": "0.877",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "planned_power_graph_m20_3places",
+   "description": "planned power 'graph_m20'",
+   "reference": "dissertacao_AnaOvidio.md:4954",
+   "computed": 0.579389264412898,
+   "expected": "0.579",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "planned_power_spillover_m5_3places",
+   "description": "planned power 'spillover_m5'",
+   "reference": "dissertacao_AnaOvidio.md:4960",
+   "computed": 0.4842005934494979,
+   "expected": "0.484",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "planned_power_spillover_m5_robust_3places",
+   "description": "planned power 'spillover_m5_robust'",
+   "reference": "dissertacao_AnaOvidio.md:4960",
+   "computed": 0.8347784353527018,
+   "expected": "0.835",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "robust_duration",
+   "description": "worst-case duration of the finest candidate (enumeration)",
+   "reference": "dissertacao_AnaOvidio.md:4880",
+   "computed": 49,
+   "expected": "49",
+   "passed": true,
+   "criterion": "equality"
+  }
+ ]
+}

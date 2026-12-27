@@ -1,0 +1,28 @@
+{
+ "agente": "revisor",
+ "parte": "parte3",
+ "rodada": 3,
+ "veredito": "aprovado",
+ "resumo": "Terceira revisão. Lidos inteiros os seis arquivos de código, configuração, teste e documentação listados em alteracoes de fluxo/parte3/rodada_03/construtor.json (os dois arquivos de log do construtor não foram lidos: a execução é do validador). A única pendência que estava aberta no parecer anterior, P3-REV-010 (melhoria), foi implementada e conferida por leitura: a ordem 0,975 do quantil da margem de Monte Carlo saiu do código e está em [conferencias] de configs/parte3.toml, com campo em ConfigConferencias, validação ao carregar, teste que fixa os três valores da linha 4696 do texto e registro em E3-06-12. A conta é a mesma (norm.ppf da ordem lida, passada a formulas.margem_de_monte_carlo); não houve troca por quantil_dos_limites nem por 1 - alfa/2, e não resta literal 0.975 em src/abssm. Nenhuma pendência nova: a partir da rodada 3 só caberia bloqueante, e não encontrei nenhuma. Nenhuma melhoria foi recusada ou contestada nas três rodadas, portanto nada foi para fluxo/parte3/BACKLOG.md (o arquivo não foi criado). Observações sem pendência: (1) o intervalo aceito na validação de quantil_da_margem (entre 0,5 e 1, src/abssm/parte3/parametros.py:290) consta das escolhas do parecer do construtor, mas a linha E3-06-12 de docs/escolhas_de_implementacao.md:65 não o cita; é só validação de fronteira, sem efeito em nenhuma conta, como as demais faixas de validação do mesmo arquivo, que também não têm linha própria; (2) a mudança deslocou em três linhas as tolerâncias do Apêndice B.1 em configs/parte3.toml (agora linhas 128 a 130); procurei referências do tipo parte3.toml:<linha> em src, docs, tests e configs e não há nenhuma, de modo que nada ficou apontando para a linha antiga dentro do repositório; a evidência configs/parte3.toml:125 do meu parecer da rodada 2 (P3-REV-004) valia para o arquivo daquela rodada; (3) a pendência P3-VAL-001, recusada pelo construtor, é do validador e trata de ferramentas/ e kb/, fora do que o revisor avalia; (4) continuam valendo as observações da rodada 2 sobre a duração acumulada com --so-emv (E3-G-18) e sobre o campo versao_do_codigo sair com commit nulo enquanto a pasta não for um repositório git: convém fazer o primeiro registro local antes da execução completa; (5) python -m compileall em src passou; nenhum verificador estático foi instalado. Nada a encaminhar ao matemático.",
+ "pendencias": [
+  {
+   "id": "P3-REV-010",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "O quantil 0,975 da margem de Monte Carlo (Subseção 3.3.1) estava como literal no código. Conferido: a chave quantil_da_margem = 0.975 está em [conferencias] de configs/parte3.toml com a linha do texto e a nota de que não é [teste] quantil_dos_limites; há o campo em ConfigConferencias e validação com mensagem que diz o que corrigir; conferencias_subsecao_3_3_1 lê a ordem da configuração e aplica norm.ppf como antes; o teste fixa (0.975, 0.98, 10000) e há caso de configuração inválida; E3-06-12 registra que o quantil é o exato e onde fica.",
+   "evidencias": [
+    {"arquivo": "configs/parte3.toml", "linha": 118, "nota": "quantil_da_margem = 0.975, ctx:4696"},
+    {"arquivo": "src/abssm/parte3/parametros.py", "linha": 151, "nota": "campo em ConfigConferencias"},
+    {"arquivo": "src/abssm/parte3/parametros.py", "linha": 290, "nota": "validação na fronteira"},
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 273, "nota": "norm.ppf(config.quantil_da_margem)"},
+    {"arquivo": "src/abssm/parte3/formulas.py", "linha": 110, "nota": "margem_de_monte_carlo inalterada"},
+    {"arquivo": "tests/unitarios/test_infra_e_resumos.py", "linha": 43, "nota": "fixa os três valores da linha 4696"},
+    {"arquivo": "tests/unitarios/test_infra_e_resumos.py", "linha": 58, "nota": "configuração inválida"},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 65, "nota": "E3-06-12"},
+    {"arquivo": "contexto/dissertacao_AnaOvidio.md", "linha": 4696, "nota": "\"a margem de z0,975 erros-padrão\""}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: os valores saem do código e vão para arquivos de configuração)"
+  }
+ ],
+ "lacunas": []
+}

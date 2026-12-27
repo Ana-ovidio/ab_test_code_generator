@@ -1,0 +1,3556 @@
+{
+ "pasta": "contexto",
+ "arquivos": [
+  "contexto/dissertacao_AnaOvidio.md"
+ ],
+ "partes": {
+  "parte1": [
+   "1"
+  ],
+  "parte2": [
+   "2",
+   "A"
+  ],
+  "parte3": [
+   "3",
+   "B"
+  ],
+  "reais": []
+ },
+ "resumo": {
+  "arquivos": 1,
+  "figuras": 31,
+  "tabelas": 33,
+  "equacoes": 165,
+  "secoes": 115,
+  "por_parte": {
+   "parte1": {
+    "figuras": 6,
+    "tabelas": 8,
+    "equacoes": 86,
+    "pistas": 17
+   },
+   "parte2": {
+    "figuras": 16,
+    "tabelas": 19,
+    "equacoes": 47,
+    "pistas": 18
+   },
+   "parte3": {
+    "figuras": 9,
+    "tabelas": 6,
+    "equacoes": 32,
+    "pistas": 19
+   },
+   "reais": {
+    "figuras": 0,
+    "tabelas": 0,
+    "equacoes": 0,
+    "pistas": 0
+   }
+  }
+ },
+ "secoes": [
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1,
+   "nivel": 1,
+   "numero": null,
+   "titulo": "Sumário",
+   "prefixo": null,
+   "linha_fim": 54,
+   "parte": null
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 55,
+   "nivel": 1,
+   "numero": "1",
+   "titulo": "Capítulo 1 Testes A/B sem interferência: modelos, exemplos e simulação",
+   "prefixo": "1",
+   "linha_fim": 2291,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 63,
+   "nivel": 2,
+   "numero": "1.1",
+   "titulo": "Testes A/B Simples",
+   "prefixo": "1",
+   "linha_fim": 426,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 65,
+   "nivel": 3,
+   "numero": "1.1.1",
+   "titulo": "Impacto da causalidade nas métricas de experimento",
+   "prefixo": "1",
+   "linha_fim": 74,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 75,
+   "nivel": 3,
+   "numero": "1.1.2",
+   "titulo": "Modelo linear simples para uma métrica de experimento",
+   "prefixo": "1",
+   "linha_fim": 108,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 109,
+   "nivel": 3,
+   "numero": "1.1.3",
+   "titulo": "A Linearidade dos Parâmetros.",
+   "prefixo": "1",
+   "linha_fim": 168,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 169,
+   "nivel": 3,
+   "numero": "1.1.4",
+   "titulo": "O posto da matriz de desenho.",
+   "prefixo": "1",
+   "linha_fim": 188,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 189,
+   "nivel": 3,
+   "numero": "1.1.5",
+   "titulo": "Propriedades do estimador e da estimação da variância.",
+   "prefixo": "1",
+   "linha_fim": 310,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 311,
+   "nivel": 3,
+   "numero": "1.1.6",
+   "titulo": "Exemplo numérico ilustrativo",
+   "prefixo": "1",
+   "linha_fim": 426,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 427,
+   "nivel": 2,
+   "numero": "1.2",
+   "titulo": "Inclusão de tendência e sazonalidade na métrica do experimento",
+   "prefixo": "1",
+   "linha_fim": 984,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 431,
+   "nivel": 3,
+   "numero": "1.2.1",
+   "titulo": "Formulação da métrica.",
+   "prefixo": "1",
+   "linha_fim": 480,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 481,
+   "nivel": 3,
+   "numero": "1.2.2",
+   "titulo": "Variância do estimador do efeito de tratamento.",
+   "prefixo": "1",
+   "linha_fim": 888,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 889,
+   "nivel": 3,
+   "numero": "1.2.3",
+   "titulo": "Exemplo numérico ilustrativo",
+   "prefixo": "1",
+   "linha_fim": 984,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 985,
+   "nivel": 2,
+   "numero": "1.3",
+   "titulo": "Avaliação da métrica do experimento quando tendência e sazonalidade são variáveis aleatórias",
+   "prefixo": "1",
+   "linha_fim": 1682,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 991,
+   "nivel": 3,
+   "numero": "1.3.1",
+   "titulo": "O efeito do tratamento τ é invariável no tempo",
+   "prefixo": "1",
+   "linha_fim": 1178,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1179,
+   "nivel": 3,
+   "numero": "1.3.2",
+   "titulo": "Agregação por grupo.",
+   "prefixo": "1",
+   "linha_fim": 1242,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1243,
+   "nivel": 3,
+   "numero": "1.3.3",
+   "titulo": "Uso do filtro de Kalman para fornecer a estimativa dos estados e quantificar a incerteza associada a ela.",
+   "prefixo": "1",
+   "linha_fim": 1308,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1309,
+   "nivel": 3,
+   "numero": "1.3.4",
+   "titulo": "Estimação dos hiperparâmetros e dos estados no filtro de Kalman",
+   "prefixo": "1",
+   "linha_fim": 1384,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1385,
+   "nivel": 3,
+   "numero": "1.3.5",
+   "titulo": "Exemplo numérico ilustrativo",
+   "prefixo": "1",
+   "linha_fim": 1682,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1683,
+   "nivel": 2,
+   "numero": "1.4",
+   "titulo": "Efeito do tratamento variável no tempo",
+   "prefixo": "1",
+   "linha_fim": 2072,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1689,
+   "nivel": 3,
+   "numero": "1.4.1",
+   "titulo": "Dinâmica do efeito.",
+   "prefixo": "1",
+   "linha_fim": 1734,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1735,
+   "nivel": 3,
+   "numero": "1.4.2",
+   "titulo": "Comportamento de longo prazo do efeito.",
+   "prefixo": "1",
+   "linha_fim": 1774,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1775,
+   "nivel": 3,
+   "numero": "1.4.3",
+   "titulo": "Modelo linear simples com efeito por período.",
+   "prefixo": "1",
+   "linha_fim": 1790,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1791,
+   "nivel": 3,
+   "numero": "1.4.4",
+   "titulo": "Modelo com tendência e sazonalidade determinísticas.",
+   "prefixo": "1",
+   "linha_fim": 1822,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1823,
+   "nivel": 3,
+   "numero": "1.4.5",
+   "titulo": "Modelo em espaço de estados.",
+   "prefixo": "1",
+   "linha_fim": 1912,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1913,
+   "nivel": 3,
+   "numero": "1.4.6",
+   "titulo": "Interpretação: o filtro como média móvel exponencial.",
+   "prefixo": "1",
+   "linha_fim": 1940,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1941,
+   "nivel": 3,
+   "numero": "1.4.7",
+   "titulo": "Propriedades assintóticas.",
+   "prefixo": "1",
+   "linha_fim": 1984,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1985,
+   "nivel": 3,
+   "numero": "1.4.8",
+   "titulo": "Estimação dos hiperparâmetros e teste de constância do efeito.",
+   "prefixo": "1",
+   "linha_fim": 2014,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2015,
+   "nivel": 3,
+   "numero": "1.4.9",
+   "titulo": "Estimativas filtradas, suavizadas e efeito médio no período.",
+   "prefixo": "1",
+   "linha_fim": 2072,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2073,
+   "nivel": 2,
+   "numero": "1.5",
+   "titulo": "Estudo de simulação",
+   "prefixo": "1",
+   "linha_fim": 2291,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2079,
+   "nivel": 3,
+   "numero": "1.5.1",
+   "titulo": "Estrutura comum.",
+   "prefixo": "1",
+   "linha_fim": 2088,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2089,
+   "nivel": 3,
+   "numero": "1.5.2",
+   "titulo": "Fatores do desenho.",
+   "prefixo": "1",
+   "linha_fim": 2113,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2114,
+   "nivel": 3,
+   "numero": "1.5.3",
+   "titulo": "Modelos e medidas de desempenho.",
+   "prefixo": "1",
+   "linha_fim": 2121,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2122,
+   "nivel": 3,
+   "numero": "1.5.4",
+   "titulo": "Procedimento.",
+   "prefixo": "1",
+   "linha_fim": 2141,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2142,
+   "nivel": 3,
+   "numero": "1.5.5",
+   "titulo": "Ilustração.",
+   "prefixo": "1",
+   "linha_fim": 2145,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2146,
+   "nivel": 3,
+   "numero": "1.5.6",
+   "titulo": "Efeito constante.",
+   "prefixo": "1",
+   "linha_fim": 2261,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2262,
+   "nivel": 3,
+   "numero": "1.5.7",
+   "titulo": "Efeito no último dia.",
+   "prefixo": "1",
+   "linha_fim": 2271,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2272,
+   "nivel": 3,
+   "numero": "1.5.8",
+   "titulo": "Efeito de longo prazo.",
+   "prefixo": "1",
+   "linha_fim": 2287,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2288,
+   "nivel": 3,
+   "numero": "1.5.9",
+   "titulo": "Síntese.",
+   "prefixo": "1",
+   "linha_fim": 2291,
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2292,
+   "nivel": 1,
+   "numero": "2",
+   "titulo": "Capítulo 2 Testes A/B com interferência: modelos, exemplos e simulação",
+   "prefixo": "2",
+   "linha_fim": 4251,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2312,
+   "nivel": 2,
+   "numero": "2.1",
+   "titulo": "Visão geral do capítulo",
+   "prefixo": "2",
+   "linha_fim": 2383,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2314,
+   "nivel": 3,
+   "numero": "2.1.1",
+   "titulo": "Exemplo Motivador",
+   "prefixo": "2",
+   "linha_fim": 2353,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2354,
+   "nivel": 3,
+   "numero": "2.1.2",
+   "titulo": "Organização do capítulo.",
+   "prefixo": "2",
+   "linha_fim": 2383,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2384,
+   "nivel": 2,
+   "numero": "2.2",
+   "titulo": "Interferência no modelo linear simples",
+   "prefixo": "2",
+   "linha_fim": 3331,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2388,
+   "nivel": 3,
+   "numero": "2.2.1",
+   "titulo": "Resultados potenciais com interferência",
+   "prefixo": "2",
+   "linha_fim": 2425,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2426,
+   "nivel": 3,
+   "numero": "2.2.2",
+   "titulo": "Grafo e matriz de pesos",
+   "prefixo": "2",
+   "linha_fim": 2485,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2486,
+   "nivel": 3,
+   "numero": "2.2.3",
+   "titulo": "Exposição ao tratamento dos vizinhos",
+   "prefixo": "2",
+   "linha_fim": 2557,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2558,
+   "nivel": 3,
+   "numero": "2.2.4",
+   "titulo": "Número efetivo de vizinhos",
+   "prefixo": "2",
+   "linha_fim": 2653,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2654,
+   "nivel": 3,
+   "numero": "2.2.5",
+   "titulo": "Modelo linear de exposição",
+   "prefixo": "2",
+   "linha_fim": 2751,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2752,
+   "nivel": 3,
+   "numero": "2.2.6",
+   "titulo": "Efeitos de interesse",
+   "prefixo": "2",
+   "linha_fim": 2833,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2834,
+   "nivel": 3,
+   "numero": "2.2.7",
+   "titulo": "Forma matricial e estimação por mínimos quadrados",
+   "prefixo": "2",
+   "linha_fim": 2895,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2896,
+   "nivel": 3,
+   "numero": "2.2.8",
+   "titulo": "Variância dos estimadores",
+   "prefixo": "2",
+   "linha_fim": 2985,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2986,
+   "nivel": 3,
+   "numero": "2.2.9",
+   "titulo": "Regime de interferência e precisão",
+   "prefixo": "2",
+   "linha_fim": 3015,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3016,
+   "nivel": 3,
+   "numero": "2.2.10",
+   "titulo": "Diferença de médias quando o grafo é desconhecido",
+   "prefixo": "2",
+   "linha_fim": 3137,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3138,
+   "nivel": 3,
+   "numero": "2.2.11",
+   "titulo": "Hipóteses embutidas no modelo",
+   "prefixo": "2",
+   "linha_fim": 3295,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3296,
+   "nivel": 3,
+   "numero": null,
+   "titulo": "Síntese da seção",
+   "prefixo": "2",
+   "linha_fim": 3331,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3332,
+   "nivel": 2,
+   "numero": "2.3",
+   "titulo": "Interferência com tendência e sazonalidade",
+   "prefixo": "2",
+   "linha_fim": 3583,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3336,
+   "nivel": 3,
+   "numero": "2.3.1",
+   "titulo": "Modelo, alcance da interferência e fontes de variação da exposição",
+   "prefixo": "2",
+   "linha_fim": 3441,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3442,
+   "nivel": 3,
+   "numero": "2.3.2",
+   "titulo": "O que a regressão sem termo de vizinhança estima",
+   "prefixo": "2",
+   "linha_fim": 3461,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3462,
+   "nivel": 3,
+   "numero": "2.3.3",
+   "titulo": "Estimação com o grafo conhecido",
+   "prefixo": "2",
+   "linha_fim": 3495,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3496,
+   "nivel": 3,
+   "numero": "2.3.4",
+   "titulo": "Estimação sem o grafo",
+   "prefixo": "2",
+   "linha_fim": 3543,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3544,
+   "nivel": 3,
+   "numero": "2.3.5",
+   "titulo": "Exemplo: o anel em três períodos",
+   "prefixo": "2",
+   "linha_fim": 3547,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3548,
+   "nivel": 3,
+   "numero": "2.3.6",
+   "titulo": "Síntese e limite dos estimadores",
+   "prefixo": "2",
+   "linha_fim": 3583,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3584,
+   "nivel": 2,
+   "numero": "2.4",
+   "titulo": "Interferência no modelo em espaço de estados",
+   "prefixo": "2",
+   "linha_fim": 3799,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3588,
+   "nivel": 3,
+   "numero": "2.4.1",
+   "titulo": "Modelo",
+   "prefixo": "2",
+   "linha_fim": 3619,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3620,
+   "nivel": 3,
+   "numero": "2.4.2",
+   "titulo": "Exemplo",
+   "prefixo": "2",
+   "linha_fim": 3623,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3624,
+   "nivel": 3,
+   "numero": "2.4.3",
+   "titulo": "Extensões do modelo conforme a informação sobre o grafo",
+   "prefixo": "2",
+   "linha_fim": 3741,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3742,
+   "nivel": 3,
+   "numero": "2.4.4",
+   "titulo": "Separar as duas fontes.",
+   "prefixo": "2",
+   "linha_fim": 3769,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3770,
+   "nivel": 3,
+   "numero": "2.4.5",
+   "titulo": "Condições de validade dos modelos",
+   "prefixo": "2",
+   "linha_fim": 3799,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3800,
+   "nivel": 2,
+   "numero": "2.5",
+   "titulo": "Interferência com efeito variável no tempo",
+   "prefixo": "2",
+   "linha_fim": 3999,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3861,
+   "nivel": 3,
+   "numero": "2.5.1",
+   "titulo": "Os quatro efeitos que o modelo entrega",
+   "prefixo": "2",
+   "linha_fim": 3912,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3913,
+   "nivel": 3,
+   "numero": "2.5.2",
+   "titulo": "Identificação",
+   "prefixo": "2",
+   "linha_fim": 3950,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3951,
+   "nivel": 3,
+   "numero": "2.5.3",
+   "titulo": "Ilustração",
+   "prefixo": "2",
+   "linha_fim": 3978,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3979,
+   "nivel": 3,
+   "numero": "2.5.4",
+   "titulo": "Condições de validade dos modelos",
+   "prefixo": "2",
+   "linha_fim": 3999,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4000,
+   "nivel": 2,
+   "numero": "2.6",
+   "titulo": "Estudo de simulação",
+   "prefixo": "2",
+   "linha_fim": 4251,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4004,
+   "nivel": 3,
+   "numero": "2.6.1",
+   "titulo": "Objetivos",
+   "prefixo": "2",
+   "linha_fim": 4007,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4008,
+   "nivel": 3,
+   "numero": "2.6.2",
+   "titulo": "Mecanismo gerador dos dados",
+   "prefixo": "2",
+   "linha_fim": 4025,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4026,
+   "nivel": 3,
+   "numero": "2.6.3",
+   "titulo": "Alvos da estimação",
+   "prefixo": "2",
+   "linha_fim": 4037,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4038,
+   "nivel": 3,
+   "numero": "2.6.4",
+   "titulo": "Métodos de estimação",
+   "prefixo": "2",
+   "linha_fim": 4077,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4078,
+   "nivel": 3,
+   "numero": "2.6.5",
+   "titulo": "Medidas de desempenho e previsões",
+   "prefixo": "2",
+   "linha_fim": 4111,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4112,
+   "nivel": 3,
+   "numero": "2.6.6",
+   "titulo": "Resultados com efeito direto constante",
+   "prefixo": "2",
+   "linha_fim": 4177,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4178,
+   "nivel": 3,
+   "numero": "2.6.7",
+   "titulo": "Resultados com efeito direto variável no tempo",
+   "prefixo": "2",
+   "linha_fim": 4247,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4248,
+   "nivel": 3,
+   "numero": "2.6.8",
+   "titulo": "Síntese e limitações",
+   "prefixo": "2",
+   "linha_fim": 4251,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4252,
+   "nivel": 1,
+   "numero": "3",
+   "titulo": "Capítulo 3 Dimensionamento do experimento",
+   "prefixo": "3",
+   "linha_fim": 4985,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4306,
+   "nivel": 2,
+   "numero": "3.1",
+   "titulo": "Poder, significância e efeito mínimo detectável",
+   "prefixo": "3",
+   "linha_fim": 4393,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4394,
+   "nivel": 2,
+   "numero": "3.2",
+   "titulo": "Poder no modelo em espaço de estados sem interferência entre as unidades",
+   "prefixo": "3",
+   "linha_fim": 4571,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4422,
+   "nivel": 3,
+   "numero": "3.2.1",
+   "titulo": "Efeito constante",
+   "prefixo": "3",
+   "linha_fim": 4475,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4476,
+   "nivel": 3,
+   "numero": "3.2.2",
+   "titulo": "Efeito variável no tempo",
+   "prefixo": "3",
+   "linha_fim": 4571,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4572,
+   "nivel": 2,
+   "numero": "3.3",
+   "titulo": "Problema de otimização e método de solução",
+   "prefixo": "3",
+   "linha_fim": 4699,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4618,
+   "nivel": 3,
+   "numero": "3.3.1",
+   "titulo": "Restrições verificadas por simulação",
+   "prefixo": "3",
+   "linha_fim": 4699,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4700,
+   "nivel": 2,
+   "numero": "3.4",
+   "titulo": "Dimensionamento com grafo conhecido",
+   "prefixo": "3",
+   "linha_fim": 4823,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4824,
+   "nivel": 2,
+   "numero": "3.5",
+   "titulo": "Dimensionamento com grafo desconhecido",
+   "prefixo": "3",
+   "linha_fim": 4881,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4882,
+   "nivel": 2,
+   "numero": "3.6",
+   "titulo": "Estudo de simulação",
+   "prefixo": "3",
+   "linha_fim": 4985,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4986,
+   "nivel": 1,
+   "numero": null,
+   "titulo": "Referências",
+   "prefixo": null,
+   "linha_fim": 5125,
+   "parte": null
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5126,
+   "nivel": 1,
+   "numero": "A",
+   "titulo": "Apêndice A Demonstrações e contas do capítulo sobre interferência",
+   "prefixo": "A",
+   "linha_fim": 5777,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5136,
+   "nivel": 2,
+   "numero": "A.1",
+   "titulo": "Limites do número efetivo de vizinhos",
+   "prefixo": "A",
+   "linha_fim": 5187,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5188,
+   "nivel": 2,
+   "numero": "A.2",
+   "titulo": "Esperança da diferença de médias",
+   "prefixo": "A",
+   "linha_fim": 5353,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5354,
+   "nivel": 2,
+   "numero": "A.3",
+   "titulo": "Momentos e variação da exposição",
+   "prefixo": "A",
+   "linha_fim": 5439,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5440,
+   "nivel": 2,
+   "numero": "A.4",
+   "titulo": "Efeitos heterogêneos sem interferência",
+   "prefixo": "A",
+   "linha_fim": 5467,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5468,
+   "nivel": 2,
+   "numero": "A.5",
+   "titulo": "Efeitos heterogêneos e grafo mal especificado",
+   "prefixo": "A",
+   "linha_fim": 5521,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5522,
+   "nivel": 2,
+   "numero": "A.6",
+   "titulo": "Exemplo do fator κ e escolha do grafo pelo ajuste",
+   "prefixo": "A",
+   "linha_fim": 5541,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5542,
+   "nivel": 2,
+   "numero": "A.7",
+   "titulo": "Modelo com realimentação",
+   "prefixo": "A",
+   "linha_fim": 5581,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5582,
+   "nivel": 2,
+   "numero": "A.8",
+   "titulo": "Decomposição da exposição e médias dos grupos",
+   "prefixo": "A",
+   "linha_fim": 5603,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5604,
+   "nivel": 2,
+   "numero": "A.9",
+   "titulo": "Regressão sem termo de vizinhança",
+   "prefixo": "A",
+   "linha_fim": 5639,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5640,
+   "nivel": 2,
+   "numero": "A.10",
+   "titulo": "Informação dentro e entre períodos",
+   "prefixo": "A",
+   "linha_fim": 5663,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5664,
+   "nivel": 2,
+   "numero": "A.11",
+   "titulo": "Estimação sem o grafo",
+   "prefixo": "A",
+   "linha_fim": 5709,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5710,
+   "nivel": 2,
+   "numero": "A.12",
+   "titulo": "Agregação por estatísticas suficientes",
+   "prefixo": "A",
+   "linha_fim": 5777,
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5778,
+   "nivel": 1,
+   "numero": "B",
+   "titulo": "Apêndice B Demonstrações do Capítulo 3",
+   "prefixo": "B",
+   "linha_fim": 6104,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5792,
+   "nivel": 2,
+   "numero": "B.1",
+   "titulo": "Contraste e média do período",
+   "prefixo": "B",
+   "linha_fim": 5839,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5840,
+   "nivel": 2,
+   "numero": "B.2",
+   "titulo": "Demonstração da Proposição 3.2.1",
+   "prefixo": "B",
+   "linha_fim": 5903,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5904,
+   "nivel": 2,
+   "numero": "B.3",
+   "titulo": "Demonstração da Proposição 3.2.2",
+   "prefixo": "B",
+   "linha_fim": 5921,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5922,
+   "nivel": 2,
+   "numero": "B.4",
+   "titulo": "Demonstração da Proposição 3.3.1",
+   "prefixo": "B",
+   "linha_fim": 5937,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5938,
+   "nivel": 2,
+   "numero": "B.5",
+   "titulo": "Problema relaxado e condições de Karush–Kuhn–Tucker",
+   "prefixo": "B",
+   "linha_fim": 5991,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5992,
+   "nivel": 2,
+   "numero": "B.6",
+   "titulo": "Demonstração da Proposição 3.4.1",
+   "prefixo": "B",
+   "linha_fim": 6073,
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 6074,
+   "nivel": 2,
+   "numero": "B.7",
+   "titulo": "Demonstração da Proposição 3.5.1 e atenuação em partições encaixadas",
+   "prefixo": "B",
+   "linha_fim": 6104,
+   "parte": "parte3"
+  }
+ ],
+ "figuras": [
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 577,
+   "numero": "1.1",
+   "prefixo": "1",
+   "legenda": "Decomposição de um vetor em sua projeção sobre Col(Z) e sua componente ortogonal. A parcela PZ W pertence ao espaço gerado pelas colunas de Z, enquanto MZ W = (I − PZ )W pertence ao seu complemento ortogonal.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1611,
+   "numero": "1.2",
+   "prefixo": "1",
+   "legenda": "Exemplo numérico do filtro de Kalman: médias observadas de cada grupo (pontos) e níveis filtrados (linhas). A linha roxa é ˆμt|t, o nível estimado do controle, e a laranja, ˆμt|t + ˆτt|t, o do tratamento; a distância ent",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1639,
+   "numero": "1.3",
+   "prefixo": "1",
+   "legenda": "(a) Estimativa filtrada do efeito, com intervalo de 95%, e contraste de cada período, Dt; no período 1, ˆτ1|1 = D1. (b) Variâncias do nível e do efeito após a predição (marcadores vazios) e após a correção (marcadores ch",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2174,
+   "numero": "1.4",
+   "prefixo": "1",
+   "legenda": "Modelos com τ constante nos cenários DC e EC, primeira repetição. Acima, estimativa do efeito com os dados acumulados até o dia d; abaixo, sua variância estimada, em escala logarítmica. A linha tracejada indica o efeito ",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2210,
+   "numero": "1.5",
+   "prefixo": "1",
+   "legenda": "Versões dinâmicas dos modelos nos seis cenários, primeira repetição: estimativa do efeito no dia d com os dados disponíveis até ele. A linha tracejada indica o efeito verdadeiro de cada dia, τt, e a pontilhada, o efeito ",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2246,
+   "numero": "1.6",
+   "prefixo": "1",
+   "legenda": "Variância estimada das versões dinâmicas nos seis cenários, primeira repetição, em escala logarítmica. Os saltos correspondem a mudanças na estimativa diária de ϕ e dos hiperparâmetros.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2350,
+   "numero": "2.1",
+   "prefixo": "2",
+   "legenda": "Os três cenários do exemplo motivador. Unidades tratadas em laranja e não tratadas em lilás; cada linha liga duas unidades que disputam clientes, e o número junto de cada unidade é a sua métrica. O teste A/B mede +2, mas",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2382,
+   "numero": "2.2",
+   "prefixo": "2",
+   "legenda": "Organização do capítulo. Cada seção à direita retoma a seção correspondente do Capítulo 1 (linhas tracejadas) e acrescenta a interferência; a Seção ??, destacada, não tem correspondente, pois só existe quando se admite q",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2446,
+   "numero": "2.3",
+   "prefixo": "2",
+   "legenda": "Grafo do Exemplo 2.2.1. Cada nó é uma unidade; cada aresta liga duas unidades com clientes em comum, e o número sobre ela é o peso (a espessura da linha é proporcional a ele).",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2532,
+   "numero": "2.4",
+   "prefixo": "2",
+   "legenda": "A vizinhança de cada unidade do Exemplo 2.2.1 como uma pizza: cada fatia é um vizinho, com tamanho igual ao peso gij (uma linha de G). Com B e D tratadas, as fatias desses vizinhos ficam em laranja, e a exposição é a áre",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2800,
+   "numero": "2.5",
+   "prefixo": "2",
+   "legenda": "Os quatro cenários da unidade A. Em lilás, o cenário em que ninguém é tratado; em laranja, o cenário da implantação. O efeito global (diagonal) é a soma do efeito direto com o efeito de vizinhança.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3078,
+   "numero": "2.6",
+   "prefixo": "2",
+   "legenda": "Esperança da diferença de médias em função do número de unidades, com τ D = 2 e τ V = −1. A estimativa do teste converge para o efeito direto; a diferença em relação ao efeito global, que é o efeito da implantação, perma",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3134,
+   "numero": "2.7",
+   "prefixo": "2",
+   "legenda": "Sorteio individual e sorteio por blocos no Exemplo 2.2.1. Em amarelo, as ligações entre uma unidade tratada (laranja) e uma do controle (lilás): são elas que levam o efeito do tratamento ao grupo controle. No sorteio por",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3326,
+   "numero": "2.8",
+   "prefixo": "2",
+   "legenda": "O que estimar no modelo linear simples com interferência, conforme a pergunta e a informação disponível sobre o grafo. A diferença de médias é a da equação (1.5), analisada na Proposição 2.2.5; os mínimos quadrados são o",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3392,
+   "numero": "2.9",
+   "prefixo": "2",
+   "legenda": "Exposição de cada unidade (pontos) e exposição média do dia (traços) em 30 dias de um experimento simulado, com cerca de 6 vizinhos efetivos por unidade. À esquerda, fração tratada fixa: só há variação dentro de cada dia",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3422,
+   "numero": "2.10",
+   "prefixo": "2",
+   "legenda": "Médias esperadas da métrica em função da fração tratada, com mt = 10, τ D = 2 e τ V = −1. A distância vertical entre as duas linhas cheias é o efeito direto, igual em qualquer fração tratada; é o que um teste A/B mede. A",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3440,
+   "numero": "2.11",
+   "prefixo": "2",
+   "legenda": "Médias dos grupos tratado e controle em 30 períodos simulados, com 200 unidades por período e fração tratada sorteada entre 0,2 e 0,8 (α = 10, τ D = 2, τ V = −1, εi ∼ N (0, 1), cinco vizinhos de mesmo peso por unidade). ",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3716,
+   "numero": "2.12",
+   "prefixo": "2",
+   "legenda": "As duas extensões do modelo em espaço de estados. Cada período é resumido por duas ou três estatísticas, conforme o grafo seja ou não conhecido, e o mesmo filtro de Kalman estima a linha de base e os efeitos. Em lilás, o",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3796,
+   "numero": "2.13",
+   "prefixo": "2",
+   "legenda": "Raiz do erro quadrático médio da estimativa do efeito global em função do desvio-padrão dos choques do nível, ση , com fração tratada sorteada por dia entre 0,2 e 0,8 (200 réplicas por ponto). A Extensão A depende só da ",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3977,
+   "numero": "2.14",
+   "prefixo": "2",
+   "legenda": "Estimativas diárias numa realização do cenário de novidade com linha de base determinística e fração tratada sorteada (cenário DN, desenho B, da Seção 2.6). À esquerda, o efeito do dia: o modelo sem termo de vizinhança (",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4172,
+   "numero": "2.15",
+   "prefixo": "2",
+   "legenda": "Distribuição das estimativas nas 200 réplicas dos cenários de efeito constante. Para os modelos sem termo de vizinhança (cinza), a estimativa é a do único efeito que entregam; para os modelos com grafo (laranja) e com fr",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4230,
+   "numero": "2.16",
+   "prefixo": "2",
+   "legenda": "Estimativa do efeito do dia d com os dados disponíveis até ele, na primeira réplica (semente 1000) de cada cenário, desenho B. O M3 não tem termo de vizinhança e acompanha o efeito direto; o M3+G e o M3+π estimam o efeit",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4296,
+   "numero": "3.1",
+   "prefixo": "3",
+   "legenda": "Procedimento de dimensionamento. Os passos 1 a 5 são descritos nas Seções 3.1 a 3.3, e o passo 6, na Subseção 3.3.1. A saída do passo 7 para os exemplos é apresentada na Seção 3.6. As Seções 3.4 e 3.5 tratam a interferên",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4366,
+   "numero": "3.2",
+   "prefixo": "3",
+   "legenda": "Distribuição da estimativa do efeito, em erros-padrão, sem efeito e com efeito igual ao MDE. As áreas em cinza somam o nível de significância α, e a área em lilás é a probabilidade β do erro tipo II. O MDE soma z1−α/2 er",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4568,
+   "numero": "3.3",
+   "prefixo": "3",
+   "legenda": "MDE em função da amostra, com σε = 1,5, α = 0,05 e poder de 0,80. (a) Efeito constante: MDE da diferença de médias, que usa σtot, e do modelo em espaço de estados, que usa σε; os pontos marcam a amostra que atinge o MDE-",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4616,
+   "numero": "3.4",
+   "prefixo": "3",
+   "legenda": "Solução do problema (3.15) para os parâmetros da Tabela 3.2. (a) Menor n que atinge o poder em cada duração; com efeito variável, as durações de 7 e 14 períodos são inviáveis. (b) Custo J(n∗(T ), T ); o marcador vazado i",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4694,
+   "numero": "3.5",
+   "prefixo": "3",
+   "legenda": "Algoritmo de dimensionamento com restrições verificadas por simulação, para uma duração T . As etapas em lilás usam as expressões analíticas, e as etapas em laranja, a simulação.",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4822,
+   "numero": "3.6",
+   "prefixo": "3",
+   "legenda": "Poder planejado para o efeito global com o grafo conhecido, em função da duração, para três números de regiões por período (σε = 1,5, π = 1/2 e efeito global de 0,20). A linha tracejada marca o poder exigido de 0,80.",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4868,
+   "numero": "3.7",
+   "prefixo": "3",
+   "legenda": "Fator 1/f 2 min que multiplica a amostra quando a análise usa um grafo candidato, em função do menor",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4926,
+   "numero": "3.8",
+   "prefixo": "3",
+   "legenda": "Taxas de rejeição simuladas, com intervalo de 95% de Monte Carlo, no desenho das fórmulas com valor crítico de 1,96 e no desenho aceito pelas restrições simuladas. As faixas cinza marcam as regiões que cumprem as restriç",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4976,
+   "numero": "3.9",
+   "prefixo": "3",
+   "legenda": "Comparação com o valor crítico de 1,96 nos desenhos das fórmulas: taxas de rejeição simuladas, com intervalo de 95% de Monte Carlo. As linhas tracejadas marcam o nível de 0,05 e o poder de 0,80, e os losangos, o poder pl",
+   "parte": "parte3"
+  }
+ ],
+ "tabelas": [
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1329,
+   "numero": "1.1",
+   "prefixo": "1",
+   "legenda": "Os dois papéis do Filtro de Kalman na metodologia",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1425,
+   "numero": "1.2",
+   "prefixo": "1",
+   "legenda": "Dados do exemplo. O nível μt foi usado para gerar as médias e não é observado pelo filtro.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1593,
+   "numero": "1.3",
+   "prefixo": "1",
+   "legenda": "Filtro de Kalman no exemplo: inovações, linhas do ganho, estados filtrados e variâncias. No período 1, a inicialização difusa não produz predição.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2055,
+   "numero": "1.4",
+   "prefixo": "1",
+   "legenda": "Efeito constante e efeito variável no tempo nos três modelos",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2106,
+   "numero": "1.5",
+   "prefixo": "1",
+   "legenda": "Cenários da simulação Cenário Linha de base Efeito Modelo corretamente especificado DC Determinística Constante Tendência determinística, exatamente; espaço de estados, como caso de fron-",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2248,
+   "numero": "1.6",
+   "prefixo": "1",
+   "legenda": "Modelos com τ constante nos cenários de efeito constante (R = 400 repetições)",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2266,
+   "numero": "1.7",
+   "prefixo": "1",
+   "legenda": "Efeito no último dia, τ30: REQM e, entre parênteses, cobertura do intervalo de 95% (R = 200 repetições)",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2276,
+   "numero": "1.8",
+   "prefixo": "1",
+   "legenda": "Efeito de longo prazo, ¯τ : erro absoluto mediano, proporção de repetições com erro absoluto superior a 0,10 e cobertura do intervalo de 95% (R = 200 repetições)",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2400,
+   "numero": "2.1",
+   "prefixo": "2",
+   "legenda": "Resultados potenciais da unidade 1 do anel. Mesmo com w1 = 0 fixo, há quatro linhas e três valores distintos: a expressão “Y1(0)” deixa de ter um único significado.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2466,
+   "numero": "2.2",
+   "prefixo": "2",
+   "legenda": "Matriz de pesos do Exemplo 2.2.1 antes e depois da normalização por linha (2.4). Cada linha de G informa de quem vem a influência sobre a unidade e em que proporção.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2648,
+   "numero": "2.3",
+   "prefixo": "2",
+   "legenda": "Concentração χi, número efetivo de vizinhos e variância da exposição no Exemplo 2.2.1. A variância é a da equação (2.9) com p = 1/2, isto é, 0,25/N ef",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2984,
+   "numero": "2.4",
+   "prefixo": "2",
+   "legenda": "Erros-padrão aproximados (2.19), com 1/ ˜χ ≈ 5,5, p = 0,5 e σ = 1. Com N = 400, a simulação dá 0,236 para ˆτ V .",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3008,
+   "numero": "2.5",
+   "prefixo": "2",
+   "legenda": "Variância de ˆτ V com o grafo conhecido, N = 400, p = 0,5, σ = 1. Quanto maior o alcance, mais vizinhos efetivos e menos variação de exposição entre unidades.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3062,
+   "numero": "2.6",
+   "prefixo": "2",
+   "legenda": "Os seis sorteios de duas unidades no Exemplo 2.2.1. ˜︂W 1 e ˜︂W 0 são as exposições médias dos grupos tratado e controle. Em cada linha, ˆτ = τ D + τ V (˜︂W 1 − ˜︂W 0) = 2 − (˜︂W 1 − ˜︂W 0). O efeito global é τ G = 1.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3092,
+   "numero": "2.7",
+   "prefixo": "2",
+   "legenda": "O que o teste A/B mede e o que a implantação rende, com τ D = 2 e N grande.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3178,
+   "numero": "2.8",
+   "prefixo": "2",
+   "legenda": "Hipóteses do modelo linear de exposição.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3556,
+   "numero": "2.9",
+   "prefixo": "2",
+   "legenda": "O anel de quatro unidades em três períodos, com mt = 10 + 0,5(t − 1), τ D = 2 e τ V = −1. Em todos os períodos, a diferença ¯Y1,t − ¯Y0,t fica entre 2,00 e 2,33.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3580,
+   "numero": "2.10",
+   "prefixo": "2",
+   "legenda": "Estimadores com tendência e sazonalidade determinísticas.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3891,
+   "numero": "2.11",
+   "prefixo": "2",
+   "legenda": "Os quatro efeitos do modelo com efeito direto variável e interferência. P [a, b] é o elemento da matriz Pt|t correspondente aos estados a e b.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3909,
+   "numero": "2.12",
+   "prefixo": "2",
+   "legenda": "O anel em três períodos com efeito direto decrescente (ϕ = 0,5, ¯τ = 2) e τ V = −1.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4062,
+   "numero": "2.13",
+   "prefixo": "2",
+   "legenda": "Métodos comparados no estudo de simulação.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4110,
+   "numero": "2.14",
+   "prefixo": "2",
+   "legenda": "Previsões teóricas avaliadas no estudo de simulação.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4120,
+   "numero": "2.15",
+   "prefixo": "2",
+   "legenda": "Modelos de efeito constante: viés, REQM e cobertura do intervalo de 95% (200 réplicas). Nos três primeiros modelos de cada bloco, que não têm termo de vizinhança, a mesma estimativa é comparada com os dois alvos. A cober",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4186,
+   "numero": "2.16",
+   "prefixo": "2",
+   "legenda": "Efeito global no último dia, τ D 30 + τ V : REQM e, entre parênteses, cobertura do intervalo de 95% (200",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4236,
+   "numero": "2.17",
+   "prefixo": "2",
+   "legenda": "Efeito global de longo prazo, ¯τ + τ V = 0,10: erro absoluto mediano e, entre parênteses, cobertura do intervalo de 95% (200 réplicas). No M3, a estimativa é ˆ¯τ .",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4242,
+   "numero": "2.18",
+   "prefixo": "2",
+   "legenda": "Efeito direto de longo prazo, ¯τ = 0,25: erro absoluto mediano e, entre parênteses, cobertura do intervalo de 95% (200 réplicas).",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4298,
+   "numero": "3.1",
+   "prefixo": "3",
+   "legenda": "Entradas do dimensionamento Símbolo Significado Origem δ efeito mínimo detectável, na unidade da métrica escolha do pesquisador α nível de significância do teste bilateral escolha do pesquisador (aqui: 0,05) 1 − β poder ",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4596,
+   "numero": "3.2",
+   "prefixo": "3",
+   "legenda": "Menor número de unidades por período que atinge poder de 0,80, por duração, e custo correspondente com cu = 1 e cd = 200. Parâmetros: δ = 0,10, σε = 1,5, π = 1/2; efeito variável com ϕ = 0,7 e σξ = 0,04. O menor custo de",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4794,
+   "numero": "3.3",
+   "prefixo": "3",
+   "legenda": "Erros-padrão planejados pela equação (3.19) com r = 100 regiões, T = 21 períodos, σε = 1,5 e π = 1/2, para dois tamanhos de região.",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4894,
+   "numero": "3.4",
+   "prefixo": "3",
+   "legenda": "Desenhos aceitos pelas restrições simuladas, por duração. n(0) é o ponto de partida das fórmulas, c é o valor crítico calibrado, n é o número de unidades por período do desenho aceito e J é o custo com cu = 1 e cd = 200.",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4900,
+   "numero": "3.5",
+   "prefixo": "3",
+   "legenda": "Erro tipo I com o valor crítico de 1,96 no desenho das fórmulas, com erro-padrão de Monte Carlo entre parênteses, e desenho aceito pelas restrições simuladas. Nas duas últimas colunas, o valor entre colchetes é o limite ",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4934,
+   "numero": "3.6",
+   "prefixo": "3",
+   "legenda": "Comparação com o valor crítico de 1,96 nos desenhos das fórmulas: erro tipo I e poder simulados, com erro-padrão de Monte Carlo entre parênteses, e poder planejado. O traço indica poder sem previsão ou erro tipo I já apr",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5558,
+   "numero": "A.1",
+   "prefixo": "A",
+   "legenda": "Propagação do efeito no modelo SAR com ρ = 0,4, quando só B é tratada, no Exemplo 2.2.1 (τ D = 2, τ V = −1). Na rodada 1, A recebe 40% da mudança média das suas vizinhas, 0,4 (0,75· 2+0,25· (−0,286)) = 0,571.",
+   "parte": "parte2"
+  }
+ ],
+ "equacoes": [
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 95,
+   "numero": "1.1",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 101,
+   "numero": "1.2",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 143,
+   "numero": "1.3",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 151,
+   "numero": "1.4",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 167,
+   "numero": "1.5",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 199,
+   "numero": "1.6",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 203,
+   "numero": "1.7",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 231,
+   "numero": "1.8",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 253,
+   "numero": "1.9",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 269,
+   "numero": "1.10",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 291,
+   "numero": "1.11",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 307,
+   "numero": "1.12",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 439,
+   "numero": "1.13",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 519,
+   "numero": "1.14",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 523,
+   "numero": "1.15",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 529,
+   "numero": "1.16",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 533,
+   "numero": "1.18",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 537,
+   "numero": "1.19",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 541,
+   "numero": "1.20",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 549,
+   "numero": "1.21",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 557,
+   "numero": "1.22",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 561,
+   "numero": "1.23",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 573,
+   "numero": "1.24",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 587,
+   "numero": "1.25",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 591,
+   "numero": "1.26",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 597,
+   "numero": "1.27",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 659,
+   "numero": "1.28",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 665,
+   "numero": "1.29",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 691,
+   "numero": "1.30",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 699,
+   "numero": "1.31",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 709,
+   "numero": "1.32",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 755,
+   "numero": "1.33",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 777,
+   "numero": "1.34",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 785,
+   "numero": "1.35",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 815,
+   "numero": "1.36",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 819,
+   "numero": "1.37",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 837,
+   "numero": "1.38",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 861,
+   "numero": "1.39",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 871,
+   "numero": "1.40",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1009,
+   "numero": "1.41",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1015,
+   "numero": "1.42",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1021,
+   "numero": "1.43",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1141,
+   "numero": "1.44",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1175,
+   "numero": "1.45",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1199,
+   "numero": "1.46",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1217,
+   "numero": "1.47",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1225,
+   "numero": "1.48",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1265,
+   "numero": "1.49",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1297,
+   "numero": "1.50",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1361,
+   "numero": "1.51",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1395,
+   "numero": "1.52",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1413,
+   "numero": "1.53",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1443,
+   "numero": "1.54",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1459,
+   "numero": "1.55",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1479,
+   "numero": "1.56",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1539,
+   "numero": "1.57",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1587,
+   "numero": "1.58",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1663,
+   "numero": "1.59",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1695,
+   "numero": "1.60",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1705,
+   "numero": "1.61",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1713,
+   "numero": "1.62",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1717,
+   "numero": "1.63",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1729,
+   "numero": "1.64",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1739,
+   "numero": "1.65",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1745,
+   "numero": "1.66",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1759,
+   "numero": "1.67",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1767,
+   "numero": "1.68",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1779,
+   "numero": "1.69",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1787,
+   "numero": "1.70",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1799,
+   "numero": "1.71",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1813,
+   "numero": "1.72",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1817,
+   "numero": "1.73",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1829,
+   "numero": "1.74",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1835,
+   "numero": "1.75",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1859,
+   "numero": "1.76",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1871,
+   "numero": "1.77",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1887,
+   "numero": "1.78",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1903,
+   "numero": "1.79",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1929,
+   "numero": "1.80",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1933,
+   "numero": "1.81",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1953,
+   "numero": "1.82",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1965,
+   "numero": "1.83",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1975,
+   "numero": "1.84",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2027,
+   "numero": "1.85",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2045,
+   "numero": "1.86",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2085,
+   "numero": "1.87",
+   "prefixo": "1",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2406,
+   "numero": "2.1",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2410,
+   "numero": "2.2",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2420,
+   "numero": "2.3",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2454,
+   "numero": "2.4",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2478,
+   "numero": "2.5",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2492,
+   "numero": "2.6",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2582,
+   "numero": "2.7",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2598,
+   "numero": "2.8",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2622,
+   "numero": "2.9",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2660,
+   "numero": "2.10",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2668,
+   "numero": "2.11",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2704,
+   "numero": "2.12",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2764,
+   "numero": "2.13",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2772,
+   "numero": "2.14",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2780,
+   "numero": "2.15",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2852,
+   "numero": "2.16",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2870,
+   "numero": "2.17",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2912,
+   "numero": "2.18",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2964,
+   "numero": "2.19",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3024,
+   "numero": "2.20",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3030,
+   "numero": "2.21",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3242,
+   "numero": "2.22",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3274,
+   "numero": "2.23",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3278,
+   "numero": "2.24",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3352,
+   "numero": "2.25",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3370,
+   "numero": "2.26",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3404,
+   "numero": "2.27",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3458,
+   "numero": "2.28",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3474,
+   "numero": "2.29",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3492,
+   "numero": "2.30",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3512,
+   "numero": "2.31",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3532,
+   "numero": "2.32",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3594,
+   "numero": "2.33",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3616,
+   "numero": "2.34",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3638,
+   "numero": "2.35",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3674,
+   "numero": "2.36",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3688,
+   "numero": "2.37",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3704,
+   "numero": "2.38",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3738,
+   "numero": "2.39",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3750,
+   "numero": "2.40",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3814,
+   "numero": "2.41",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3828,
+   "numero": "2.42",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3842,
+   "numero": "2.43",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4022,
+   "numero": "2.44",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4312,
+   "numero": "3.1",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4316,
+   "numero": "3.2",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4336,
+   "numero": "3.3",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4346,
+   "numero": "3.4",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4376,
+   "numero": "3.5",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4402,
+   "numero": "3.6",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4414,
+   "numero": "3.7",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4438,
+   "numero": "3.8",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4454,
+   "numero": "3.9",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4492,
+   "numero": "3.10",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4498,
+   "numero": "3.11",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4504,
+   "numero": "3.12",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4516,
+   "numero": "3.13",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4576,
+   "numero": "3.14",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4580,
+   "numero": "3.15",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4592,
+   "numero": "3.16",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4636,
+   "numero": "3.17",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4648,
+   "numero": "3.18",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4716,
+   "numero": "3.19",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4754,
+   "numero": "3.20",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4776,
+   "numero": "3.21",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4806,
+   "numero": "3.22",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4836,
+   "numero": "3.23",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4848,
+   "numero": "3.24",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4854,
+   "numero": "3.25",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5274,
+   "numero": "A.1",
+   "prefixo": "A",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5564,
+   "numero": "A.2",
+   "prefixo": "A",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5614,
+   "numero": "A.3",
+   "prefixo": "A",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5806,
+   "numero": "B.1",
+   "prefixo": "B",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5854,
+   "numero": "B.2",
+   "prefixo": "B",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5882,
+   "numero": "B.3",
+   "prefixo": "B",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5950,
+   "numero": "B.4",
+   "prefixo": "B",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5958,
+   "numero": "B.5",
+   "prefixo": "B",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5988,
+   "numero": "B.6",
+   "prefixo": "B",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 6018,
+   "numero": "B.7",
+   "prefixo": "B",
+   "parte": "parte3"
+  }
+ ],
+ "enunciados": [
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2488,
+   "tipo": "Definição",
+   "numero": "2.2.2",
+   "nome": "Exposição",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2602,
+   "tipo": "Definição",
+   "numero": "2.2.3",
+   "nome": "Número efetivo de vizinhos",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2802,
+   "tipo": "Proposição",
+   "numero": "2.2.2",
+   "nome": "Efeitos no modelo linear",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3342,
+   "tipo": "Hipótese",
+   "numero": "2.3.1",
+   "nome": "",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3356,
+   "tipo": "Proposição",
+   "numero": "2.3.1",
+   "nome": "Decomposição da exposição",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3502,
+   "tipo": "Proposição",
+   "numero": "2.3.5",
+   "nome": "Efeito global sem conhecer o grafo",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4094,
+   "tipo": "Proposição",
+   "numero": "2.3",
+   "nome": "",
+   "prefixo": "2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4428,
+   "tipo": "Proposição",
+   "numero": "3.2.1",
+   "nome": "Variância do efeito constante",
+   "prefixo": "3",
+   "parte": "parte3"
+  }
+ ],
+ "pistas": [
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 411,
+   "termos": [
+    "gerador"
+   ],
+   "prefixo": "1",
+   "trecho": "é a variância teórica do estimador sob o mecanismo gerador em que (σ2 = 1), enquanto",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 925,
+   "termos": [
+    "repetic"
+   ],
+   "prefixo": "1",
+   "trecho": "que o estimador esteja centrado em τ ao longo de possíveis repetições do experimento. Garantia, na qual é quantificada pela variância do efeito de tratamento ajustado Desse modo, a variância do estimador pode ser escrita, conforme a equação (1.40), como",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1333,
+   "termos": [
+    "bfgs"
+   ],
+   "prefixo": "1",
+   "trecho": "(BFGS)",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1367,
+   "termos": [
+    "bfgs"
+   ],
+   "prefixo": "1",
+   "trecho": "1.51) não admite solução analítica em θ, a maximização é realizada numericamente pelo algoritmo quase- Newton BFGS. A cada iteração, o otimizador propõe um novo candidato, o Filtro de Kalman é executado como sub-rotina para avaliar a log-verossimilhança nesse",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1429,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "1",
+   "trecho": "ro é separar as duas coisas: atribuir a μt o que os grupos têm em comum e a τ o que os diferencia. Período 1: inicialização difusa. Antes da primeira observação, não há informação sobre μ nem sobre τ . Representa-se essa ausência de informação por a1|0 = (0, 0",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1643,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "1",
+   "trecho": "predita é infinita (inicialização difusa) e não aparece no gráfico.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1889,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "1",
+   "trecho": "de modo que αt ∈ Rs+3, o último bloco de T é a matriz 2 × 2 acima, ¯τ recebe inicialização difusa e a coluna correspondente em Ct é nula, pois ¯τ só afeta a observação por meio de τt; o ganho passa a ter dimensão (s + 3) × 2. Em experimentos curtos, com ϕ próx",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1937,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "1",
+   "trecho": "ξ . Se q = 0, com inicialização difusa, at|t é a média aritmética de",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 1995,
+   "termos": [
+    "bfgs"
+   ],
+   "prefixo": "1",
+   "trecho": "Ht é fixada pelas variâncias amostrais), e a estimação segue o mesmo procedimento por BFGS. Para respeitar as restrições, otimiza-se em log σ2 e, para ϕ, em uma transformação logística. A hipótese de efeito constante corresponde a H0 : σ2",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2116,
+   "termos": [
+    "semente",
+    "valores iniciais",
+    "inicializacao difusa"
+   ],
+   "prefixo": "1",
+   "trecho": "imilhança. Cada cenário foi repetido 200 vezes, e os modelos com τ constante, 400 vezes, sempre com as mesmas sementes em todos os cenários. As medidas referem-se ao último dia. Para o efeito nesse dia, τ30, calculam-se o viés, a",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2120,
+   "termos": [
+    "repetic"
+   ],
+   "prefixo": "1",
+   "trecho": "e longo prazo, ¯τ , cujos erros apresentam caudas pesadas, reportam-se o erro absoluto mediano, a proporção de repetições com erro absoluto superior a 0,10 e a cobertura. Com 200 repetições, as coberturas têm erro-padrão de 1,5 a 3 pontos percentuais.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2138,
+   "termos": [
+    "semente"
+   ],
+   "prefixo": "1",
+   "trecho": "4. Os passos anteriores são repetidos com sementes distintas. As figuras mostram as 30 estimativas diárias da",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2140,
+   "termos": [
+    "repetic"
+   ],
+   "prefixo": "1",
+   "trecho": "primeira repetição de cada cenário; as tabelas comparam, ao longo de todas as repetições, a estimativa do último dia com o valor verdadeiro. Como as tabelas avaliam apenas o último dia, nas repetições os modelos são ajustados somente com os dados dos 30 dias.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2144,
+   "termos": [
+    "repetic"
+   ],
+   "prefixo": "1",
+   "trecho": "As Figuras 1.4 a 1.6 mostram a primeira repetição de cada cenário. Por se tratar de uma única realização, a distância entre as curvas e o efeito verdadeiro no último dia reflete, em parte, o acaso amostral; as conclusões baseiam-se nas repetições. Na Figura 1.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2274,
+   "termos": [
+    "repetic"
+   ],
+   "prefixo": "1",
+   "trecho": "tura mais próxima da nominal; M2, com linha de base estocástica, erra por mais de 0,10 em cerca de metade das repetições.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2282,
+   "termos": [
+    "semente",
+    "repetic"
+   ],
+   "prefixo": "1",
+   "trecho": "é 0,25 tanto nos cenários de efeito constante quanto nos de queda linear, e como as repetições usam as mesmas sementes, seus resultados coincidem nesses pares de cenários.",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2286,
+   "termos": [
+    "repetic"
+   ],
+   "prefixo": "1",
+   "trecho": "tante do seu nível de longo prazo e ¯τ é pouco identificado: nos cenários DQ, EN e EQ, a mediana de ˆϕ nessas repetições ficou entre 0,92 e 0,95 (no cenário DN, foi de 0,70). Nesses casos, o desvio-padrão informado para ¯τ tem mediana entre 0,03 e 0,08, insufi",
+   "parte": "parte1"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 2978,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "om p = 0,5, os parâmetros são α = 10, τ D = 2 e τ V = −1, os erros são εi ∼ N (0, 1) e cada cenário tem 4 000 réplicas. Os resultados podem ser reproduzidos com o código que acompanha esta dissertação. Para esse grafo, com 1/ ˜χ ≈ 5,5, p = 0,5 e σ = 1, a Tabel",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3000,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "roximação (2.19) para alcances crescentes do kernel, com as mesmas posições das simulações anteriores e 3 000 réplicas. A variância de ˆτ D , por sua vez, fica próxima de σ2/(N p(1 − p)) = 0,010 nos três primeiros alcances. No regime local (ℓ = 0,05 e 0,5), a",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3010,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "sorteios e tem grande variação de uma réplica para outra; como 1/x é convexa, a média de 1/",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3208,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "concentrados que os de G. O teste de proporcionalidade é válido, pois rejeita a igualdade em cerca de 5% das réplicas quando a proporcionalidade vale. O seu poder, no entanto, é baixo, porque a exposição pelas ligações fracas varia pouco entre as unidades. Nu",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3276,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "maior e um vizinho sorteado), o menor erro-padrão escolheu a matriz de um vizinho sorteado em 100% das 1 000 réplicas, tanto com τ V = −1 quanto com τ V = −0,2. O critério adequado é o ajuste: em média, a matriz verdadeira é a que mais reduz a soma dos quadra",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3406,
+   "termos": [
+    "semente",
+    "replica",
+    "python",
+    "numpy",
+    "gerador"
+   ],
+   "prefixo": "2",
+   "trecho": "a biblioteca NumPy, e pode ser reproduzida com o código que acompanha esta dissertação; a figura corresponde à semente 1 do gerador de números aleatórios.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3424,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "inclinação comum estima o efeito de vizinhança, com ˆτ V = −1,04; os valores verdadeiros são 2 e −1. Nas 200 réplicas, a média de ˆτ V foi −1,01, e o desvio-padrão, 0,08, o que indica um estimador sem viés aparente. Um desenho com fração fixa em 0,5 observari",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 3844,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "2",
+   "trecho": "Só o efeito direto corrente recebe choque; ¯τ e τ V são constantes, com inicialização difusa. A persistência ϕ e a variância σ2",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4002,
+   "termos": [
+    "replica",
+    "gerador"
+   ],
+   "prefixo": "2",
+   "trecho": "o gerador dos dados, alvos da estimação, métodos e medidas de desempenho. Os programas, os resultados de cada réplica e as figuras acompanham esta dissertação, de modo que o estudo pode ser reproduzido integralmente.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4024,
+   "termos": [
+    "semente",
+    "replica",
+    "monte carlo",
+    "gerador"
+   ],
+   "prefixo": "2",
+   "trecho": "os dois desenhos formam 12 combinações, cada uma com 200 réplicas. A réplica r, com r = 0, . . . , 199, usa a semente 1000 + r, da qual são derivados quatro geradores independentes de números aleatórios: um para a linha de base, um para o efeito direto, um par",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4034,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "depende dos choques ξt de cada réplica, e o erro de cada estimativa é calculado em relação ao valor verdadeiro da própria réplica.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4076,
+   "termos": [
+    "bfgs",
+    "valores iniciais",
+    "inicializacao difusa",
+    "otimizacao parte"
+   ],
+   "prefixo": "2",
+   "trecho": "istência ϕ e o desvio-padrão σξ . Eles são estimados por máxima verossimilhança com os 30 dias, pelo método L-BFGS-B com gradiente numérico. A otimização é feita nos logaritmos dos desvios-padrão, limitados ao intervalo [−12; 1] ([−12; 0] para σξ ), e no logit",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4080,
+   "termos": [
+    "replica",
+    "python",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "nucleos",
+    "minutos",
+    "monte carlo"
+   ],
+   "prefixo": "2",
+   "trecho": "s têm caudas pesadas, usam-se o erro absoluto mediano e a cobertura, como na Tabela 1.8 da Seção 1.5. Com 200 réplicas, o erro-padrão de Monte Carlo é de 1,5 a 3,5 pontos percentuais nas coberturas entre 50% e 95%, e, nos modelos em espaço de estados, de cerca",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4146,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "estimativa nas 200 réplicas",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4162,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "estimativa nas 200 réplicas",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4176,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "0,261 e 0,356 para o efeito global, e a variância usual corresponde a 2% a 3% da variância observada entre as réplicas, o que leva a coberturas de 24% e 22%. Esse resultado ilustra o segundo cuidado da Subseção 2.3.4: os choques do nível competem com a variaçã",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4180,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "A Figura 2.16 mostra a primeira réplica de cada cenário no desenho B, com os modelos ajustados a cada dia com os dados disponíveis até ele. As Tabelas 2.16 e 2.17 resumem as 200 réplicas para o efeito global, e a Tabela 2.18, para o efeito direto de longo praz",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4190,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "2",
+   "trecho": "réplicas). No M3, sem termo de vizinhança, a estimativa é ˆτ30.",
+   "parte": "parte2"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4300,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "3",
+   "trecho": "r período e durações admissíveis operação cu, cd custo por unidade e custo por período operação R, αc, 1 − βc réplicas por amostra simulada e alvos internos da calibração e da",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4420,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "3",
+   "trecho": "se valor não excede o efeito δ escolhido no planejamento. Destaca-se que os estados não estacionários recebem inicialização difusa, como no Capítulo 1. As duas subseções seguintes calculam V (n, T ) para o efeito constante e para o efeito variável, porque os d",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4428,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "3",
+   "trecho": ".1 (Variância do efeito constante). No modelo (3.6) com τt = τ , fração tratada πt = π em todos os períodos e inicialização difusa do nível e do efeito, a variância do efeito ao fim de T períodos é",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4494,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "3",
+   "trecho": "oposição 3.2.2 (Piso da variância do efeito de longo prazo). No modelo (3.6) com o efeito da equação (3.10) e inicialização difusa de τ1 e de ¯τ , para todo T ≥ 2 e todo n,",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4538,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "3",
+   "trecho": "é executada para valores de n entre 100 e 20.000, com inicialização difusa, Ht = σ2",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4620,
+   "termos": [
+    "replica",
+    "monte carlo"
+   ],
+   "prefixo": "3",
+   "trecho": "iva do efeito e a raiz da sua variância filtrada e c é o valor crítico. Para um desenho (n, T, c), geram-se R réplicas do experimento sem efeito, segundo o modelo e os parâmetros de planejamento, e as réplicas com efeito igual a δ são obtidas pela soma do efei",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4650,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "3",
+   "trecho": "das quatro etapas: a) o ponto de partida é n(0) = n∗(T ), com o valor crítico c = z1−α/2; b) na calibração, R réplicas sem efeito são geradas, e c passa a ser o quantil de ordem 1 − αc de |Z|, nunca inferior a z1−α/2; c) na atualização, n passa a ser o menor v",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4654,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "3",
+   "trecho": "nizado observado, c + Φ−1( ˆ︂PoderR), e o previsto pelas expressões analíticas, e a verificação é repetida com réplicas novas. Quando n é fixo, como no dimensionamento por regiões da Seção 3.4, é a duração que aumenta, em uma semana. A duração é declarada invi",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4660,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "3",
+   "trecho": "b) Calibração: R réplicas sem efeito; c passa a ser o quantil 1 − αc de |Z|, no mínimo z1−α/2",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4664,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "3",
+   "trecho": "d) Verificação: R réplicas novas, sem efeito e com efeito; calculam-se ˆα+",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4696,
+   "termos": [
+    "replica",
+    "monte carlo"
+   ],
+   "prefixo": "3",
+   "trecho": "as restrições. A verificação tem alcance delimitado. Como o desenho é fixado antes da verificação e esta usa réplicas independentes das da calibração, cada limite da equação (3.17) é um limite de confiança unilateral de 97,5% para a taxa verdadeira do desenho",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4808,
+   "termos": [
+    "monte carlo"
+   ],
+   "prefixo": "3",
+   "trecho": "]. Em experimentos agrupados em redes, por sua vez, a redução de poder é quantificada por análise de poder de Monte Carlo de cada agrupamento candidato e atenuada por ajuste de regressão [62]. A Proposição 3.4.1 acrescenta a essa literatura o caso em que a fra",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4884,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "3",
+   "trecho": "orre com as duas taxas quando a análise ou o dimensionamento contrariam as hipóteses do modelo. Para gerar as réplicas, usamos os modelos do capítulo com os parâmetros de planejamento dos exemplos, que são valores ilustrativos e não foram calibrados em dados r",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4888,
+   "termos": [
+    "replica",
+    "bfgs"
+   ],
+   "prefixo": "3",
+   "trecho": "ito que varia e a amostra do efeito constante usada quando o efeito varia. Para obter a estatística Z de cada réplica, aplicamos o modelo do cenário. A matriz Ht é formada pelas variâncias amostrais de cada grupo e, com interferência, pela variância residual d",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4892,
+   "termos": [
+    "semente",
+    "replica",
+    "python",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "monte carlo",
+    "gerador",
+    ".py"
+   ],
+   "prefixo": "3",
+   "trecho": "b 3.11. Os programas parte3_dimensiona.py, parte3_restricoes.py, parte3_simulacao.py e parte3_figuras.py e as sementes dos geradores acompanham a dissertação.",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4928,
+   "termos": [
+    "monte carlo"
+   ],
+   "prefixo": "3",
+   "trecho": "diferença para o desenho de 49 períodos, de 28 unidades de custo, é menor que a variação causada pelo erro de Monte Carlo na calibração de c. Com o mesmo valor crítico z0,98 nas duas durações, as fórmulas dariam J = 23.520 em T = 42 e J = 23.324 em T = 49, de",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4982,
+   "termos": [
+    "replica"
+   ],
+   "prefixo": "3",
+   "trecho": "I é de 0,159 sem novidade e de 0,196 com novidade, e o otimizador registrou convergência em 98,6% a 99,5% das réplicas. Parte desse excesso tem origem na estimativa de σξ , que fica abaixo de 0,005 em 36% das réplicas sem novidade e em 43% das réplicas com nov",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5884,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "B",
+   "trecho": "Na inicialização difusa, vμ → ∞ e vτ → ∞, e o último termo do colchete se anula. Resta Var(τ | dados) = 1/i∆ = σ2",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 5914,
+   "termos": [
+    "inicializacao difusa"
+   ],
+   "prefixo": "B",
+   "trecho": "inicial τ1, difuso e independente de ¯τ , não acrescenta informação. Com inicialização difusa para ¯τ , obtém-se",
+   "parte": "parte3"
+  }
+ ],
+ "citados": [
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4892,
+   "nome": "parte3_dimensiona.py",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4892,
+   "nome": "parte3_restricoes.py",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4892,
+   "nome": "parte3_simulacao.py",
+   "prefixo": "3",
+   "parte": "parte3"
+  },
+  {
+   "arquivo": "contexto/dissertacao_AnaOvidio.md",
+   "linha": 4892,
+   "nome": "parte3_figuras.py",
+   "prefixo": "3",
+   "parte": "parte3"
+  }
+ ]
+}

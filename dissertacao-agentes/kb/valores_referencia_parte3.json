@@ -1,0 +1,357 @@
+{
+ "origem": "legado/parte3/parte3_dimensiona.py (funções q_ab, poder_z, sistema, variancia, dimensiona)",
+ "tolerancia_sugerida": 1e-08,
+ "quantis": {
+  "q_ab_005_080": 2.8015852181,
+  "poder_z_theta_q_ab": 0.8000009606,
+  "poder_z_theta_0": 0.05
+ },
+ "dimensao_do_estado": {
+  "constante_sem_grafo": 9,
+  "variavel_sem_grafo": 10,
+  "constante_com_grafo": 10,
+  "variavel_com_grafo": 11
+ },
+ "variancias": {
+  "constante_n254_T28": 0.001265466816,
+  "formula_fechada_4sigma2_sobre_nT": 0.001265466817,
+  "variavel_n684_T28": 0.001273401676,
+  "variavel_n254_T28": 0.00226380837,
+  "piso_efeito_variavel_T28": 0.000658436214,
+  "grafo_global_n1000_r100_T21": 0.004285714284,
+  "formula_fechada_4sigma2_sobre_rT": 0.004285714286,
+  "grafo_direto_n1000_r100_T21": 0.000428571429
+ },
+ "dimensionamento": {
+  "A_efeito_constante": {
+   "comando": "python parte3_dimensiona.py --delta 0.10 --sigma 1.5",
+   "linhas": [
+    {
+     "T": 7,
+     "n": 1010,
+     "viavel": true,
+     "total": 7070,
+     "custo": 7070.0,
+     "iteracoes": 12,
+     "poder": 0.8003342737,
+     "mde": 0.0999574999
+    },
+    {
+     "T": 14,
+     "n": 506,
+     "viavel": true,
+     "total": 7084,
+     "custo": 7084.0,
+     "iteracoes": 11,
+     "poder": 0.8011090925,
+     "mde": 0.0998586788
+    },
+    {
+     "T": 21,
+     "n": 338,
+     "viavel": true,
+     "total": 7098,
+     "custo": 7098.0,
+     "iteracoes": 11,
+     "poder": 0.8018813337,
+     "mde": 0.0997601502
+    },
+    {
+     "T": 28,
+     "n": 254,
+     "viavel": true,
+     "total": 7112,
+     "custo": 7112.0,
+     "iteracoes": 11,
+     "poder": 0.8026510033,
+     "mde": 0.0996619127
+    },
+    {
+     "T": 35,
+     "n": 202,
+     "viavel": true,
+     "total": 7070,
+     "custo": 7070.0,
+     "iteracoes": 12,
+     "poder": 0.8003342737,
+     "mde": 0.0999574999
+    },
+    {
+     "T": 42,
+     "n": 170,
+     "viavel": true,
+     "total": 7140,
+     "custo": 7140.0,
+     "iteracoes": 11,
+     "poder": 0.8041826517,
+     "mde": 0.0994663053
+    },
+    {
+     "T": 49,
+     "n": 146,
+     "viavel": true,
+     "total": 7154,
+     "custo": 7154.0,
+     "iteracoes": 11,
+     "poder": 0.8049446423,
+     "mde": 0.0993689324
+    },
+    {
+     "T": 56,
+     "n": 128,
+     "viavel": true,
+     "total": 7168,
+     "custo": 7168.0,
+     "iteracoes": 11,
+     "poder": 0.8057040852,
+     "mde": 0.099271845
+    }
+   ],
+   "otimo": {
+    "T": 7,
+    "n": 1010,
+    "viavel": true,
+    "total": 7070,
+    "custo": 7070.0,
+    "iteracoes": 12,
+    "poder": 0.8003342737,
+    "mde": 0.0999574999
+   }
+  },
+  "B_efeito_variavel_custo_dia_200": {
+   "comando": "python parte3_dimensiona.py --delta 0.10 --sigma 1.5 --efeito variavel --phi 0.7 --sig-xi 0.04 --custo-dia 200",
+   "linhas": [
+    {
+     "T": 7,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 14,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 21,
+     "n": 1680,
+     "viavel": true,
+     "total": 35280,
+     "custo": 39480.0,
+     "iteracoes": 12,
+     "poder": 0.8000451255,
+     "mde": 0.099994369
+    },
+    {
+     "T": 28,
+     "n": 684,
+     "viavel": true,
+     "total": 19152,
+     "custo": 24752.0,
+     "iteracoes": 11,
+     "poder": 0.8002058191,
+     "mde": 0.0999738796
+    },
+    {
+     "T": 35,
+     "n": 418,
+     "viavel": true,
+     "total": 14630,
+     "custo": 21630.0,
+     "iteracoes": 11,
+     "poder": 0.8001351274,
+     "mde": 0.0999828934
+    },
+    {
+     "T": 42,
+     "n": 300,
+     "viavel": true,
+     "total": 12600,
+     "custo": 21000.0,
+     "iteracoes": 12,
+     "poder": 0.8012752518,
+     "mde": 0.099837482
+    },
+    {
+     "T": 49,
+     "n": 232,
+     "viavel": true,
+     "total": 11368,
+     "custo": 21168.0,
+     "iteracoes": 12,
+     "poder": 0.8005958714,
+     "mde": 0.0999241395
+    },
+    {
+     "T": 56,
+     "n": 190,
+     "viavel": true,
+     "total": 10640,
+     "custo": 21840.0,
+     "iteracoes": 12,
+     "poder": 0.8018328547,
+     "mde": 0.0997663366
+    }
+   ],
+   "otimo": {
+    "T": 42,
+    "n": 300,
+    "viavel": true,
+    "total": 12600,
+    "custo": 21000.0,
+    "iteracoes": 12,
+    "poder": 0.8012752518,
+    "mde": 0.099837482
+   }
+  },
+  "C_grafo_conhecido_100_regioes": {
+   "comando": "python parte3_dimensiona.py --delta 0.20 --sigma 1.5 --regioes 100 --alvo global",
+   "linhas": [
+    {
+     "T": 7,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 14,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 21,
+     "n": 200,
+     "viavel": true,
+     "total": 4200,
+     "custo": 4200.0,
+     "iteracoes": 0,
+     "poder": 0.8632608894,
+     "mde": 0.1834068047
+    },
+    {
+     "T": 28,
+     "n": 200,
+     "viavel": true,
+     "total": 5600,
+     "custo": 5600.0,
+     "iteracoes": 0,
+     "poder": 0.9415249568,
+     "mde": 0.1588349521
+    },
+    {
+     "T": 35,
+     "n": 200,
+     "viavel": true,
+     "total": 7000,
+     "custo": 7000.0,
+     "iteracoes": 0,
+     "poder": 0.9763770536,
+     "mde": 0.1420663
+    },
+    {
+     "T": 42,
+     "n": 200,
+     "viavel": true,
+     "total": 8400,
+     "custo": 8400.0,
+     "iteracoes": 0,
+     "poder": 0.9908755745,
+     "mde": 0.1296881953
+    },
+    {
+     "T": 49,
+     "n": 200,
+     "viavel": true,
+     "total": 9800,
+     "custo": 9800.0,
+     "iteracoes": 0,
+     "poder": 0.9966022457,
+     "mde": 0.1200679379
+    },
+    {
+     "T": 56,
+     "n": 200,
+     "viavel": true,
+     "total": 11200,
+     "custo": 11200.0,
+     "iteracoes": 0,
+     "poder": 0.9987728213,
+     "mde": 0.1123132717
+    }
+   ],
+   "otimo": {
+    "T": 21,
+    "n": 200,
+    "viavel": true,
+    "total": 4200,
+    "custo": 4200.0,
+    "iteracoes": 0,
+    "poder": 0.8632608894,
+    "mde": 0.1834068047
+   }
+  },
+  "D_grafo_candidato_pior_caso": {
+   "comando": "python parte3_dimensiona.py --delta 0.20 --sigma 1.5 --regioes 200 --alvo global --kappa-min 0.44 --rho-max 1.0",
+   "linhas": [
+    {
+     "T": 7,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 14,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 21,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 28,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 35,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 42,
+     "n": null,
+     "viavel": false
+    },
+    {
+     "T": 49,
+     "n": 400,
+     "viavel": true,
+     "total": 19600,
+     "custo": 19600.0,
+     "iteracoes": 0,
+     "poder": 0.8273870985,
+     "mde": 0.1929564843
+    },
+    {
+     "T": 56,
+     "n": 400,
+     "viavel": true,
+     "total": 22400,
+     "custo": 22400.0,
+     "iteracoes": 0,
+     "poder": 0.8737680403,
+     "mde": 0.1804942637
+    }
+   ],
+   "otimo": {
+    "T": 49,
+    "n": 400,
+    "viavel": true,
+    "total": 19600,
+    "custo": 19600.0,
+    "iteracoes": 0,
+    "poder": 0.8273870985,
+    "mde": 0.1929564843
+   }
+  }
+ }
+}

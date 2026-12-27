@@ -1,0 +1,205 @@
+{
+ "agente": "validador",
+ "parte": "parte3",
+ "rodada": 2,
+ "veredito": "mudancas_necessarias",
+ "resumo": "Roteiro inteiro reexecutado nesta rodada: 19 verificações ok, 1 falhou, 3 não executadas. O que funciona, com saída lida: 256 testes passam (0 pulados); a regressão de ponta a ponta com as réplicas do perfil rápido continua dando arquivos idênticos aos do código antigo (1.453 valores em três JSON, o CSV e quatro tabelas), e o sugestor imprime a mesma saída nos casos A a D; python -m abssm parte3 tudo --perfil rapido roda em pasta limpa (1 min 07 s) e grava os 30 artefatos com programa, todos em docs/mapa_figuras.md; os 9 PDF abrem; as 5 tabelas têm as dimensões do texto; os 7 manifestos estão completos; os números determinísticos coincidem com o texto (Tabelas 3.2 e 3.3 célula a célula, coluna Planejado da Tabela 3.6, conferências do texto corrido). P3-VAL-002 resolvida: as quatro constantes estão na configuração ou na lista de escolhas, sem mudança de valor. O que falhou: ferramentas/referencia_parte3.py --conferir segue terminando com 'DIFERENÇA' (14 campos, máximo 3,3e-9, abaixo de 1e-8); o construtor recusou P3-VAL-001 com razão quanto a quem corrige, mas a conferência prescrita continua falhando e a pendência fica aberta para a autora ou a sessão principal (ferramentas/ ou kb/). Não verificado: nenhum número de Monte Carlo foi comparado com o texto, porque não há execução completa (Tabelas 3.4 a 3.6, Figuras 3.8 e 3.9, resumos de PRG3-07 e o item de frações sorteadas); a compilação em LaTeX não foi feita (sem fonte .tex e sem latexmk). Observações sem pendência: git ls-files passou a listar dados/reais/LEIAME.md, liberado pelo .gitignore e não aberto pelo validador; o item contraste_e_media das conferências cita a linha 5806 e a frase do determinante está na linha 5794.",
+ "verificacoes": [
+  {
+   "descricao": "1. Ambiente: Apple M3, 8 núcleos, 16 GB, Darwin 25.6.0, Python 3.12.16, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pytest 9.2.0",
+   "comando": ".venv/bin/python ferramentas/ambiente.py --saida fluxo/parte3/rodada_02/logs/ambiente.json",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/ambiente.json"
+  },
+  {
+   "descricao": "2. Instalação: o pacote abssm importa (de src/abssm, instalação editável em .venv)",
+   "comando": ".venv/bin/python -c \"import abssm, sys; print(abssm.__file__); print(sys.version)\"",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/import.txt"
+  },
+  {
+   "descricao": "3. Testes, conjunto inteiro: 256 passaram, 0 falharam, 0 pulados, 0 com falha esperada (3 min 31 s). Nenhum teste tem marca de pulo ou de falha esperada; há um pytest.skip condicional em tests/regressao/test_figuras_e_tabelas.py:174 (test_tabelas_iguais_as_do_legado), que não foi acionado nesta execução",
+   "comando": ".venv/bin/python -m pytest -q -rsxX; grep -rnE 'skip|xfail|importorskip' tests",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/pytest.txt"
+  },
+  {
+   "descricao": "4a. Regressão: a ferramenta de conferência dos valores de referência continua terminando com código 1 e a mensagem 'DIFERENÇA em relação ao arquivo gravado' (reexecutada nesta rodada; ferramentas/ e kb/ não mudaram desde 21/12)",
+   "comando": ".venv/bin/python ferramentas/referencia_parte3.py --conferir",
+   "resultado": "falhou",
+   "evidencia": "fluxo/parte3/rodada_02/logs/referencia_conferir.txt; fluxo/parte3/rodada_02/logs/legado_mtime.txt"
+  },
+  {
+   "descricao": "4b. Regressão: diferenças campo a campo entre kb/valores_referencia_parte3.json e o recálculo com o código antigo nesta máquina: os mesmos 14 campos de ponto flutuante da rodada 1 (poder e mde do caso B e duas variâncias do efeito variável), maior diferença absoluta 3,3e-9; nenhum campo inteiro difere",
+   "comando": ".venv/bin/python fluxo/parte3/rodada_02/logs/dif_ref.py <raiz>",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/referencia_diferencas.txt"
+  },
+  {
+   "descricao": "4c. Regressão: testes que comparam o código novo com o código antigo e com kb/valores_referencia_parte3.json (tolerância 1e-8 do próprio arquivo): 142 passaram, 0 falharam, 0 pulados (2 min 35 s)",
+   "comando": ".venv/bin/python -m pytest -v tests/regressao -rsxX",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/pytest_regressao.txt"
+  },
+  {
+   "descricao": "4d. Regressão de ponta a ponta feita pelo validador, código antigo e código novo com as mesmas sementes e as réplicas do perfil rápido (200/4/40 e 400/8/4): parte3_simulacao.json (514 valores), parte3_restricoes.json (928) e parte3_previsto.json (11) iguais campo a campo, exceto 'segundos'; parte3_simulacao.csv e as quatro tabelas .tex idênticos byte a byte. Os quatro arquivos de legado/parte3 têm a mesma soma SHA-256 antes e depois, igual à da rodada 1",
+   "comando": "python legado/parte3/parte3_simulacao.py --reps 200 --reps-emv 4 --reps-grafo 40 --saida <tmp>/saida_legado/resultados; python legado/parte3/parte3_restricoes.py --reps 400 --reps-emv-cal 8 --reps-emv 4 --saida <tmp>/saida_legado/resultados; python legado/parte3/parte3_figuras.py --resultados <tmp>/saida_legado/resultados --saida <tmp>/saida_legado/figuras --tabelas <tmp>/saida_legado/tabelas; .venv/bin/python fluxo/parte3/rodada_02/logs/compara.py <tmp>/saida_rapido <tmp>/saida_legado; (cd legado && shasum -a 256 -c legado_sha256_antes.txt)",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/legado_rapido.txt; fluxo/parte3/rodada_02/logs/regressao_campo_a_campo.txt; fluxo/parte3/rodada_02/logs/legado_sha256_antes.txt; fluxo/parte3/rodada_02/logs/legado_sha256_depois.txt"
+  },
+  {
+   "descricao": "4e. Regressão do sugestor: python -m abssm parte3 sugere e legado/parte3/parte3_dimensiona.py imprimem a mesma saída (11 linhas, código 0) nos quatro casos A a D de kb/valores_referencia_parte3.json",
+   "comando": "para cada caso: .venv/bin/python legado/parte3/parte3_dimensiona.py <args> e .venv/bin/python -m abssm parte3 sugere <args>, comparados com cmp (argumentos no log)",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/sugere_x_legado.txt"
+  },
+  {
+   "descricao": "5a. Perfil rápido de todas as etapas pela CLI, em pasta de saída limpa: as sete etapas (simulacao, restricoes, figuras, tabela-grafo, conferencias, resumos, fluxogramas) terminam com código 0 em 1 min 07 s e gravam 9 figuras, 5 tabelas, 6 arquivos de resultados, 7 manifestos e 7 logs. Só o encadeamento foi conferido; nenhum número de Monte Carlo deste perfil foi comparado com o texto. As cinco tabelas e parte3_previsto.json são idênticos aos da rodada 1; parte3_conferencias.json difere só no texto do critério do Apêndice B.1 e parte3_resumos.json só no campo novo criterio_da_variante_principal",
+   "comando": ".venv/bin/python -m abssm parte3 tudo --perfil rapido --resultados <tmp>/saida_rapido/resultados --figuras <tmp>/saida_rapido/figuras --tabelas <tmp>/saida_rapido/tabelas --do-zero; cmp/diff com fluxo/parte3/rodada_01/logs/saida_rapido",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/cli_rapido_tudo.txt; fluxo/parte3/rodada_02/logs/cli_rapido_arquivos.txt"
+  },
+  {
+   "descricao": "5b. Cada artefato do inventário com situação codigo_disponivel ou inferido_do_texto (30 de 31; A3-010 é sem_calculo) foi gravado e consta de docs/mapa_figuras.md com o número e a linha do texto",
+   "comando": ".venv/bin/python fluxo/parte3/rodada_02/logs/manif_mapa.py <raiz> <tmp>/saida_rapido",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/manifestos_e_mapa.txt"
+  },
+  {
+   "descricao": "5c. Opção nova --config-fluxogramas: a etapa fluxogramas roda com uma cópia do arquivo de textos em outro caminho (código 0), o manifesto registra o arquivo lido e a Figura 3.5 gerada difere da do item 5a só na data de criação do PDF (4 bytes)",
+   "comando": ".venv/bin/python -m abssm parte3 fluxogramas --perfil rapido --config-fluxogramas <tmp>/copia_fluxogramas.toml --resultados <tmp>/flux/resultados --figuras <tmp>/flux/figuras --tabelas <tmp>/flux/tabelas",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/cli_config_fluxogramas.txt"
+  },
+  {
+   "descricao": "6a. Figuras: os 9 PDF têm tamanho maior que zero (21.952 a 44.197 bytes), cabeçalho %PDF e fim %%EOF, e abrem (cada um foi convertido em PNG com sips). Nada foi afirmado sobre a semelhança com as figuras impressas",
+   "comando": "para cada PDF: stat -f %z; head -c 5; tail -c 8; sips -s format png <pdf> --out <png>",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/pdf_figuras.txt"
+  },
+  {
+   "descricao": "6b. Tabelas em LaTeX: mesmas linhas e colunas que no texto: 3.2 (8 x 7, linha 4600), 3.3 (2 x 6, linha 4798), 3.4 (8 x 9, linha 4898), 3.5 (9 x 7, linha 4904), 3.6 (16 x 7, linha 4934)",
+   "comando": ".venv/bin/python fluxo/parte3/rodada_02/logs/tabelas_x_texto.py <raiz> <tmp>/saida_rapido",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/tabelas_x_texto.txt"
+  },
+  {
+   "descricao": "7. Manifesto: existe para as 7 etapas executadas, com comando, sementes, réplicas, início, fim, máquina (com Python e pacotes) e versão do código; nesta rodada traz também arquivo_de_configuracao, inicio_da_primeira_execucao, retomadas e duracao_acumulada_segundos; o de fluxogramas aponta para configs/parte3_fluxogramas.toml; cada etapa tem execucao.log",
+   "comando": ".venv/bin/python fluxo/parte3/rodada_02/logs/manif_mapa.py <raiz> <tmp>/saida_rapido",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/manifestos_e_mapa.txt"
+  },
+  {
+   "descricao": "8a. Texto x código, determinístico: Tabela 3.2 igual ao texto célula a célula (52 células, contexto/dissertacao_AnaOvidio.md:4600); Tabela 3.3 igual célula a célula (12 células, linha 4798); colunas n, T e Planejado da Tabela 3.6 iguais nas 16 linhas (linhas 4934 a 4960); coluna (n, T) das fórmulas e rótulos da Tabela 3.5 iguais nas 9 linhas (linha 4904); n(0) da Tabela 3.4 igual nas 9 células que o perfil rápido gravou (linha 4898; as outras 5 ficaram 'inviável' com poucas réplicas e não foram conferidas neste arquivo)",
+   "comando": ".venv/bin/python fluxo/parte3/rodada_02/logs/tabelas_x_texto.py <raiz> <tmp>/saida_rapido",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/tabelas_x_texto.txt"
+  },
+  {
+   "descricao": "8b. Texto x código, determinístico: dos 64 itens de parte3_conferencias.json, 41 têm número impresso simples: 40 conferidos de forma independente (valor calculado arredondado nas casas do texto igual ao impresso, e o número impresso presente na linha citada); o 41º (fator 4,0) aparece no texto como a palavra 'quadruplica' (linha 4880) e por isso o script o marca 'FALHOU' na busca do algarismo: conferido pela palavra. Outros 20 itens têm critério por frase ou faixa (linhas 4348, 4446, 4500, 4518, 4586, 4594, 4696, 4778, 4808, 4860, 4928, 5806): os valores calculados satisfazem a frase e a frase está no texto. 2 itens (kappa literal 0,44) são gravados sem comparação, como declarado. O item fracoes_sorteadas depende de sorteio e não entra aqui (ver 9b). Observação: o item contraste_e_media cita a linha 5806 (rótulo da equação B.1), mas a frase 'determinante vale −1' está na linha 5794; as variâncias estão nas linhas 5800 a 5804",
+   "comando": ".venv/bin/python fluxo/parte3/rodada_02/logs/texto_x_codigo.py <raiz> <tmp>/saida_rapido; verificação das frases com awk/grep -F em contexto/dissertacao_AnaOvidio.md",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/texto_x_codigo_deterministico.txt; fluxo/parte3/rodada_02/logs/texto_frases.txt"
+  },
+  {
+   "descricao": "9a. Texto x código, Monte Carlo: Tabelas 3.4, 3.5 e 3.6 (taxas simuladas), Figuras 3.8 e 3.9 e resumos de PRG3-07 (A3-030 e A3-031) contra o texto",
+   "comando": "python -m abssm parte3 tudo --perfil completo --processos 8   (depois, para cada taxa: python ferramentas/compativel_mc.py --tipo taxa --texto <valor do texto> --simulado <taxa> --reps <réplicas>)",
+   "resultado": "nao_executado",
+   "motivo": "não há resultados do perfil completo em resultados/ (só resultados/rapido/); a execução completa usa 10.000 réplicas sem grafo, 800 e 2.000/1.000 com máxima verossimilhança e 4.000 com grafo, e não há registro do seu tempo (docs/execucao.md só tem linhas do perfil rápido: 8 s e 44 s com 200/4/40 e 400/8/4 réplicas); não cabe em 15 minutos. Fica para a autora"
+  },
+  {
+   "descricao": "9b. Texto x código, sorteio simples: variância com frações sorteadas entre 0,1% e 0,5% acima da equação (3.8) (linha 4474), com os 1.000 sorteios do perfil completo",
+   "comando": "python -m abssm parte3 conferencias --perfil completo   (depende de resultados/parte3_simulacao.json do perfil completo)",
+   "resultado": "nao_executado",
+   "motivo": "a etapa conferencias do perfil completo lê o arquivo da simulação completa, que não existe; no perfil rápido (50 sorteios) só se conferiu que a etapa roda e grava o item"
+  },
+  {
+   "descricao": "10a. Escolhas declaradas: os 29 itens de nao_determinado_pelo_texto do inventário (PRG3-05: 5; PRG3-06: 10; PRG3-07: 6; PRG3-08: 8) e as 10 escolhas do parecer do construtor desta rodada (E3-G-16 a E3-G-22, E3-06-13, E3-06-14, E3-07-02) constam de docs/escolhas_de_implementacao.md (57 linhas E3-*); as quatro citações de fluxo/parte3/APROVACAO.md no documento (linhas 18, 28, 35 e 36) apontam para as linhas certas",
+   "comando": "grep -nE '^#|^\\| E3-' docs/escolhas_de_implementacao.md; conferência dos ids do construtor.json; awk das linhas 18, 28, 35 e 36 de fluxo/parte3/APROVACAO.md",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/escolhas.txt"
+  },
+  {
+   "descricao": "10b. Constantes no código: nenhuma semente literal em src (as cinco sementes estão em configs/parte3.toml); as quatro constantes apontadas na rodada 1 estão agora na configuração (limite_da_taxa_observada, configs/parte3.toml:82; tolerâncias do Apêndice B.1, linhas 125 a 127) ou nomeadas no código e registradas como escolha (VEROSSIMILHANCA_INVALIDA, E3-G-16; TOLERANCIA_DA_SOMA_DO_PADRAO_SEMANAL, E3-G-17). Os literais que restam em src são números do texto (0,1% e 0,5%, linha 4474; '9.6e-07', linha 4348) e posições de desenho das figuras",
+   "comando": "bash fluxo/parte3/rodada_02/logs/grep_constantes.sh; grep -nE 'E3-G-16|E3-G-17|E3-G-21|E3-06-14' docs/escolhas_de_implementacao.md; grep -nE 'limite_da_taxa_observada|tolerancia|pontos' configs/parte3.toml",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/grep_constantes.txt; fluxo/parte3/rodada_02/logs/grep_constantes_fora_da_config.txt"
+  },
+  {
+   "descricao": "11a. Compilação: nenhum erro de sintaxe em src",
+   "comando": ".venv/bin/python -m compileall -q src",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/compileall.txt"
+  },
+  {
+   "descricao": "11b. Compilação do texto em LaTeX com as figuras e tabelas geradas",
+   "resultado": "nao_executado",
+   "motivo": "não há fonte LaTeX em contexto/ (só dissertacao_AnaOvidio.md) e latexmk, pdflatex, xelatex e tectonic não estão instalados (fluxo/parte3/rodada_02/logs/latex.txt)"
+  },
+  {
+   "descricao": "12. Sigilo: git status --short não lista nada de dados/; git ls-files (113 arquivos) lista um único caminho sob dados/, dados/reais/LEIAME.md (478 bytes), que o .gitignore:3 deixa versionável de propósito; o validador não abriu esse arquivo (leitura de dados/reais/ é proibida), de modo que o conteúdo dele não foi conferido. Nenhum arquivo de dados está versionado; dados/reais/*, resultados/ e fluxo/**/logs/ estão ignorados; src, tests e configs não leem dados reais; nenhum log da rodada nem das etapas cita dados/reais ou contém linhas de dados individuais (a Parte 3 só usa dados simulados)",
+   "comando": "bash fluxo/parte3/rodada_02/logs/sigilo.sh <tmp>/saida_rapido",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte3/rodada_02/logs/sigilo.txt"
+  }
+ ],
+ "pendencias": [
+  {
+   "id": "P3-VAL-001",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "Reexecutado na rodada 2: python ferramentas/referencia_parte3.py --conferir continua terminando com código 1 ('DIFERENÇA em relação ao arquivo gravado'). O recálculo com o código antigo difere de kb/valores_referencia_parte3.json nos mesmos 14 campos de ponto flutuante do efeito variável (poder e mde do caso B; variancias.variavel_n254_T28 e variavel_n684_T28), com diferença máxima de 3,3e-9, abaixo da tolerancia_sugerida de 1e-8 do próprio arquivo; nenhum n, T, total ou custo difere. A ferramenta compara por igualdade depois de arredondar em 10 casas. O construtor recusou a pendência porque não pode editar ferramentas/ nem kb/: a recusa é procedente quanto a quem corrige (não há o que mudar em src/; os 142 testes de regressão com 1e-8 passam e a comparação de ponta a ponta com o código antigo é idêntica), mas a conferência prescrita no roteiro segue falhando e o validador não troca a tolerância. Fica aberta até a decisão da autora ou da sessão principal (lacuna L3-V-001).",
+   "evidencias": [
+    {
+     "arquivo": "ferramentas/referencia_parte3.py",
+     "linha": 73,
+     "nota": "igual = le_json(ARQ) == novo: igualdade exata"
+    },
+    {
+     "arquivo": "ferramentas/referencia_parte3.py",
+     "linha": 26,
+     "nota": "valores arredondados em 10 casas antes da comparação"
+    },
+    {
+     "arquivo": "kb/valores_referencia_parte3.json",
+     "linha": 3,
+     "nota": "tolerancia_sugerida: 1e-08"
+    }
+   ],
+   "fonte": "fluxo/parte3/rodada_02/logs/referencia_conferir.txt; fluxo/parte3/rodada_02/logs/referencia_diferencas.txt; kb/30_parte3_dimensionamento.md:159",
+   "acao_sugerida": "decisão da autora ou da sessão principal (não do construtor): (a) fazer --conferir comparar os campos de ponto flutuante com a tolerancia_sugerida do arquivo (1e-8) e os inteiros por igualdade; ou (b) regravar kb/valores_referencia_parte3.json nesta máquina com python ferramentas/referencia_parte3.py. Nos dois casos o validador reexecuta o comando na rodada seguinte"
+  },
+  {
+   "id": "P3-VAL-002",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Conferido por nova execução na rodada 2: (1) o limite da taxa observada vem de configs/parte3.toml:82 e é lido em src/abssm/parte3/restricoes.py:178; (2) VEROSSIMILHANCA_INVALIDA = -1e10 segue no núcleo (src/abssm/nucleo/kalman.py:20) e está registrada como E3-G-16; (3) as tolerâncias do Apêndice B.1 estão em configs/parte3.toml:125-127 e são lidas em src/abssm/parte3/conferencias.py:414-416 (E3-06-14); (4) a tolerância da soma do padrão semanal é a constante nomeada de src/abssm/parte3/parametros.py:17, registrada como E3-G-17. Os valores não mudaram: a regressão de ponta a ponta contra o código antigo continua idêntica (verificação 4d).",
+   "evidencias": [
+    {
+     "arquivo": "configs/parte3.toml",
+     "linha": 82
+    },
+    {
+     "arquivo": "configs/parte3.toml",
+     "linha": 125
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 32
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 33
+    }
+   ],
+   "fonte": "fluxo/parte3/rodada_02/logs/grep_constantes.txt; fluxo/parte3/rodada_02/logs/grep_constantes_fora_da_config.txt; fluxo/parte3/rodada_02/logs/regressao_campo_a_campo.txt"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L3-V-001",
+   "pergunta": "Segue sem resposta. A conferência python ferramentas/referencia_parte3.py --conferir compara por igualdade em 10 casas e falha nesta máquina por diferenças de até 3,3e-9 (o arquivo sugere tolerância de 1e-8). A autora prefere que a ferramenta passe a usar a tolerância do arquivo, ou que kb/valores_referencia_parte3.json seja regravado nesta máquina? Nenhum agente pode alterar ferramentas/ ou kb/.",
+   "onde": "kb/valores_referencia_parte3.json:3"
+  }
+ ]
+}

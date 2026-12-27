@@ -1,0 +1,306 @@
+{
+ "pipeline": "SimulationStudyETL",
+ "profile": "full",
+ "started_at": "2026-12-27T19:28:05+00:00",
+ "seconds": 1484.414,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "seeds": {
+  "comparison": 20261207,
+  "baseline_dispersion": 7,
+  "constraints": 20261208,
+  "constraints_estimated_hyperparameters": 20261209
+ },
+ "replicas": {
+  "comparison_without_graph": 10000,
+  "comparison_estimated_hyperparameters": 800,
+  "comparison_with_graph": 4000,
+  "dispersion_trajectories": 4000,
+  "constraints_per_sample": 10000,
+  "constraints_mle_calibration": 2000,
+  "constraints_mle_check": 1000
+ },
+ "notes": [],
+ "configuration_file": "/Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3.toml",
+ "configuration": {
+  "model": {
+   "error_sd": 1.5,
+   "baseline_sds": [
+    0.1,
+    0.005,
+    0.05
+   ],
+   "initial_level": 10.0,
+   "initial_slope": 0.03,
+   "weekly_pattern": [
+    -0.8,
+    -1.2,
+    -1.0,
+    -0.4,
+    0.4,
+    1.4,
+    1.6
+   ],
+   "seasonal_period": 7,
+   "treated_fraction": 0.5,
+   "diffuse_initial_variance": 10000000.0
+  },
+  "test": {
+   "delta": 0.1,
+   "alpha": 0.05,
+   "power": 0.8,
+   "normal_critical_value": 1.959964,
+   "limits_quantile": 1.96
+  },
+  "varying_effect": {
+   "phi": 0.7,
+   "shock_sd": 0.04,
+   "novelty_deviation": 0.3
+  },
+  "graph": {
+   "regions": 100,
+   "region_size": 10,
+   "direct_effect": 0.1,
+   "spillover_effect": 0.1,
+   "candidate_blocks": [
+    5,
+    10,
+    20
+   ],
+   "fine_block": 5,
+   "coarse_block": 20,
+   "curve_regions": [
+    50,
+    100,
+    200
+   ]
+  },
+  "optimization": {
+   "n_min": 20,
+   "n_max": 5000,
+   "step": 2,
+   "unit_cost": 1.0,
+   "period_cost": 200.0,
+   "durations": [
+    7,
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56
+   ],
+   "example_duration": 28
+  },
+  "mle": {
+   "start_baseline_sds": [
+    0.05,
+    0.01,
+    0.1
+   ],
+   "start_phi": 0.5,
+   "start_effect_shock_sd": 0.02,
+   "log_sd_bounds": [
+    -9.0,
+    1.0
+   ],
+   "logit_phi_bounds": [
+    -4.0,
+    4.0
+   ],
+   "skipped_periods": 8,
+   "initial_variance": 10000.0,
+   "gradient_step": 0.0001,
+   "zero_shock_sd_threshold": 0.005
+  },
+  "simulation": {
+   "seed": 20261207,
+   "dispersion_seed": 7,
+   "dispersion_trajectories": 4000,
+   "chunk_size": 50
+  },
+  "constraints": {
+   "seed": 20261208,
+   "mle_seed": 20261209,
+   "calibration_alpha": 0.04,
+   "calibration_power": 0.82,
+   "max_checks": 8,
+   "mle_calibration_alpha": 0.025,
+   "mle_calibration_power": 0.86,
+   "mle_max_checks": 4,
+   "mle_durations": [
+    28,
+    42,
+    56
+   ],
+   "novelty_duration": 28,
+   "graph_start_duration": 7,
+   "graph_chunk_size": 50,
+   "mle_chunk_size": 20,
+   "observed_rate_bound": 0.001
+  },
+  "figures": {
+   "frontier_appearance": "standard",
+   "panel_b_durations": [
+    14,
+    28,
+    56
+   ],
+   "rho_max_curves": [
+    1.0,
+    0.5
+   ],
+   "panel_a_total_exponents": [
+    3.0,
+    5.0
+   ],
+   "panel_a_total_points": 80,
+   "panel_b_n_exponents": [
+    2.0,
+    4.3
+   ],
+   "panel_b_n_points": 40,
+   "kappa_min_range": [
+    0.3,
+    1.0
+   ],
+   "kappa_min_points": 100
+  },
+  "graph_table": {
+   "n_periods": 21,
+   "region_sizes": [
+    10,
+    20
+   ]
+  },
+  "checks": {
+   "treated_fractions": [
+    0.3,
+    0.5,
+    0.7
+   ],
+   "sd_scales": [
+    0.5,
+    1.0,
+    3.0
+   ],
+   "eq_3_8_relative_tolerance": 1e-06,
+   "floor_n": 1000000000.0,
+   "floor_durations": [
+    14,
+    28,
+    56
+   ],
+   "floor_tolerance": 5e-06,
+   "approximation_durations": [
+    28,
+    56,
+    84,
+    112
+   ],
+   "approximation_n": [
+    100,
+    254,
+    300,
+    684
+   ],
+   "sensitivity_scales": [
+    0.5,
+    2.0
+   ],
+   "drawn_fractions_seed": 20261210,
+   "calibration_quantile": 0.98,
+   "margin_replicas": 10000,
+   "margin_quantile": 0.975,
+   "same_critical_cost_durations": [
+    42,
+    49
+   ],
+   "harmonic_example_neighbors": [
+    2,
+    18
+   ],
+   "example_rho_max": [
+    1.0,
+    0.5
+   ],
+   "literal_kappa": 0.44,
+   "b1_relative_tolerance": 1e-12,
+   "b1_absolute_tolerance": 1e-18,
+   "b1_determinant_tolerance": 1e-12
+  },
+  "profiles": {
+   "full": {
+    "simulation": 10000,
+    "simulation_mle": 800,
+    "simulation_graph": 4000,
+    "constraints": 10000,
+    "constraints_mle_calibration": 2000,
+    "constraints_mle": 1000,
+    "drawn_fractions": 1000
+   },
+   "quick": {
+    "simulation": 200,
+    "simulation_mle": 4,
+    "simulation_graph": 40,
+    "constraints": 400,
+    "constraints_mle_calibration": 8,
+    "constraints_mle": 4,
+    "drawn_fractions": 50
+   }
+  }
+ },
+ "files": [
+  {
+   "file": "section_3_6_comparison.json",
+   "sha256": "08cf92ed7b54dcc7321662c8f8f20a8ff8b1ea7e3459fbd2d0e64776baeaa8b0"
+  },
+  {
+   "file": "section_3_6_constraints.json",
+   "sha256": "cb81979eef820289a0354658ff8b1e91d0b4306a70b6ced1d1a2121034c57980"
+  },
+  {
+   "file": "section_3_6_predicted_power.json",
+   "sha256": "3472490e9e43f5b3ee93e26ed7a2de684f468bc4bb3c23706c030d6d536342b3"
+  },
+  {
+   "file": "section_3_6_summaries.json",
+   "sha256": "314f10221c9063d07c25aec5852f814bdf1be57ea40f485fda7a65eda91ea718"
+  },
+  {
+   "file": "section_3_6_comparison.csv",
+   "sha256": "8a506bcfe1ebd6733d14f1dacccc9cc56f7497c71d65891fcb76b026f431624d"
+  },
+  {
+   "file": "section_3_6_checks.json",
+   "sha256": "8749beef23fef2b9467cc3791515a35fd608c1afad61139fc2ec2c68eb0ecf48"
+  },
+  {
+   "file": "tab_3_4_constrained_frontier.tex",
+   "sha256": "2e1c05de0d020b4ad963c820617b3f5bcb5cad8deb8cb17295ed890c27bbbd49"
+  },
+  {
+   "file": "tab_3_5_constrained_scenarios.tex",
+   "sha256": "ce1eca630b0e5d5f17ef1a3a5056657986038f73c125f5e4d4dd8db639402690"
+  },
+  {
+   "file": "tab_3_6_simulation.tex",
+   "sha256": "24badc58be03b84f1168e6bfaeeb9342d659dbcab730141bbf554ca13de6784f"
+  },
+  {
+   "file": "fig_3_8_constraints.pdf",
+   "sha256": "7aba1a59c774ba6bec7e26179111ba272763b18f50d15e9d7806a76d2c616244"
+  },
+  {
+   "file": "fig_3_9_simulation.pdf",
+   "sha256": "789187999bf06d41542364dfe6af4c1c58dd35e1a86e4b95eaa0877b501bf318"
+  }
+ ]
+}

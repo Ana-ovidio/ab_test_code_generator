@@ -1,0 +1,117 @@
+{
+ "name": "section_3_3",
+ "failed": [],
+ "checks": [
+  {
+   "id": "bisection_evaluations",
+   "description": "iterations of the bisection plus the two evaluations of the end points",
+   "reference": "dissertacao_AnaOvidio.md:4586",
+   "computed": {
+    "evaluations": [
+     13,
+     14
+    ],
+    "proposition_limit": 14
+   },
+   "expected": "13 ou 14",
+   "passed": true,
+   "criterion": "set contained in {13, 14} and within the limit of Proposition 3.3.1 d)"
+  },
+  {
+   "id": "n_relaxed",
+   "description": "n of equation (3.16)",
+   "reference": "dissertacao_AnaOvidio.md:4594",
+   "computed": 318.1980515339464,
+   "expected": "318",
+   "passed": true,
+   "criterion": "rounded to 0 decimal places"
+  },
+  {
+   "id": "relaxed_duration",
+   "description": "T of equation (B.6)",
+   "reference": "dissertacao_AnaOvidio.md:4594",
+   "computed": 36.15354831167979,
+   "expected": "36.2",
+   "passed": true,
+   "criterion": "rounded to 1 decimal places"
+  },
+  {
+   "id": "totals_constant_effect",
+   "description": "smallest and largest total of units of the constant-effect frontier",
+   "reference": "dissertacao_AnaOvidio.md:4594",
+   "computed": [
+    7070,
+    7168
+   ],
+   "expected": "7070 a 7168",
+   "passed": true,
+   "criterion": "equality"
+  },
+  {
+   "id": "totals_varying_effect",
+   "description": "total of units in 21 and in 56 periods, varying effect",
+   "reference": "dissertacao_AnaOvidio.md:4594",
+   "computed": [
+    35280,
+    10640
+   ],
+   "expected": "35280 a 10640",
+   "passed": true,
+   "criterion": "equality"
+  },
+  {
+   "id": "margin_calibration_alpha",
+   "description": "margin of z_0.975 standard errors for the rate 0.04 with R = 10000",
+   "reference": "dissertacao_AnaOvidio.md:4696",
+   "computed": 0.0038407293410842474,
+   "expected": "0.004",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "margin_calibration_power",
+   "description": "margin of z_0.975 standard errors for the rate 0.82 with R = 10000",
+   "reference": "dissertacao_AnaOvidio.md:4696",
+   "computed": 0.00752993573634233,
+   "expected": "0.008",
+   "passed": true,
+   "criterion": "rounded to 3 decimal places"
+  },
+  {
+   "id": "calibrated_critical",
+   "description": "z_0.98, critical value calibrated under normality",
+   "reference": "dissertacao_AnaOvidio.md:4696",
+   "computed": 2.0537489106318225,
+   "expected": "2.05",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "calibrated_sum",
+   "description": "z_0.98 + z_0.82",
+   "reference": "dissertacao_AnaOvidio.md:4696",
+   "computed": 2.9691139984746364,
+   "expected": "2.97",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "slack_increase",
+   "description": "(calibrated sum / q)^2 - 1, increase of the total with a constant effect",
+   "reference": "dissertacao_AnaOvidio.md:4696",
+   "computed": 0.12317148871043648,
+   "expected": "cerca de 12%",
+   "passed": true,
+   "criterion": "rounded to the integer, in percent"
+  },
+  {
+   "id": "figure_3_5_texts_not_empty",
+   "description": "every box and label of figure_3_5 has a text",
+   "reference": "/Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3_flowcharts.toml",
+   "computed": 18,
+   "expected": 18,
+   "passed": true,
+   "criterion": "no empty text"
+  }
+ ]
+}

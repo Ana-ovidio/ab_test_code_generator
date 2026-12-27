@@ -1,0 +1,30 @@
+{
+ "agente": "matematico",
+ "parte": "parte3",
+ "rodada": 4,
+ "veredito": "aprovado",
+ "resumo": "Rodada sem alteração de conta. O construtor declara em alteracoes apenas três registros de execução em fluxo/parte3/rodada_04/logs/; conferi por conta própria que o código auditado é o mesmo da rodada 3: as somas SHA-256 dos 51 arquivos de src/, tests/, configs/, docs/ e pyproject.toml (sem a pasta de instalação src/abssm.egg-info) são iguais às de fluxo/parte3/rodada_03/logs/sha_codigo_depois.txt, e nenhum arquivo de src/, tests/, configs/, docs/, legado/, contexto/ ou kb/ tem data posterior à do meu parecer da rodada 3 (22/12 13:24). A especificação e o inventário também não mudaram (22/12 11:20). Portanto valem, sem releitura função por função nesta rodada, as conferências dos meus pareceres das rodadas 1 a 3. O único fato novo é a mudança de ferramentas/referencia_parte3.py, feita pela sessão principal (fluxo/parte3/APROVACAO.md:22). Li o arquivo inteiro: calcula() (linhas 24-64), que gera os valores com o código antigo, não mudou de conta; compara() (linhas 67-95) confronta os números de ponto flutuante pela diferença absoluta com a tolerancia_sugerida lida do arquivo gravado (linha 105; kb/valores_referencia_parte3.json:3, 1e-08) e inteiros, textos, chaves e tamanhos de lista por igualdade. Essa tolerância é a mesma do teste 21 da especificação (fluxo/parte3/especificacao.md:450) e a de tests/regressao/test_dimensiona.py:15, de modo que a ferramenta passou a usar o critério que a especificação já fixava; n, T, total e iterações continuam exigidos iguais. Executei: python ferramentas/referencia_parte3.py --conferir termina com código 0, maior diferença 3,3e-9; testes unitários e de regressão sem os lentos: 231 passam, 10 desmarcados (os mesmos números da rodada 3). Não conferido por mim: nenhum número de Monte Carlo (Tabelas 3.4 a 3.6, Figuras 3.8 e 3.9, linhas 4928 e 4982 do texto), porque não há execução completa; testes de fumaça e lentos não reexecutados por mim (o validador registra 257 passando em fluxo/parte3/rodada_04/logs/pytest.txt, que não reli). Ressalva que não é pendência minha: a troca de critério da ferramenta apoia-se em uma leitura do coordenador sobre a resposta da autora, que o próprio registro marca como interpretação (fluxo/parte3/APROVACAO.md:29); do ponto de vista da matemática a leitura não muda nenhum número impresso, mas a confirmação é da autora (lacuna L3-V-001 do validador). Não tinha pendência aberta na rodada 3 e não abro nenhuma.",
+ "pendencias": [],
+ "lacunas": [
+  {
+   "id": "L3-M-003",
+   "pergunta": "Confirma que 'pular' significa só não resolver a numeração da expressão que o texto chama de 'equação (3.4)' (variância do efeito global com regiões), sem retirar cálculo? O código a usa na Figura 3.6, na coluna Planejado da Tabela 3.6 e no desenho com grafo da Tabela 3.5; as docstrings a citam como expressão sem número da Seção 3.4.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4792"
+  },
+  {
+   "id": "L3-M-004",
+   "pergunta": "'do efeito tau não ser constante ao longo de todo o teste' contraria a hipótese da Proposição 3.2.1 e o fim do mesmo parágrafo. É 'ser constante'? Não altera o código.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4474"
+  },
+  {
+   "id": "L3-M-008",
+   "pergunta": "A convergência (98,6% a 99,5%), as frações de sigma_xi abaixo de 0,005 e as médias de phi vêm das réplicas sem efeito, das com efeito ou das duas? Existem os arquivos JSON da execução completa original? O programa grava as três variantes e indica a das réplicas sem efeito como principal (escolha E3-07-02); só a execução completa permite comparar.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  },
+  {
+   "id": "L3-M-010",
+   "pergunta": "Há os arquivos originais das Figuras 3.1 e 3.5 para conferir disposição, setas e cores? O contexto traz só os textos das caixas; as ligações e a geometria do código são escolhas (E3-08-02 a E3-08-07).",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  }
+ ]
+}

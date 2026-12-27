@@ -1,0 +1,131 @@
+{
+ "agente": "revisor",
+ "parte": "parte3",
+ "rodada": 1,
+ "veredito": "mudancas_necessarias",
+ "resumo": "Primeira revisão (não havia pendências anteriores). Lidos inteiros os módulos de src/abssm (cli, infra, nucleo, parte3, figuras), configs/parte3.toml, pyproject.toml e os três documentos de docs/; dos testes foram lidos os nomes e as importações, não o corpo (a execução é do validador). O código atende à maior parte da régua: aleatoriedade só por Generator com semente registrada, sementes filhas criadas de uma vez, funções numéricas puras, dataclasses para sistema, modelo, cenário e tarefa, docstrings com equação e linha do código antigo, manifesto e log por etapa, mapa com os 31 artefatos do inventário. Abertas 4 bloqueantes e 5 melhorias, todas sem efeito nos números: (1) a duração do manifesto e de docs/execucao.md fica subestimada quando a execução é retomada; (2) o manifesto da etapa fluxogramas não copia a configuração que a etapa de fato usa; (3) durações de planejamento repetidas como literais em comparacao.py; (4) tolerâncias da conferência do Apêndice B.1 aplicadas sem registro em docs/escolhas_de_implementacao.md. Nenhuma sugestão altera algoritmo, ordem de sorteios, sementes ou valores. Observação para o matemático (não é pendência minha): fluxo/parte3/inventario.json cita fluxo/parte3/APROVACAO.md:17 a :25 para as respostas da autora, mas no arquivo atual essas respostas estão nas linhas 28 a 36 (a linha 17 é 'Especificação aprovada'); o código e os documentos do construtor já usam as linhas atuais (:18, :28, :36).",
+ "pendencias": [
+  {
+   "id": "P3-REV-001",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "Em execução retomada, o manifesto registra só o tempo do trecho final: início e duração são medidos a partir da retomada, o arquivo parcial não guarda o tempo já gasto, e docs/execucao.md não mostra a coluna de observações. A tabela de máquina e tempo sairia com duração menor que a real justamente nas execuções completas, que são as longas e retomáveis, e exigiria correção manual.",
+   "evidencias": [
+    {"arquivo": "src/abssm/infra/registro.py", "linha": 144, "nota": "duracao = time.time() - self._inicio_relogio, medido só nesta chamada"},
+    {"arquivo": "src/abssm/parte3/etapas.py", "linha": 86, "nota": "o parcial da simulação grava assinatura e cenários, sem tempo acumulado nem início original"},
+    {"arquivo": "src/abssm/parte3/etapas.py", "linha": 120, "nota": "idem para as restrições (o resultado traz 'segundos' acumulado, mas o manifesto não o usa)"},
+    {"arquivo": "src/abssm/parte3/simulacao.py", "linha": 267, "nota": "segundos = tempo desta chamada; cenários reaproveitados não contam"},
+    {"arquivo": "src/abssm/infra/relatorio.py", "linha": 38, "nota": "a linha da tabela usa duracao_segundos e não indica retomada"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Requisitos declarados pela autora, item 3; Registro de execução; Perfis de execução: execuções longas são retomáveis)",
+   "acao_sugerida": "Gravar no arquivo parcial o início original e os segundos já gastos; no manifesto, acrescentar campos como duracao_acumulada_segundos, inicio_da_primeira_execucao e retomadas (contagem), mantendo duracao_segundos como está; em tabela_de_execucao, usar a duração acumulada e marcar a linha como retomada. Teste: ampliar test_retomada_reaproveita_cenarios_prontos para conferir os campos. Nenhum resultado numérico muda."
+  },
+  {
+   "id": "P3-REV-002",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "O manifesto da etapa fluxogramas copia configs/parte3.toml, que a etapa não usa, e não copia configs/parte3_fluxogramas.toml, que é a configuração de fato lida (textos das Figuras 3.1 e 3.5). O campo 'configuração usada (cópia)' fica errado para essa etapa, e a opção --config não alcança esse arquivo.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/etapas.py", "linha": 43, "nota": "toda Execucao recebe parametros.bruto como configuração"},
+    {"arquivo": "src/abssm/parte3/etapas.py", "linha": 203, "nota": "carrega_textos() lê o outro arquivo, sem passar pelo manifesto"},
+    {"arquivo": "src/abssm/figuras/fluxogramas.py", "linha": 45, "nota": "le_toml devolve o dicionário, mas TextosDosFluxogramas não guarda a cópia"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Registro de execução: configuração usada (cópia))",
+   "acao_sugerida": "Permitir que a etapa informe a configuração do manifesto (por exemplo, ctx.execucao('fluxogramas', configuracao=dict(parte3_fluxogramas=...)) ou um método ex.registra_configuracao) e gravar nela o conteúdo de parte3_fluxogramas.toml e o caminho lido. Teste de fumaça: o manifesto de fluxogramas contém a seção figura_3_5."
+  },
+  {
+   "id": "P3-REV-003",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "Valores de planejamento repetidos como literais no código: a duração do exemplo (28) e as durações com hiperparâmetros estimados (28, 42, 56, nos nomes emv_T28, emv_T42, emv_T56) estão escritas em CENARIOS_DAS_RESTRICOES, embora existam em configs/parte3.toml (otimizacao.duracao_do_exemplo, restricoes.duracoes_emv) e os nomes dos cenários sejam gerados da configuração em restricoes.py. Se a configuração mudar, a Tabela 3.5 e a Figura 3.8 perdem linhas em silêncio, porque o cenário ausente é pulado.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/comparacao.py", "linha": 152, "nota": "('fronteira', 'constante', 28); linhas 153 e 155-157 repetem 28, 42 e 56"},
+    {"arquivo": "src/abssm/parte3/restricoes.py", "linha": 316, "nota": "o nome emv_T{duracao} vem de config.duracoes_emv"},
+    {"arquivo": "src/abssm/parte3/tabelas.py", "linha": 142, "nota": "if dados is None: continue, sem aviso"},
+    {"arquivo": "src/abssm/figuras/parte3.py", "linha": 313, "nota": "mesmo filtro silencioso na Figura 3.8"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: os valores de planejamento saem do código e vão para arquivos de configuração; Erros e validação)",
+   "acao_sugerida": "Trocar a constante por uma função cenarios_das_restricoes(parametros) que monta a mesma lista, na mesma ordem e com os mesmos rótulos, a partir de duracao_do_exemplo e duracoes_emv; registrar aviso no log quando um cenário esperado não consta do arquivo. Com a configuração atual a lista é idêntica; test_listas_de_linhas_iguais_as_do_legado e test_tabelas_iguais_as_do_legado garantem que o texto das tabelas não muda."
+  },
+  {
+   "id": "P3-REV-004",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "A conferência do Apêndice B.1 aplica três tolerâncias (relativa 1e-12, absoluta 1e-18 e 1e-12 para o determinante) escritas no código e sem registro em docs/escolhas_de_implementacao.md. As demais tolerâncias de PRG3-06 estão em configs/parte3.toml e na tabela de escolhas; a linha E3-06-13 cita a conferência, mas não a tolerância.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 313, "nota": "np.allclose(cov, esperado, rtol=1e-12, atol=1e-18)"},
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 314, "nota": "abs(det + 1) < 1e-12"},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 59, "nota": "E3-06-13 não registra tolerância"},
+    {"arquivo": "configs/parte3.toml", "linha": 96, "nota": "as outras tolerâncias de PRG3-06 ficam aqui"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: toda tolerância que o texto não determina é escolha registrada em docs/escolhas_de_implementacao.md)",
+   "acao_sugerida": "Levar as tolerâncias para [conferencias] em configs/parte3.toml (mesmos valores), acrescentar os campos em ConfigConferencias e registrar a escolha em docs/escolhas_de_implementacao.md (nova linha ou complemento de E3-06-13) e na lista escolhas do parecer."
+  },
+  {
+   "id": "P3-REV-005",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "A configuração aceita qualquer fracao_tratada entre 0 e 1, mas os cenários com grafo sorteiam o tratamento por inteiros 0/1, isto é, sempre com probabilidade 1/2. Um valor diferente de 0,5 seria usado nas fórmulas e ignorado na geração, sem aviso.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/geradores.py", "linha": 140, "nota": "gerador.integers(0, 2, ...); a docstring admite que só representa 1/2"},
+    {"arquivo": "src/abssm/parte3/parametros.py", "linha": 243, "nota": "validação só exige 0 < fracao_tratada < 1"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Erros e validação: entradas validadas na fronteira, com mensagem que diz o que corrigir)",
+   "acao_sugerida": "Em _valida, exigir fracao_tratada == 0.5 com mensagem que explique o motivo (sorteio por inteiros herdado do código antigo). Não trocar o sorteio: isso mudaria a sequência do gerador."
+  },
+  {
+   "id": "P3-REV-006",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "O valor sentinela da log-verossimilhança (-1e10) é registrado em nível DEBUG, mas o log das etapas é configurado em INFO e os processos filhos não têm manipulador de log; na prática a ocorrência nunca chega a execucao.log, ao contrário do que dizem as docstrings.",
+   "evidencias": [
+    {"arquivo": "src/abssm/nucleo/kalman.py", "linha": 68, "nota": "_registro.debug no filtro de uma série"},
+    {"arquivo": "src/abssm/nucleo/kalman.py", "linha": 113, "nota": "_registro.debug no filtro em lote"},
+    {"arquivo": "src/abssm/infra/registro.py", "linha": 122, "nota": "nível INFO na raiz"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Erros e validação: nada de valor sentinela silencioso em resultado numérico sem registro no log)",
+   "acao_sugerida": "Sem alterar o valor devolvido: ou corrigir as docstrings e registrar em docs/escolhas_de_implementacao.md que a ocorrência dentro do otimizador não é registrada (o desfecho aparece em emv_convergiu), ou contar as ocorrências por réplica fora do caminho numérico e registrar o total por cenário em INFO no processo principal."
+  },
+  {
+   "id": "P3-REV-007",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "A função conferencias tem cerca de 200 linhas e reúne todas as seções do capítulo; o mapa de figuras aponta os artefatos A3-020 e A3-026 para ela inteira, o que enfraquece a ligação número-código pedida pela autora.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 113, "nota": "uma função para as Seções 3.1 a 3.6 e o Apêndice B.1"},
+    {"arquivo": "docs/mapa_figuras.md", "linha": 53, "nota": "A3-020 aponta para conferencias.conferencias; idem A3-026 na linha 59"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Funções e módulos: uma função, uma responsabilidade; Requisitos da autora, item 4)",
+   "acao_sugerida": "Dividir em uma função por seção (por exemplo conferencias_secao_3_1, conferencias_subsecao_3_2_1, ..., conferencias_apendice_b1), concatenadas na mesma ordem por conferencias, e atualizar o mapa. A ordem e o conteúdo de parte3_conferencias.json ficam iguais."
+  },
+  {
+   "id": "P3-REV-008",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "Duplicação pequena: a chave de ordenação 'menor custo e, em empate, menor duração' está escrita quatro vezes, e dimensiona repete a conta do custo em vez de chamar custo_do_desenho, definida no mesmo módulo.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/dimensiona.py", "linha": 179},
+    {"arquivo": "src/abssm/parte3/comparacao.py", "linha": 77},
+    {"arquivo": "src/abssm/parte3/tabelas.py", "linha": 84},
+    {"arquivo": "src/abssm/parte3/resumos.py", "linha": 58},
+    {"arquivo": "src/abssm/parte3/dimensiona.py", "linha": 171, "nota": "custo_unidade * n * n_periodos + custo_periodo * n_periodos, igual à linha 147"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Padrões de engenharia, Funções e módulos)",
+   "acao_sugerida": "Uma função para registros com custo e T_final (usada por tabelas e resumos) e chamada a custo_do_desenho na linha 171 (mesma expressão, mesmo resultado bit a bit; a regressão confirma)."
+  },
+  {
+   "id": "P3-REV-009",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "Três faixas que o inventário lista como parâmetros com origem no texto (fig_3_3_N, fig_3_3_n e fig_3_7_kappa_min) estão como literais nas funções das figuras, enquanto as demais curvas (regiões, rho_max, durações do painel b) vêm da configuração.",
+   "evidencias": [
+    {"arquivo": "src/abssm/figuras/parte3.py", "linha": 76, "nota": "np.logspace(3, 5, 80)"},
+    {"arquivo": "src/abssm/figuras/parte3.py", "linha": 96, "nota": "np.logspace(2, 4.3, 40)"},
+    {"arquivo": "src/abssm/figuras/parte3.py", "linha": 250, "nota": "np.linspace(0.3, 1, 100)"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: valores de planejamento na configuração); fluxo/parte3/inventario.json (parametros fig_3_3_N, fig_3_3_n, fig_3_7_kappa_min)",
+   "acao_sugerida": "Levar os extremos e o número de pontos para [figuras] em configs/parte3.toml, com a linha do texto e do código antigo ao lado, mantendo os mesmos valores; test_figuras_sem_dados_iguais_as_do_legado e test_figuras_da_simulacao_iguais_as_do_legado garantem as mesmas curvas."
+  }
+ ],
+ "lacunas": []
+}

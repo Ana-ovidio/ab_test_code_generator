@@ -1,0 +1,51 @@
+{
+ "name": "section_3_1",
+ "failed": [],
+ "checks": [
+  {
+   "id": "alpha_quantile",
+   "description": "z_{1-alpha/2}",
+   "reference": "dissertacao_AnaOvidio.md:4348",
+   "computed": 1.959963984540054,
+   "expected": "1.96",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "power_quantile",
+   "description": "z_{1-beta}",
+   "reference": "dissertacao_AnaOvidio.md:4348",
+   "computed": 0.8416212335729143,
+   "expected": "0.84",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "quantile_sum",
+   "description": "q = z_{1-alpha/2} + z_{1-beta} (equation (3.4))",
+   "reference": "dissertacao_AnaOvidio.md:4348",
+   "computed": 2.8015852181129683,
+   "expected": "2.80",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "neglected_term",
+   "description": "Phi(-q - z_{1-alpha/2}), neglected term of equation (3.3)",
+   "reference": "dissertacao_AnaOvidio.md:4348",
+   "computed": 9.60562226529305e-07,
+   "expected": "9.6e-07",
+   "passed": true,
+   "criterion": "two significant digits"
+  },
+  {
+   "id": "rule_of_16",
+   "description": "2 q^2, units per group in sigma^2/delta^2 (equation (3.5))",
+   "reference": "dissertacao_AnaOvidio.md:4380",
+   "computed": 15.697759468698177,
+   "expected": "15.7",
+   "passed": true,
+   "criterion": "rounded to 1 decimal places"
+  }
+ ]
+}

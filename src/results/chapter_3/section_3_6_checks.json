@@ -1,0 +1,140 @@
+{
+ "name": "section_3_6",
+ "failed": [],
+ "checks": [
+  {
+   "id": "cost_z098_T42",
+   "description": "cost of the formulas with c = z_0.98 and target power 0.82 at T = 42",
+   "reference": "dissertacao_AnaOvidio.md:4928",
+   "computed": {
+    "n": 360,
+    "cost": 23520.0
+   },
+   "expected": "23520",
+   "passed": true,
+   "criterion": "equality"
+  },
+  {
+   "id": "cost_z098_T49",
+   "description": "cost of the formulas with c = z_0.98 and target power 0.82 at T = 49",
+   "reference": "dissertacao_AnaOvidio.md:4928",
+   "computed": {
+    "n": 276,
+    "cost": 23324.0
+   },
+   "expected": "23324",
+   "passed": true,
+   "criterion": "equality"
+  },
+  {
+   "id": "comparison_rows_present",
+   "description": "every rate used by Table 3.6 and Figure 3.9 is in the results",
+   "reference": "internal consistency",
+   "computed": [],
+   "expected": [],
+   "passed": true,
+   "criterion": "no missing scenario or analysis"
+  },
+  {
+   "id": "comparison_rates_in_unit_interval",
+   "description": "rejection rates between 0 and 1",
+   "reference": "internal consistency",
+   "computed": [
+    0.04325,
+    0.999
+   ],
+   "expected": [
+    0,
+    1
+   ],
+   "passed": true,
+   "criterion": "0 <= rate <= 1"
+  },
+  {
+   "id": "comparison_replicas",
+   "description": "number of replicas of each scenario is that of the profile",
+   "reference": "internal consistency",
+   "computed": [
+    800,
+    4000,
+    10000
+   ],
+   "expected": [
+    800,
+    4000,
+    10000
+   ],
+   "passed": true,
+   "criterion": "subset"
+  },
+  {
+   "id": "accepted_designs_satisfy_constraints",
+   "description": "every accepted design has the upper limit of the type I error <= alpha and the lower limit of the power >= required power (equation (3.17))",
+   "reference": "internal consistency",
+   "computed": [],
+   "expected": [],
+   "passed": true,
+   "criterion": "no accepted design violates a constraint"
+  },
+  {
+   "id": "critical_value_not_below_normal",
+   "description": "calibrated critical value never below z_{1-alpha/2}",
+   "reference": "internal consistency",
+   "computed": [],
+   "expected": [],
+   "passed": true,
+   "criterion": "c >= normal critical value"
+  },
+  {
+   "id": "frontiers_cover_durations",
+   "description": "each frontier has one record per duration",
+   "reference": "internal consistency",
+   "computed": {
+    "constant": [
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ],
+    "varying": [
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ]
+   },
+   "expected": {
+    "constant": [
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ],
+    "varying": [
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ]
+   },
+   "passed": true,
+   "criterion": "equality"
+  }
+ ]
+}

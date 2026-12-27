@@ -1,0 +1,453 @@
+{
+ "agente": "construtor",
+ "parte": "parte3",
+ "rodada": 1,
+ "veredito": "aprovado",
+ "resumo": "Rodada 1: construídos os oito programas da Parte 3 (PRG3-01 a PRG3-04 migrados de legado/parte3 sem mudança de conta; PRG3-05 a PRG3-08 inferidos do texto), a linha de comando python -m abssm parte3 <etapa> com perfis rapido e completo, manifesto e log por etapa, configs/parte3.toml, testes e documentação. python -m pytest -q: 246 testes passam (cerca de 2 min 40 s), incluída a regressão de ponta a ponta (programas antigos e CLI nova com as mesmas sementes e poucas réplicas: JSON, CSV e tabelas idênticos, exceto o tempo) e os valores de kb/valores_referencia_parte3.json com tolerância 1e-8. python -m abssm parte3 tudo --perfil rapido roda em cerca de 1 min e grava 9 figuras, 5 tabelas, 6 arquivos de resultados e 7 manifestos; as 62 conferências com número impresso coincidem com o texto. Não foi feito: a execução completa (proibida ao construtor), portanto as Tabelas 3.4 a 3.6, as Figuras 3.8 e 3.9 e os resumos de PRG3-07 ainda não foram comparados com o texto; docs/execucao.md só tem linhas do perfil rápido. Observação para o validador: python ferramentas/referencia_parte3.py --conferir termina com 'DIFERENÇA' nesta máquina mesmo com o código antigo intacto (14 campos, maior diferença 3,3e-9, dentro de 1e-8); a ferramenta compara por igualdade em dez casas e não foi alterada. Alterações de ambiente: instalados em .venv o pytest 9.2.0 e o pacote abssm em modo editável. Pendência cosmética conhecida: há linhas com mais de 120 caracteres em alguns módulos (37 em src/abssm/parte3/conferencias.py).",
+ "alteracoes": [
+  {
+   "arquivo": "pyproject.toml",
+   "tipo": "criado",
+   "motivo": "pacote abssm, dependências fixadas, comando abssm e configuração do pytest (pythonpath = legado/parte3)"
+  },
+  {
+   "arquivo": "configs/parte3.toml",
+   "tipo": "criado",
+   "motivo": "valores de planejamento do Capítulo 3 com a linha do texto e do código antigo; perfis rapido e completo"
+  },
+  {
+   "arquivo": "configs/parte3_fluxogramas.toml",
+   "tipo": "criado",
+   "motivo": "PRG3-08: textos das Figuras 3.1 e 3.5"
+  },
+  {
+   "arquivo": "src/abssm/__init__.py",
+   "tipo": "criado",
+   "motivo": "pacote"
+  },
+  {
+   "arquivo": "src/abssm/__main__.py",
+   "tipo": "criado",
+   "motivo": "python -m abssm"
+  },
+  {
+   "arquivo": "src/abssm/cli.py",
+   "tipo": "criado",
+   "motivo": "linha de comando: parte3 <etapa>, sugere, fluxograma, execucao"
+  },
+  {
+   "arquivo": "src/abssm/nucleo/__init__.py",
+   "tipo": "criado",
+   "motivo": "pacote"
+  },
+  {
+   "arquivo": "src/abssm/nucleo/poder.py",
+   "tipo": "criado",
+   "motivo": "PRG3-01: poder do teste z e soma dos quantis (migração de parte3_dimensiona.py)"
+  },
+  {
+   "arquivo": "src/abssm/nucleo/sistema.py",
+   "tipo": "criado",
+   "motivo": "PRG3-01: matrizes do modelo em espaço de estados (migração)"
+  },
+  {
+   "arquivo": "src/abssm/nucleo/kalman.py",
+   "tipo": "criado",
+   "motivo": "PRG3-01/02/03: recursão de covariância, filtro de uma série e filtro em lote (migração)"
+  },
+  {
+   "arquivo": "src/abssm/nucleo/emv.py",
+   "tipo": "criado",
+   "motivo": "PRG3-02/03: as duas rotinas de máxima verossimilhança do código antigo (migração)"
+  },
+  {
+   "arquivo": "src/abssm/infra/__init__.py",
+   "tipo": "criado",
+   "motivo": "pacote"
+  },
+  {
+   "arquivo": "src/abssm/infra/es.py",
+   "tipo": "criado",
+   "motivo": "leitura e gravação de JSON e texto, soma de verificação"
+  },
+  {
+   "arquivo": "src/abssm/infra/sementes.py",
+   "tipo": "criado",
+   "motivo": "sequências de sementes (as do código antigo)"
+  },
+  {
+   "arquivo": "src/abssm/infra/configuracao.py",
+   "tipo": "criado",
+   "motivo": "leitura e validação de TOML com mensagens de erro"
+  },
+  {
+   "arquivo": "src/abssm/infra/registro.py",
+   "tipo": "criado",
+   "motivo": "manifesto e log de cada etapa"
+  },
+  {
+   "arquivo": "src/abssm/infra/paralelo.py",
+   "tipo": "criado",
+   "motivo": "mapeador em série ou em processos"
+  },
+  {
+   "arquivo": "src/abssm/infra/relatorio.py",
+   "tipo": "criado",
+   "motivo": "docs/execucao.md a partir dos manifestos"
+  },
+  {
+   "arquivo": "src/abssm/parte3/__init__.py",
+   "tipo": "criado",
+   "motivo": "pacote"
+  },
+  {
+   "arquivo": "src/abssm/parte3/parametros.py",
+   "tipo": "criado",
+   "motivo": "carrega e valida configs/parte3.toml"
+  },
+  {
+   "arquivo": "src/abssm/parte3/dimensiona.py",
+   "tipo": "criado",
+   "motivo": "PRG3-01: variância planejada, bisseção em n, enumeração em T, pior caso (migração)"
+  },
+  {
+   "arquivo": "src/abssm/parte3/sugestor.py",
+   "tipo": "criado",
+   "motivo": "PRG3-01: sugestor de terminal (migração de main de parte3_dimensiona.py)"
+  },
+  {
+   "arquivo": "src/abssm/parte3/geradores.py",
+   "tipo": "criado",
+   "motivo": "PRG3-02/03: geração dos dados, ordem dos sorteios preservada (migração)"
+  },
+  {
+   "arquivo": "src/abssm/parte3/analises.py",
+   "tipo": "criado",
+   "motivo": "PRG3-02/03: estatísticas de teste e regressão por período (migração)"
+  },
+  {
+   "arquivo": "src/abssm/parte3/simulacao.py",
+   "tipo": "criado",
+   "motivo": "PRG3-02: comparação com 1,96, plano das fórmulas e dispersão da linha de base (migração)"
+  },
+  {
+   "arquivo": "src/abssm/parte3/restricoes.py",
+   "tipo": "criado",
+   "motivo": "PRG3-03: algoritmo das restrições simuladas (migração)"
+  },
+  {
+   "arquivo": "src/abssm/parte3/comparacao.py",
+   "tipo": "criado",
+   "motivo": "PRG3-04: previsões e linhas da Tabela 3.6 e das figuras (migração)"
+  },
+  {
+   "arquivo": "src/abssm/parte3/tabelas.py",
+   "tipo": "criado",
+   "motivo": "PRG3-04: Tabelas 3.2, 3.4, 3.5 e 3.6 (migração); PRG3-05: Tabela 3.3"
+  },
+  {
+   "arquivo": "src/abssm/parte3/formulas.py",
+   "tipo": "criado",
+   "motivo": "PRG3-06: formas fechadas das Seções 3.1 a 3.5 e do Apêndice B"
+  },
+  {
+   "arquivo": "src/abssm/parte3/conferencias.py",
+   "tipo": "criado",
+   "motivo": "PRG3-06: conferências numéricas do texto"
+  },
+  {
+   "arquivo": "src/abssm/parte3/resumos.py",
+   "tipo": "criado",
+   "motivo": "PRG3-07: resumos das simulações citados no texto"
+  },
+  {
+   "arquivo": "src/abssm/parte3/etapas.py",
+   "tipo": "criado",
+   "motivo": "etapas da Parte 3, retomada de execução e fluxograma dos programas"
+  },
+  {
+   "arquivo": "src/abssm/figuras/__init__.py",
+   "tipo": "criado",
+   "motivo": "pacote"
+  },
+  {
+   "arquivo": "src/abssm/figuras/estilo.py",
+   "tipo": "criado",
+   "motivo": "PRG3-04: estilo das figuras (migração)"
+  },
+  {
+   "arquivo": "src/abssm/figuras/parte3.py",
+   "tipo": "criado",
+   "motivo": "PRG3-04: Figuras 3.2 a 3.4 e 3.6 a 3.9 (migração)"
+  },
+  {
+   "arquivo": "src/abssm/figuras/fluxogramas.py",
+   "tipo": "criado",
+   "motivo": "PRG3-08: Figuras 3.1 e 3.5"
+  },
+  {
+   "arquivo": "tests/conftest.py",
+   "tipo": "criado",
+   "motivo": "recursos comuns dos testes (perfil de teste, execução da CLI em pasta limpa)"
+  },
+  {
+   "arquivo": "tests/regressao/test_dimensiona.py",
+   "tipo": "criado",
+   "motivo": "regressão de PRG3-01 contra o código antigo e kb/valores_referencia_parte3.json (1e-8)"
+  },
+  {
+   "arquivo": "tests/regressao/test_simulacao.py",
+   "tipo": "criado",
+   "motivo": "regressão de PRG3-02: mesma semente, mesma saída"
+  },
+  {
+   "arquivo": "tests/regressao/test_restricoes.py",
+   "tipo": "criado",
+   "motivo": "regressão de PRG3-03: mesma semente, mesma saída"
+  },
+  {
+   "arquivo": "tests/regressao/test_figuras_e_tabelas.py",
+   "tipo": "criado",
+   "motivo": "regressão de PRG3-04: mesmos objetos nas figuras e mesmo texto nas tabelas"
+  },
+  {
+   "arquivo": "tests/regressao/test_ponta_a_ponta.py",
+   "tipo": "criado",
+   "motivo": "regressão de ponta a ponta: programas antigos e CLI nova com poucas réplicas, arquivos iguais"
+  },
+  {
+   "arquivo": "tests/unitarios/test_identidades.py",
+   "tipo": "criado",
+   "motivo": "identidades e casos-limite da especificação, Seção 7, itens 1 a 15"
+  },
+  {
+   "arquivo": "tests/unitarios/test_numeros_do_texto.py",
+   "tipo": "criado",
+   "motivo": "números determinísticos impressos no texto (Tabelas 3.2 e 3.3, plano, exemplos)"
+  },
+  {
+   "arquivo": "tests/unitarios/test_fluxogramas.py",
+   "tipo": "criado",
+   "motivo": "PRG3-08: textos, cores e determinismo dos fluxogramas"
+  },
+  {
+   "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+   "tipo": "criado",
+   "motivo": "configuração, sementes, paralelismo, manifesto e PRG3-07 com dados sintéticos"
+  },
+  {
+   "arquivo": "tests/fumaca/test_cli.py",
+   "tipo": "criado",
+   "motivo": "cada etapa da CLI no perfil rápido grava arquivos, manifesto e log; retomada"
+  },
+  {
+   "arquivo": "docs/escolhas_de_implementacao.md",
+   "tipo": "criado",
+   "motivo": "registro das escolhas por programa"
+  },
+  {
+   "arquivo": "docs/mapa_figuras.md",
+   "tipo": "criado",
+   "motivo": "Figura, Tabela e número do texto -> comando, função, entradas, saída"
+  },
+  {
+   "arquivo": "docs/fluxogramas/parte3.md",
+   "tipo": "criado",
+   "motivo": "fluxograma dos programas da Parte 3 (gerado por python -m abssm parte3 fluxograma)"
+  },
+  {
+   "arquivo": "docs/execucao.md",
+   "tipo": "criado",
+   "motivo": "máquina e tempo, gerado dos manifestos (por ora só o perfil rápido)"
+  }
+ ],
+ "respostas": [],
+ "escolhas": [
+  {
+   "programa": "PRG3-01",
+   "item": "formato e lugar dos valores de planejamento (E3-G-01)",
+   "escolha": "configs/parte3.toml e configs/parte3_fluxogramas.toml, validados ao carregar",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-02",
+   "item": "réplicas do perfil rápido (E3-G-02)",
+   "escolha": "200 sem grafo, 4 com hiperparâmetros estimados, 40 com grafo; restrições com 400, 8 e 4; 50 sorteios de frações",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-02",
+   "item": "pastas de saída por perfil (E3-G-03)",
+   "escolha": "completo em resultados/, figuras/, tabelas/; rápido em resultados/rapido/",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-02",
+   "item": "manifesto e log (E3-G-04)",
+   "escolha": "<resultados>/parte3/<etapa>/manifesto.json e execucao.log, caminhos relativos",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-02",
+   "item": "retomada de execução interrompida (E3-G-05)",
+   "escolha": "arquivo .parcial.json com assinatura da configuração; sementes filhas criadas de uma vez, iguais às do código antigo; --do-zero e --so-emv",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-04",
+   "item": "nomes de arquivos e chaves dos resultados (E3-G-06)",
+   "escolha": "os do código antigo",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-01",
+   "item": "valores padrão nas assinaturas (E3-G-07)",
+   "escolha": "removidos; os valores vêm da configuração ou do arquivo de resultados",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-02",
+   "item": "linhas de execução das bibliotecas numéricas (E3-G-08)",
+   "escolha": "uma por processo em todas as etapas, como parte3_restricoes.py",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-01",
+   "item": "comando sugere (E3-G-09)",
+   "escolha": "utilitário de terminal sem perfil nem manifesto",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-04",
+   "item": "Tabela 3.4 sem desenho aceito (E3-G-10)",
+   "escolha": "grava sem asterisco e avisa no log, em vez de interromper",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-04",
+   "item": "aparência da Figura 3.4 (E3-G-11)",
+   "escolha": "padrao; a variante computacional fica selecionável na configuração",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-04",
+   "item": "alfa, poder, regiões e custos nas figuras (E3-G-12)",
+   "escolha": "lidos do arquivo de resultados ou da configuração, mesmos valores",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-01",
+   "item": "ambiente de testes (E3-G-13)",
+   "escolha": "pytest com pythonpath = legado/parte3 e marcador lento",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-01",
+   "item": "versão do Python (E3-G-14)",
+   "escolha": "requires-python >= 3.12",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-04",
+   "item": "mensagens de terceiros no log (E3-G-15)",
+   "escolha": "fontTools e matplotlib só a partir de aviso",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-05",
+   "item": "função de cada célula, desvios da linha de base, coluna de vizinhos, formato e nome do arquivo (E3-05-01 a 05)",
+   "escolha": "as propostas no inventário: recursão de covariância, (0,10; 0,005; 0,05), m - 1, três casas, tabelas/tab_3_3_erros_padrao_grafo.tex",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-06",
+   "item": "pontos e critérios das conferências (E3-06-01 a 04, 08, 09)",
+   "escolha": "os propostos no inventário",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-06",
+   "item": "frações sorteadas (E3-06-05)",
+   "escolha": "1.000 sorteios, semente 20261210; critério: a média do acréscimo fica entre 0,1% e 0,5%",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-06",
+   "item": "dispersão usada em 10.842 e 1,53 (E3-06-06)",
+   "escolha": "valor simulado sem arredondar, lido de parte3_simulacao.json",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-06",
+   "item": "kappa do candidato mais fino (E3-06-07)",
+   "escolha": "4/9 (decisão da autora); a conta com 0,44 literal é gravada sem comparação",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-06",
+   "item": "saída e critério geral de confere (E3-06-10, 11)",
+   "escolha": "parte3_conferencias.json; confere quando o valor calculado, arredondado nas casas impressas, é igual ao impresso",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-06",
+   "item": "réplicas na margem de Monte Carlo (E3-06-12)",
+   "escolha": "R = 10.000",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-06",
+   "item": "conferências além da lista do inventário (E3-06-13)",
+   "escolha": "coluna Planejado da Tabela 3.6, identidade do Apêndice B.1, regra dos 16, avaliações da bisseção",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-07",
+   "item": "taxas condicionais, doze poderes planejados, estimativa do candidato fino, resumos das fronteiras (E3-07-01, 03, 04, 05)",
+   "escolha": "as propostas no inventário",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-07",
+   "item": "cenários dos diagnósticos da máxima verossimilhança (E3-07-02)",
+   "escolha": "três variantes gravadas (sem efeito, com efeito, reunidas com peso das réplicas), nenhuma marcada como a do texto",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-07",
+   "item": "saída (E3-07-06)",
+   "escolha": "parte3_resumos.json com o bloco impressos_no_texto e o campo comparavel_com_o_texto",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-08",
+   "item": "biblioteca, textos, ligações, arquivos e critério de conferência (E3-08-01, 04, 05, 06, 09, 10)",
+   "escolha": "as propostas no inventário",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-08",
+   "item": "geometria das Figuras 3.1 e 3.5 (E3-08-02, 03, 08)",
+   "escolha": "3.1: sete caixas em fila, 6,5 x 2,45 pol, fonte 6,2 pt; 3.5: coluna vertical, 6,2 x 7,3 pol; quebra de linha por largura em caracteres",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "programa": "PRG3-08",
+   "item": "cores (E3-08-07)",
+   "escolha": "lilás e laranja do código antigo clareados com 80% de branco, borda na cor cheia; neutro #F2F2F2",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L3-C-001",
+   "pergunta": "As Figuras 3.1 e 3.5 foram desenhadas só a partir dos textos das caixas; disposição, setas e tons são escolhas (E3-08-02 a E3-08-07). Há os arquivos originais para comparar, ou a autora aprova as figuras geradas em figuras/fig_3_1_procedimento.pdf e figuras/fig_3_5_algoritmo.pdf? (mesma questão de L3-M-010, que continua aberta)",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  },
+  {
+   "id": "L3-C-002",
+   "pergunta": "Continua sem resposta (L3-M-008): a convergência, as frações de sigma_xi abaixo de 0,005 e as médias de phi da linha 4982 vêm das réplicas sem efeito, das com efeito ou das duas? O programa de resumos grava as três variantes e não marca nenhuma como a do texto.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  }
+ ]
+}

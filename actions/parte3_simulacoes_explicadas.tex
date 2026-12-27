@@ -1,0 +1,404 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[brazilian]{babel}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\definecolor{lilas}{HTML}{5B3FB5}
+\definecolor{fundo}{HTML}{F3F0FB}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% caixa "Na dissertação": a que figura, tabela ou trecho do texto a parte corresponde
+\newtcolorbox{nadissertacao}{enhanced,breakable,colback=fundo,colframe=lilas,boxrule=0pt,leftrule=3pt,
+  arc=0pt,left=8pt,right=8pt,top=5pt,bottom=5pt,before skip=10pt,after skip=10pt,
+  fonttitle=\bfseries\small,coltitle=lilas,colbacktitle=fundo,title={Na dissertação},
+  attach title to upper={\par\smallskip}}
+\newcommand{\arq}[1]{\texttt{\small #1}}
+\newcommand{\ctx}[1]{linha~#1}
+
+\title{\textbf{O que as simulações da Parte 3 fazem}\\[4pt]
+  \large Passos matemáticos, decisões e a figura ou tabela que cada parte produz}
+\author{Capítulo 3: dimensionamento do experimento}
+\date{25 de dezembro de 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Este documento descreve o código do pacote \arq{abssm} em
+\arq{dissertacao-agentes/src/abssm}. As linhas citadas como ``\ctx{N}'' são as da exportação
+\arq{contexto/dissertacao\_AnaOvidio.md}. Os valores numéricos são os de \arq{configs/parte3.toml}.
+
+\section*{Visão geral}
+
+Nenhuma simulação estima $n$ e $T$. Os tamanhos saem de fórmulas, sem sortear nada. A simulação entra depois,
+em dois papéis distintos:
+
+\begin{description}[leftmargin=0pt,itemsep=3pt]
+  \item[Etapa \arq{simulacao}.] Mede o erro tipo I e o poder nos desenhos que as fórmulas deram, com valor
+    crítico de 1,96.
+  \item[Etapa \arq{restricoes}.] Corrige o desenho $(n, T)$ e o valor crítico $c$ até que as duas taxas
+    simuladas cumpram as restrições.
+\end{description}
+
+\begin{nadissertacao}
+\begin{itemize}[leftmargin=*]
+  \item Etapa \arq{simulacao}: Tabela 3.6 e Figura 3.9. Fornece ainda os dados da Tabela 3.2 e das Figuras
+    3.3, 3.4 e 3.6.
+  \item Etapa \arq{restricoes}: Tabelas 3.4 e 3.5 e Figura 3.8. O algoritmo é o da Figura 3.5.
+\end{itemize}
+\end{nadissertacao}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Como as fórmulas dão \texorpdfstring{$(n, T)$}{(n, T)}}
+
+Esta parte é determinística. Funções: \arq{plano\_das\_formulas} (\arq{parte3/simulacao.py:26}) e\\
+\arq{dimensiona} (\arq{parte3/dimensiona.py:150}).
+
+\begin{enumerate}
+  \item \textbf{Variância planejada.} Para um par $(n, T)$, a recursão de covariância do filtro de Kalman dá
+    \[ V(n, T) = \boldsymbol{l}^\top \mathbf{P}_{T|T}\, \boldsymbol{l}, \]
+    a variância do efeito-alvo no último período. Ela não usa dados: só as matrizes do modelo e a variância
+    das observações,
+    \[ \mathbf{H} = \sigma_\varepsilon^2 \,\mathrm{diag}\!\left(\frac{1}{(1-\pi)\,n},\ \frac{1}{\pi\, n}\right),
+       \qquad \sigma_\varepsilon = 1{,}5,\quad \pi = 1/2 . \]
+  \item \textbf{Poder.} Com $\theta = \delta/\sqrt{V(n,T)}$ e $\delta = 0{,}10$,
+    \[ \mathrm{Poder}(n, T) = \Phi(\theta - z_{1-\alpha/2}) + \Phi(-\theta - z_{1-\alpha/2}),
+       \qquad \alpha = 0{,}05 . \]
+  \item \textbf{Busca.} Para cada duração $T \in \{7, 14, \dots, 56\}$, uma bisseção acha o menor $n$ par
+    entre 20 e 5.000 com poder de pelo menos 0,80.
+\end{enumerate}
+
+Desse plano saem os desenhos em que a simulação mede as taxas:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Caso & Desenho das fórmulas \\
+\midrule
+Efeito constante, $T = 28$ & $n = 254$ \\
+Efeito variável, $T = 28$ & $n = 684$ (com $\phi = 0{,}7$ e $\sigma_\xi = 0{,}04$) \\
+Grafo conhecido & $n = 1.000$ por período (100 regiões de 10 unidades), efeito global de 0,20; a duração de
+  menor total de unidades é $T = 21$ \\
+Grafo candidato mais fino, pior caso & blocos de 5 unidades, efeito multiplicado por $\kappa = 4/9$;
+  $T = 49$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{nadissertacao}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Tabela 3.2} (menor $n$ por duração e custo) e \textbf{Figura 3.4} (os mesmos pontos em
+    gráfico): são as duas fronteiras deste plano, com o custo $J = nT + 200\,T$ acrescentado na etapa
+    \arq{figuras}.
+  \item \textbf{Figura 3.3}: MDE em função da amostra, calculado com as mesmas fórmulas. O painel (a) usa
+    também a dispersão da linha de base da Seção~\ref{sec:cenarios}.
+  \item \textbf{Figura 3.6}: poder planejado com o grafo conhecido em função da duração.
+  \item \textbf{Tabela 3.6, coluna ``Planejado''}, e os losangos da \textbf{Figura 3.9}: poder que as fórmulas
+    preveem para cada análise.
+  \item Texto corrido: $n = 254$ e $684$ e o poder de 0,56 do desenho constante sob efeito variável
+    (\ctx{4570}).
+\end{itemize}
+\end{nadissertacao}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Etapa \arq{simulacao}: uma réplica sem grafo}
+
+Funções: \arq{gera\_medias\_sem\_grafo} (\arq{parte3/geradores.py:55}) e\\
+\arq{replica\_sem\_grafo} (\arq{parte3/simulacao.py:73}).
+
+\subsection*{Geração dos dados}
+
+\begin{enumerate}
+  \item \textbf{Linha de base} $b_t = \mu_t + \gamma_t$ (nível mais sazonalidade). O nível começa em 10 com
+    inclinação de 0,03; a cada período, nível e inclinação recebem choques normais de desvio-padrão 0,10 e
+    0,005. A sazonalidade semanal parte de um padrão fixo de soma zero e recebe choque de desvio-padrão 0,05.
+  \item \textbf{Efeito.}
+    \begin{itemize}
+      \item Constante: $\tau_t = \bar\tau$, com $\bar\tau = 0$ (sem efeito) ou $\bar\tau = 0{,}10$ (com
+        efeito).
+      \item Variável: $\tau_1 = \bar\tau + d$ e
+        \[ \tau_{t+1} = \bar\tau + 0{,}7\,(\tau_t - \bar\tau) + \xi_t, \qquad \xi_t \sim N(0;\ 0{,}04^2). \]
+        O desvio inicial é $d = 0$ no cenário de flutuação e $d = 0{,}30$ no de novidade.
+    \end{itemize}
+  \item \textbf{Tamanho dos grupos.} O número de tratados de cada período é
+    $n_{1t} \sim \mathrm{Binomial}(n,\ 1/2)$, e $n_{0t} = n - n_{1t}$.
+  \item \textbf{Médias por grupo e período.}
+    \[ \bar y_{0t} = b_t + N\!\left(0;\ \sigma_\varepsilon^2/n_{0t}\right), \qquad
+       \bar y_{1t} = b_t + \tau_t + N\!\left(0;\ \sigma_\varepsilon^2/n_{1t}\right). \]
+  \item \textbf{Variâncias amostrais por grupo e período.}
+    $s_{gt}^2 = \sigma_\varepsilon^2\, \chi^2_{n_{gt}-1}/(n_{gt}-1)$.
+\end{enumerate}
+
+\textbf{Decisão embutida.} As unidades não são geradas uma a uma. Médias e variâncias são sorteadas
+diretamente, o que é equivalente em distribuição quando os erros são normais.
+
+\subsection*{Análises aplicadas à mesma réplica}
+
+A observação de cada período é o par $(\bar y_{0t}, \bar y_{1t})$, com
+$\mathbf{H}_t = \mathrm{diag}(s_{0t}^2/n_{0t},\ s_{1t}^2/n_{1t})$. Cada análise rejeita a hipótese nula se
+$|Z| > 1{,}959964$.
+
+\begin{description}[leftmargin=0pt,itemsep=4pt]
+  \item[Diferença de médias.] Junta as unidades de todos os períodos e usa a variância residual agregada, que
+    inclui a variação da linha de base entre períodos.
+  \item[Espaço de estados com efeito constante.] Filtro de Kalman com os desvios verdadeiros da linha de base
+    e inicialização difusa (variância $10^7$). A estatística é
+    $Z = \boldsymbol{l}^\top \boldsymbol{a}_T \big/ \sqrt{\boldsymbol{l}^\top \mathbf{P}_T\, \boldsymbol{l}}$,
+    no último período.
+  \item[Espaço de estados com efeito variável] (só quando o efeito gerado é variável). Mesmos passos, com
+    dois estados de efeito, $\tau_t$ e $\bar\tau$. O alvo do teste é $\bar\tau$, o efeito de longo prazo, e
+    $\phi$ e $\sigma_\xi$ são os verdadeiros.
+  \item[Hiperparâmetros estimados] (só nos cenários com essa opção). Os cinco hiperparâmetros são estimados
+    por máxima verossimilhança na própria série, e o filtro roda com os valores estimados.
+\end{description}
+
+\subsection*{Decisões da estimação por máxima verossimilhança}
+
+Função \arq{emv\_efeito\_variavel} (\arq{nucleo/emv.py:51}).
+
+\begin{itemize}
+  \item Otimizador L-BFGS-B sobre o logaritmo dos desvios-padrão e o logit de $\phi$.
+  \item Ponto de partida diferente dos valores verdadeiros: desvios de 0,05, 0,01 e 0,10; $\phi = 0{,}5$;
+    $\sigma_\xi = 0{,}02$.
+  \item Limites: desvios entre $e^{-9}$ e $e$; logit de $\phi$ entre $-4$ e $4$.
+  \item A verossimilhança descarta os 8 primeiros períodos e usa variância inicial de $10^4$.
+  \item Ficam registrados, por réplica: se o otimizador convergiu, $\hat\phi$ e se $\hat\sigma_\xi$ ficou
+    abaixo de 0,005.
+\end{itemize}
+
+\begin{nadissertacao}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Tabela 3.6}, blocos ``Efeito constante'', ``Efeito variável'', ``Efeito variável com
+    novidade'' e ``Efeito variável, amostra do efeito constante''. Cada análise acima é uma linha:
+    diferença de médias, espaço de estados, efeito suposto constante, hiperparâmetros conhecidos e
+    hiperparâmetros estimados.
+  \item \textbf{Figura 3.9}, as oito primeiras linhas (constante, variável e novidade).
+  \item Texto corrido da \ctx{4982}: convergência do otimizador, fração de réplicas com
+    $\hat\sigma_\xi < 0{,}005$, taxas de rejeição dentro e fora dessas réplicas e média de $\hat\phi$. Esses
+    números são resumidos pela etapa \arq{resumos}.
+\end{itemize}
+\end{nadissertacao}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Etapa \arq{simulacao}: uma réplica com grafo}
+
+Funções: \arq{gera\_unidades\_com\_grafo} (\arq{parte3/geradores.py:143}) e\\
+\arq{replica\_grafo} (\arq{parte3/simulacao.py:113}).
+
+\subsection*{Geração dos dados}
+
+Aqui as 1.000 unidades de cada período são geradas uma a uma.
+
+\begin{enumerate}
+  \item Linha de base $b_t$, como na seção anterior.
+  \item Tratamento de cada unidade: $W_{it} \in \{0, 1\}$ com probabilidade $1/2$.
+  \item Exposição de cada unidade, $E_{it}$: fração tratada entre as outras 9 unidades da sua região.
+  \item Métrica:
+    \[ y_{it} = b_t + \tau^D W_{it} + \tau^V E_{it} + \varepsilon_{it}, \qquad
+       \varepsilon_{it} \sim N(0;\ 1{,}5^2). \]
+\end{enumerate}
+
+\subsection*{Análise, repetida para cada bloco candidato (5, 10 ou 20 unidades)}
+
+\begin{enumerate}
+  \item Recalcula a exposição supondo que os vizinhos são os do bloco candidato.
+  \item Em cada período, faz a regressão de $y$ sobre $(1,\ W,\ \text{exposição candidata})$. Saem três
+    coeficientes e a covariância $s_t^2\,(\mathbf{X}_t^\top \mathbf{X}_t)^{-1}$.
+  \item Os três coeficientes viram a observação do filtro: o intercepto é a linha de base, e os outros dois
+    são estados constantes (efeito direto e efeito de vizinhança).
+  \item Testa com 1,96 o efeito global (direto mais vizinhança) e o efeito direto, e guarda as estimativas.
+\end{enumerate}
+
+\begin{nadissertacao}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Tabela 3.6}, blocos ``Grafo, metade do efeito pelos vizinhos'' e ``Grafo, todo o efeito pelos
+    vizinhos''. O bloco de 10 é a linha ``grafo verdadeiro'', o de 5 é ``candidato mais fino'' e o de 20 é
+    ``candidato mais grosso''.
+  \item \textbf{Figura 3.9}, as três últimas linhas (grafo conhecido, candidato mais fino e candidato mais
+    grosso, com o efeito dividido).
+  \item Texto corrido da \ctx{4982}: a estimativa média do efeito global do candidato mais fino (0,144).
+\end{itemize}
+\end{nadissertacao}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Etapa \arq{simulacao}: os 15 cenários}\label{sec:cenarios}
+
+Função \arq{cenarios\_da\_comparacao} (\arq{parte3/simulacao.py:181}).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L l L r L@{}}
+\toprule
+Cenário & Desenho & O que é gerado & Réplicas & Bloco da Tabela 3.6 \\
+\midrule
+Constante, sem e com efeito & $n = 254$, $T = 28$ & $\tau = 0$ ou $0{,}10$ & 10.000 & Efeito constante \\
+Variável (flutuação), sem e com efeito & $n = 684$, $T = 28$ & $\bar\tau = 0$ ou $0{,}10$, $d = 0$ & 10.000
+  & Efeito variável \\
+Variável (novidade), sem e com efeito & $n = 684$, $T = 28$ & $d = 0{,}30$ & 10.000
+  & Efeito variável com novidade \\
+Os quatro anteriores, com hiperparâmetros estimados & $n = 684$, $T = 28$ & idem & 800
+  & linhas ``hiperparâmetros estimados'' \\
+Desenho do constante sob efeito variável & $n = 254$, $T = 28$ & $\bar\tau = 0{,}10$, variável & 10.000
+  & Efeito variável, amostra do efeito constante \\
+Grafo, sem efeito & $n = 1.000$, $T = 21$ & $\tau^D = \tau^V = 0$ & 4.000 & coluna do erro tipo I dos blocos
+  de grafo \\
+Grafo, efeito dividido & $n = 1.000$, $T = 21$ & $\tau^D = \tau^V = 0{,}10$ & 4.000
+  & Grafo, metade do efeito pelos vizinhos \\
+Grafo, tudo pelos vizinhos & $n = 1.000$, $T = 21$ & $\tau^D = 0$, $\tau^V = 0{,}20$ & 4.000
+  & Grafo, todo o efeito pelos vizinhos \\
+Grafo, tudo pelos vizinhos, desenho robusto & $n = 1.000$, $T = 49$ & idem, só o bloco de 5 & 4.000
+  & linha ``candidato mais fino, pior caso'' \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Resumo de cada cenário.} Para cada análise, a proporção de rejeições $p$ e o erro-padrão de Monte
+Carlo $\sqrt{p\,(1-p)/R}$. Sem efeito, $p$ é o erro tipo I; com efeito, é o poder.
+
+\textbf{Sementes.} Cada cenário tem a sua sequência de sementes, e cada réplica, a sua semente.
+
+\textbf{Dispersão da linha de base.} Uma conta à parte gera 4.000 trajetórias da linha de base com $T = 28$ e
+calcula a média da variância de $b_t$ ao longo do tempo, $s_b^2$.
+
+\begin{nadissertacao}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Tabela 3.6}: colunas ``Erro tipo I'' e ``Poder'', com o erro-padrão entre parênteses.
+  \item \textbf{Figura 3.9}: as mesmas taxas, com intervalo de 95\% de Monte Carlo.
+  \item A dispersão $s_b^2$ entra na \textbf{Figura 3.3(a)} (curva da diferença de médias, que usa
+    $\sigma_{tot}$), no poder planejado da diferença de médias na \textbf{Tabela 3.6} e no valor citado na
+    \ctx{4534}.
+\end{itemize}
+\end{nadissertacao}
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Etapa \arq{restricoes}: o algoritmo}
+
+Função \arq{dimensiona\_restrito} (\arq{parte3/restricoes.py:212}), aplicada a um cenário e a uma duração $T$.
+
+\begin{enumerate}
+  \item \textbf{Partida.} O desenho das fórmulas com valor crítico de 1,96 e poder de 0,80.
+  \item \textbf{Calibração de $c$.} Gera $R$ réplicas sem efeito nesse desenho e calcula $Z$ em cada uma. O
+    valor crítico é o quantil $1 - \alpha_c$ de $|Z|$, com $\alpha_c = 0{,}04$, nunca abaixo de 1,96.
+  \item \textbf{Atualização.} Refaz as fórmulas com $c$ e poder-alvo interno de 0,82. O desenho passa a ser o
+    maior entre o atual e o novo.
+  \item \textbf{Verificação.} Gera $R$ réplicas novas, com outra semente. As réplicas com efeito são as
+    mesmas réplicas sem efeito, com $\delta$ somado à média do tratamento. Calcula o erro tipo I e o poder
+    com $c$.
+  \item \textbf{Aceite.} O desenho é aceito se
+    \[ \hat\alpha + 1{,}96\,\mathrm{ep}(\hat\alpha) \le 0{,}05 \qquad\text{e}\qquad
+       \widehat{\mathrm{Poder}} - 1{,}96\,\mathrm{ep}(\widehat{\mathrm{Poder}}) \ge 0{,}80 . \]
+    O custo é $J = nT + 200\,T$.
+  \item \textbf{Se o erro tipo I falha:} recalibra $c$ no desenho atual (volta ao passo 2).
+  \item \textbf{Se o poder falha:} aumenta o desenho e volta ao passo 4.
+    \begin{itemize}
+      \item Sem grafo: calcula o efeito padronizado observado,
+        $\theta_{obs} = c + \Phi^{-1}(\widehat{\mathrm{Poder}})$, e a razão
+        $k = \theta_{obs}\sqrt{V(n,T)}/\delta$. O novo $n$ é o menor que atinge 0,82 com o efeito
+        $\delta\cdot\min(k, 1)$. Se isso não aumentar $n$, multiplica $n$ por
+        $\bigl[(c + \Phi^{-1}(0{,}82))/\theta_{obs}\bigr]^2$.
+      \item Com grafo: $n$ é fixo em 1.000, então $T$ aumenta uma semana.
+    \end{itemize}
+  \item \textbf{Parada.} Até 8 verificações; para antes se $n$ passar de 5.000 ou $T$ de 56.
+\end{enumerate}
+
+Se as duas restrições falham na mesma passagem, as duas correções são aplicadas juntas.
+
+\begin{nadissertacao}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Figura 3.5}: é o fluxograma deste algoritmo. Os passos 1 e 3 são as etapas que usam as
+    expressões analíticas; os passos 2 e 4, as que usam simulação.
+  \item \textbf{Tabela 3.4}: $n^{(0)}$ é o desenho do passo 1; $c$, o do passo 2; $n$ e $J$, os do desenho
+    aceito no passo 5.
+  \item \textbf{Tabela 3.5}: as colunas ``fórmulas, valor crítico 1,96'' são o desenho do passo 1 e o erro
+    tipo I medido com 1,96 nas réplicas do passo 2. As colunas do desenho aceito são o erro tipo I e o poder
+    do passo 4, com os limites do passo 5 entre colchetes.
+  \item \textbf{Figura 3.8}: os mesmos números da Tabela 3.5, com intervalo de 95\%.
+\end{itemize}
+\end{nadissertacao}
+
+\subsection*{Onde o algoritmo é aplicado}
+
+Função \arq{tarefas\_das\_restricoes} (\arq{parte3/restricoes.py:286}).
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L L L@{}}
+\toprule
+Aplicação & Como roda & Na dissertação \\
+\midrule
+Fronteira de efeito constante & as 8 durações, $R = 10.000$ & Tabela 3.4; a duração de 28 é a linha ``Efeito
+  constante'' da Tabela 3.5 e da Figura 3.8 \\
+Fronteira de efeito variável & as 8 durações, $R = 10.000$ & Tabela 3.4; a duração de 28 é a linha ``Efeito
+  variável'' da Tabela 3.5 e da Figura 3.8 \\
+Novidade & $T = 28$, $d = 0{,}30$ & linha ``Efeito variável com novidade'' da Tabela 3.5 e da Figura 3.8 \\
+Grafo conhecido, candidato mais fino no pior caso e candidato mais grosso & partem de $T = 7$; a busca é na
+  duração & as três linhas de grafo da Tabela 3.5 e da Figura 3.8 \\
+Hiperparâmetros estimados & $T = 28$, 42 e 56; 2.000 réplicas na calibração, 1.000 em cada verificação, no
+  máximo 4 verificações; $\alpha_c = 0{,}025$ e poder-alvo interno de 0,86 & as três linhas
+  ``Hiperparâmetros estimados'' da Tabela 3.5 e da Figura 3.8 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Com hiperparâmetros estimados cada réplica exige uma otimização; por isso há menos réplicas, e os alvos
+internos mais exigentes compensam o erro de Monte Carlo maior.
+
+O texto corrido da \ctx{4928} resume esses resultados (faixas do valor crítico, dos acréscimos de $n$, dos
+limites e dos custos); os resumos são calculados pela etapa \arq{resumos}.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Decisões que vêm do código antigo, e não do texto}
+
+\begin{itemize}
+  \item O valor crítico normal é 1,959964, e o multiplicador dos limites do passo 5 é 1,96.
+  \item As sementes: 20261207 na etapa \arq{simulacao}; 20261208 e 20261209 na etapa \arq{restricoes}.
+  \item A variância inicial de $10^7$ no filtro e de $10^4$ na verossimilhança.
+  \item O poder simulado é limitado ao intervalo $[0{,}001;\ 0{,}999]$ antes de inverter a normal no passo 7.
+  \item A variância que entra em $s_b^2$ usa o divisor $T$.
+\end{itemize}
+
+Todas estão em \arq{configs/parte3.toml}, com a linha do texto ou do código antigo ao lado.
+
+% ---------------------------------------------------------------------------------------------------------
+\section{Resumo: de onde vem cada figura e tabela do capítulo}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l L L@{}}
+\toprule
+Item & O que mostra & De onde vem \\
+\midrule
+Figura 3.1 & Procedimento de dimensionamento & Fluxograma, sem cálculo (etapa \arq{fluxogramas}) \\
+Figura 3.2 & Distribuição da estimativa sem efeito e com efeito igual ao MDE & Fórmulas da Seção 3.1; não usa
+  simulação \\
+Figura 3.3 & MDE em função da amostra & Fórmulas (Seção 1 deste documento) e dispersão $s_b^2$ (Seção 4) \\
+Figura 3.4 & Menor $n$ e custo por duração & Fórmulas (Seção 1) \\
+Figura 3.5 & Algoritmo com restrições verificadas por simulação & Fluxograma do algoritmo da Seção 5, sem
+  cálculo \\
+Figura 3.6 & Poder planejado com o grafo conhecido, por duração & Fórmulas (Seção 1) \\
+Figura 3.7 & Fator $1/f^2$ do grafo candidato & Fórmulas da Seção 3.5 da dissertação; não usa
+  simulação \\
+Figura 3.8 & Taxas no desenho das fórmulas e no desenho aceito & Etapa \arq{restricoes} (Seção 5) \\
+Figura 3.9 & Taxas simuladas com 1,96 e poder planejado & Etapa \arq{simulacao} (Seções 2 a 4) e fórmulas
+  (Seção 1) \\
+\midrule
+Tabela 3.1 & Entradas do dimensionamento & Só texto \\
+Tabela 3.2 & Menor $n$ por duração e custo & Fórmulas (Seção 1) \\
+Tabela 3.3 & Erros-padrão planejados com grafo & Fórmulas, etapa \arq{tabela-grafo}; não usa simulação \\
+Tabela 3.4 & Desenhos aceitos por duração & Etapa \arq{restricoes}, as duas fronteiras (Seção 5) \\
+Tabela 3.5 & Erro tipo I com 1,96 e desenho aceito, por cenário & Etapa \arq{restricoes}, os nove cenários
+  (Seção 5) \\
+Tabela 3.6 & Erro tipo I e poder simulados com 1,96, e poder planejado & Etapa \arq{simulacao} (Seções 2 a 4)
+  e fórmulas (Seção 1) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

@@ -1,0 +1,139 @@
+# Planning values and run profiles of Chapter 3 (experiment sizing).
+#
+# Next to each value: the line of the dissertation text that states it (ctx:N = line N of the exported text,
+# dissertacao_AnaOvidio.md). "code only" marks what the text does not state and comes from the original
+# programs; "choice" marks what is in neither.
+
+[model]
+error_sd = 1.5                           # sigma_eps; ctx:4884
+baseline_sds = [0.10, 0.005, 0.05]       # level, slope and seasonality shocks; ctx:4884
+initial_level = 10.0                     # ctx:4884
+initial_slope = 0.03                     # ctx:4884
+weekly_pattern = [-0.8, -1.2, -1.0, -0.4, 0.4, 1.4, 1.6]   # sums to zero; ctx:4884
+seasonal_period = 7                      # s = 7; ctx:4582
+treated_fraction = 0.5                   # pi = 1/2, assignment per unit; ctx:4884
+diffuse_initial_variance = 1e7           # approximates the diffuse initialization (ctx:4420); code only
+
+[test]
+delta = 0.10                             # minimum detectable effect; ctx:4596
+alpha = 0.05                             # ctx:4300
+power = 0.80                             # ctx:4300
+normal_critical_value = 1.959964         # z_{1-alpha/2} truncated; ctx:4316; code only
+limits_quantile = 1.96                   # equation (3.17) uses z_{0.975} (ctx:4622-4636); code only
+
+[varying_effect]
+phi = 0.7                                # persistence; ctx:4884
+shock_sd = 0.04                          # sigma_xi; ctx:4884
+novelty_deviation = 0.30                 # tau_1 = tau_bar + 0.30; ctx:4884
+
+[graph]
+regions = 100                            # regions per period; ctx:4884
+region_size = 10                         # units per region; ctx:4884
+direct_effect = 0.10                     # tau_D; ctx:4884
+spillover_effect = 0.10                  # tau_V (global effect of 0.20); ctx:4884
+candidate_blocks = [5, 10, 20]           # sizes of the candidate blocks; ctx:4888
+fine_block = 5                           # finest candidate; ctx:4880, ctx:4888
+coarse_block = 20                        # coarsest candidate; ctx:4880, ctx:4888
+curve_regions = [50, 100, 200]           # curves of Figure 3.6; ctx:4822
+
+[optimization]
+n_min = 20                               # ctx:4586
+n_max = 5000                             # ctx:4586
+step = 2                                 # even integers; ctx:4586
+unit_cost = 1.0                          # c_u; ctx:4594
+period_cost = 200.0                      # c_d; ctx:4594
+durations = [7, 14, 21, 28, 35, 42, 49, 56]   # ctx:4582, ctx:4600
+example_duration = 28                    # ctx:4570
+
+[mle]
+start_baseline_sds = [0.05, 0.01, 0.10]  # ctx:4888
+start_phi = 0.5                          # ctx:4888
+start_effect_shock_sd = 0.02             # ctx:4888
+log_sd_bounds = [-9.0, 1.0]              # deviations from e^-9 to e; ctx:4888
+logit_phi_bounds = [-4.0, 4.0]           # text: phi from 0.02 to 0.98 (ctx:4888); code: logit within +-4,
+                                         # that is, 0.0180 to 0.9820
+skipped_periods = 8                      # periods left out of the likelihood; ctx:4888
+initial_variance = 1e4                   # code only
+gradient_step = 1e-4                     # ctx:4888
+zero_shock_sd_threshold = 0.005          # sigma_xi estimated "below 0.005"; ctx:4982
+
+[simulation]
+seed = 20261207                          # code only (the text does not list the seeds, ctx:4892)
+dispersion_seed = 7                      # code only
+dispersion_trajectories = 4000           # ctx:4534, ctx:4888
+chunk_size = 50                          # tasks sent to each process at a time; does not change results
+
+[constraints]
+seed = 20261208                          # frontiers and scenarios; code only
+mle_seed = 20261209                      # estimated hyperparameters; code only
+calibration_alpha = 0.04                 # alpha_c; ctx:4892
+calibration_power = 0.82                 # 1 - beta_c; ctx:4892
+max_checks = 8                           # ctx:4654
+mle_calibration_alpha = 0.025            # ctx:4892
+mle_calibration_power = 0.86             # ctx:4892
+mle_max_checks = 4                       # ctx:4892
+mle_durations = [28, 42, 56]             # ctx:4888
+novelty_duration = 28                    # ctx:4888
+graph_start_duration = 7                 # the search with a graph starts at the shortest duration; code only
+graph_chunk_size = 50                    # does not change results
+mle_chunk_size = 20                      # does not change results
+observed_rate_bound = 1e-3               # the simulated power is clipped to [1e-3; 1 - 1e-3] before inverting
+                                         # the normal in the update of n; the text does not cite it (ctx:4654)
+
+[figures]
+frontier_appearance = "standard"         # Figure 3.4: "standard" or "computational"
+panel_b_durations = [14, 28, 56]         # curves of Figure 3.3(b); ctx:4534
+rho_max_curves = [1.0, 0.5]              # curves of Figure 3.7; ctx:4868
+panel_a_total_exponents = [3.0, 5.0]     # Figure 3.3(a): N = nT from 10^3 to 10^5; ctx:4520
+panel_a_total_points = 80                # points of the logarithmic grid; code only
+panel_b_n_exponents = [2.0, 4.3]         # Figure 3.3(b): n from 10^2 to 10^4.3 = 19,953 (ctx:4538)
+panel_b_n_points = 40                    # points of the logarithmic grid (then rounded to even); code only
+kappa_min_range = [0.3, 1.0]             # Figure 3.7: kappa_min from 0.3 to 1; ctx:4862
+kappa_min_points = 100                   # points of the linear grid; code only
+
+[graph_table]
+n_periods = 21                           # Table 3.3; ctx:4794
+region_sizes = [10, 20]                  # ctx:4798
+
+[checks]
+# Everything here is a choice (the text gives the result, not the points), except where a line is cited.
+treated_fractions = [0.3, 0.5, 0.7]      # check of equation (3.8); ctx:4446 ("different values of pi")
+sd_scales = [0.5, 1.0, 3.0]              # same ("and of the state variances")
+eq_3_8_relative_tolerance = 1e-6         # "six decimal places"; ctx:4446
+floor_n = 1e9                            # ctx:4500
+floor_durations = [14, 28, 56]           # ctx:4500
+floor_tolerance = 5e-6                   # "differs from 1 at the sixth decimal place"; ctx:4500
+approximation_durations = [28, 56, 84, 112]   # end points in ctx:4518; middle points: choice
+approximation_n = [100, 254, 300, 684]        # end points in ctx:4518; middle points: choice
+sensitivity_scales = [0.5, 2.0]          # "divide or multiply by 2"; ctx:4518
+drawn_fractions_seed = 20261210          # choice: continues the series 20261207 to 20261209
+calibration_quantile = 0.98              # z_{0.98}; ctx:4696, ctx:4928
+margin_replicas = 10000                  # R = 10,000 in the Monte Carlo margin; ctx:4696
+margin_quantile = 0.975                  # "the margin of z0.975 standard errors"; ctx:4696
+same_critical_cost_durations = [42, 49]  # ctx:4928
+harmonic_example_neighbors = [2, 18]     # ctx:4760
+example_rho_max = [1.0, 0.5]             # ctx:4860
+literal_kappa = 0.44                     # printed value (ctx:4860), recorded only; the computation uses 4/9
+b1_relative_tolerance = 1e-12            # Var(e), Var(u) against the closed forms (Appendix B.1, ctx:5806)
+b1_absolute_tolerance = 1e-18            # covariance between e_t and u_t, which must be zero
+b1_determinant_tolerance = 1e-12         # |det + 1| of the transformation (contrast, mean)
+
+# Run profiles. "full": replicas of the chapter (ctx:4892). "quick": few replicas, only to test the chain;
+# its numbers are not those of the dissertation.
+[profiles.full]
+simulation = 10000                       # without a graph; ctx:4892
+simulation_mle = 800                     # estimated hyperparameters; ctx:4892
+simulation_graph = 4000                  # with a graph; ctx:4892
+constraints = 10000                      # R per sample; ctx:4892
+constraints_mle_calibration = 2000       # ctx:4892
+constraints_mle = 1000                   # ctx:4892
+drawn_fractions = 1000                   # choice
+
+[profiles.quick]
+simulation = 200
+simulation_mle = 4
+simulation_graph = 40
+constraints = 400
+constraints_mle_calibration = 8
+constraints_mle = 4
+drawn_fractions = 50

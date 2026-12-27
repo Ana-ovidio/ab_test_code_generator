@@ -1,0 +1,88 @@
+{
+ "name": "section_3_4",
+ "failed": [],
+ "checks": [
+  {
+   "id": "harmonic_mean",
+   "description": "harmonic mean with half of the units with 2 and half with 18 effective neighbors (equation (3.20))",
+   "reference": "dissertacao_AnaOvidio.md:4760",
+   "computed": 3.5999999999999996,
+   "expected": "3.6",
+   "passed": true,
+   "criterion": "rounded to 1 decimal places"
+  },
+  {
+   "id": "arithmetic_mean",
+   "description": "arithmetic mean of the same example",
+   "reference": "dissertacao_AnaOvidio.md:4760",
+   "computed": 10.0,
+   "expected": "10",
+   "passed": true,
+   "criterion": "rounded to 0 decimal places"
+  },
+  {
+   "id": "N_star_global",
+   "description": "N* with a global effect of 0.20 (equation (3.9))",
+   "reference": "dissertacao_AnaOvidio.md:4778",
+   "computed": 1765.9979402285444,
+   "expected": "1766",
+   "passed": true,
+   "criterion": "rounded to 0 decimal places"
+  },
+  {
+   "id": "total_with_graph",
+   "description": "N* (1 + N_ef) with N_ef = 9 (equation (3.21))",
+   "reference": "dissertacao_AnaOvidio.md:4778",
+   "computed": 17659.979402285444,
+   "expected": "17660",
+   "passed": true,
+   "criterion": "rounded to 0 decimal places"
+  },
+  {
+   "id": "periods_with_n_1000",
+   "description": "periods required by equation (3.21) with N_ef = 9 and n = 1000",
+   "reference": "dissertacao_AnaOvidio.md:4778",
+   "computed": {
+    "exact": 17.659979402285444,
+    "periods": 18
+   },
+   "expected": "18",
+   "passed": true,
+   "criterion": "ceiling"
+  },
+  {
+   "id": "periods_with_n_2000",
+   "description": "periods required by equation (3.21) with N_ef = 9 and n = 2000",
+   "reference": "dissertacao_AnaOvidio.md:4778",
+   "computed": {
+    "exact": 8.829989701142722,
+    "periods": 9
+   },
+   "expected": "9",
+   "passed": true,
+   "criterion": "ceiling"
+  },
+  {
+   "id": "known_graph_duration",
+   "description": "duration of equation (3.22) with r = 100: periods and whole weeks",
+   "reference": "dissertacao_AnaOvidio.md:4808",
+   "computed": {
+    "exact": 17.659979402285444,
+    "periods": 18,
+    "whole_weeks": 21
+   },
+   "expected": "18 períodos; T = 21",
+   "passed": true,
+   "criterion": "ceiling and multiple of 7; equal to the optimal duration of the enumeration"
+  },
+  {
+   "id": "known_graph_power",
+   "description": "planned power at T = 21 with r = 100",
+   "reference": "dissertacao_AnaOvidio.md:4808",
+   "computed": 0.8632608892629811,
+   "expected": "0.86",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  }
+ ]
+}

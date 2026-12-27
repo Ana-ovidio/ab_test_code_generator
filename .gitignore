@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.partial.json
+src/results/quick/
+src/figs/quick/
+src/tables/quick/
+actions/.claude/settings.local.json
+.DS_Store

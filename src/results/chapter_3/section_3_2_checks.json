@@ -1,0 +1,200 @@
+{
+ "name": "section_3_2",
+ "failed": [],
+ "checks": [
+  {
+   "id": "baseline_dispersion",
+   "description": "simulated s_b^2",
+   "reference": "dissertacao_AnaOvidio.md:4532",
+   "computed": 1.2033281494917765,
+   "expected": "1.20",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "N_star",
+   "description": "N* of equation (3.9)",
+   "reference": "dissertacao_AnaOvidio.md:4474",
+   "computed": 7063.991760914178,
+   "expected": "7064",
+   "passed": true,
+   "criterion": "rounded to 0 decimal places"
+  },
+  {
+   "id": "N_difference_in_means",
+   "description": "sample of the difference in means, equation (3.5) with sigma_tot^2",
+   "reference": "dissertacao_AnaOvidio.md:4474",
+   "computed": 10841.902931441295,
+   "expected": "10842",
+   "passed": true,
+   "criterion": "rounded to 0 decimal places"
+  },
+  {
+   "id": "variance_ratio",
+   "description": "sigma_tot^2 / sigma_eps^2",
+   "reference": "dissertacao_AnaOvidio.md:4472",
+   "computed": 1.534812510885234,
+   "expected": "1.53",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "total_variance",
+   "description": "sigma_tot^2 = sigma_eps^2 + s_b^2",
+   "reference": "dissertacao_AnaOvidio.md:4530",
+   "computed": 3.4533281494917762,
+   "expected": "3.45",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  },
+  {
+   "id": "equation_3_8_by_recursion",
+   "description": "largest relative difference between the recursion and equation (3.8), for the treated fractions and deviation scales of the configuration",
+   "reference": "dissertacao_AnaOvidio.md:4446",
+   "computed": 2.244674446316708e-10,
+   "expected": "seis casas decimais",
+   "passed": true,
+   "criterion": "relative difference < 1e-06"
+  },
+  {
+   "id": "drawn_fractions",
+   "description": "relative increase of the variance with drawn fractions (n = 254, T = 28, 1000 draws)",
+   "reference": "dissertacao_AnaOvidio.md:4474",
+   "computed": {
+    "minimum": 0.0009610898919258926,
+    "mean": 0.002791631447392655,
+    "maximum": 0.006368355936335446,
+    "fraction_of_draws_in_range": 0.996
+   },
+   "expected": "entre 0,1% e 0,5%",
+   "passed": true,
+   "criterion": "depends on draws: the mean increase lies in the printed range (minimum and maximum are recorded)"
+  },
+  {
+   "id": "floor_T14",
+   "description": "ratio between the variance with n = 1e+09 and the floor (3.11), T = 14",
+   "reference": "dissertacao_AnaOvidio.md:4500",
+   "computed": 1.0000011127516082,
+   "expected": "difere de 1 na sexta casa decimal",
+   "passed": true,
+   "criterion": "|ratio - 1| < 5e-06"
+  },
+  {
+   "id": "floor_T28",
+   "description": "ratio between the variance with n = 1e+09 and the floor (3.11), T = 28",
+   "reference": "dissertacao_AnaOvidio.md:4500",
+   "computed": 1.000000798269196,
+   "expected": "difere de 1 na sexta casa decimal",
+   "passed": true,
+   "criterion": "|ratio - 1| < 5e-06"
+  },
+  {
+   "id": "floor_T56",
+   "description": "ratio between the variance with n = 1e+09 and the floor (3.11), T = 56",
+   "reference": "dissertacao_AnaOvidio.md:4500",
+   "computed": 1.0000006496048568,
+   "expected": "difere de 1 na sexta casa decimal",
+   "passed": true,
+   "criterion": "|ratio - 1| < 5e-06"
+  },
+  {
+   "id": "minimum_duration",
+   "description": "right side of equation (3.12); infeasible durations of the frontier",
+   "reference": "dissertacao_AnaOvidio.md:4594",
+   "computed": {
+    "bound_of_T_minus_1": 13.953563972176152,
+    "infeasible": [
+     7,
+     14
+    ]
+   },
+   "expected": "7 e 14 inviáveis",
+   "passed": true,
+   "criterion": "the durations with T - 1 <= bound are exactly the infeasible ones of the bisection"
+  },
+  {
+   "id": "approximation_3_13",
+   "description": "1 - V_asymptotic/V_exact on the grid of the configuration",
+   "reference": "dissertacao_AnaOvidio.md:4518",
+   "computed": {
+    "minimum": 0.033030220766525065,
+    "maximum": 0.17317568723989207,
+    "grid": {
+     "T=28,n=100": 0.17317568723989207,
+     "T=28,n=254": 0.16053519414491602,
+     "T=28,n=300": 0.15674183711294176,
+     "T=28,n=684": 0.13236689296535553,
+     "T=56,n=100": 0.08595217737802341,
+     "T=56,n=254": 0.07996864764959388,
+     "T=56,n=300": 0.07811384729047566,
+     "T=56,n=684": 0.0660743568421105,
+     "T=84,n=100": 0.057259525521224264,
+     "T=84,n=254": 0.053291710022653316,
+     "T=84,n=300": 0.052057850801523586,
+     "T=84,n=684": 0.04404171170420279,
+     "T=112,n=100": 0.042939835637998525,
+     "T=112,n=254": 0.0399662528426189,
+     "T=112,n=300": 0.03904113761114869,
+     "T=112,n=684": 0.033030220766525065
+    }
+   },
+   "expected": "entre 3% e 17%",
+   "passed": true,
+   "criterion": "minimum and maximum rounded to the integer, in percent"
+  },
+  {
+   "id": "baseline_sensitivity",
+   "description": "largest relative change of V when the baseline deviations are divided or multiplied by 2",
+   "reference": "dissertacao_AnaOvidio.md:4518",
+   "computed": {
+    "maximum": 0.010034039133739348,
+    "designs": {
+     "n=254,T=28,scale=0.5": -0.010034039133739348,
+     "n=254,T=28,scale=2": 0.00487216093788212,
+     "n=1680,T=21,scale=0.5": -0.0029481100798836035,
+     "n=1680,T=21,scale=2": 0.0009940100276888408,
+     "n=684,T=28,scale=0.5": -0.0050687456792516405,
+     "n=684,T=28,scale=2": 0.001965310707059631,
+     "n=418,T=35,scale=0.5": -0.006028404516387753,
+     "n=418,T=35,scale=2": 0.002553291944342728,
+     "n=300,T=42,scale=0.5": -0.006328383088794354,
+     "n=300,T=42,scale=2": 0.00286507574126027,
+     "n=232,T=49,scale=0.5": -0.006335189631172189,
+     "n=232,T=49,scale=2": 0.0030348747323227787,
+     "n=190,T=56,scale=0.5": -0.0061626918887800475,
+     "n=190,T=56,scale=2": 0.003093183631499574
+    }
+   },
+   "expected": "até 1%",
+   "passed": true,
+   "criterion": "maximum rounded to the integer, in percent, <= 1"
+  },
+  {
+   "id": "n_constant_effect",
+   "description": "n of equation (3.9) in 28 periods (bisection, even integers)",
+   "reference": "dissertacao_AnaOvidio.md:4570",
+   "computed": 254,
+   "expected": "254",
+   "passed": true,
+   "criterion": "equality"
+  },
+  {
+   "id": "n_varying_effect",
+   "description": "n that reaches the power in 28 periods with a varying effect",
+   "reference": "dissertacao_AnaOvidio.md:4570",
+   "computed": 684,
+   "expected": "684",
+   "passed": true,
+   "criterion": "equality"
+  },
+  {
+   "id": "power_constant_under_varying",
+   "description": "power of the design of the constant effect under a varying effect",
+   "reference": "dissertacao_AnaOvidio.md:4570",
+   "computed": 0.556398147670219,
+   "expected": "0.56",
+   "passed": true,
+   "criterion": "rounded to 2 decimal places"
+  }
+ ]
+}

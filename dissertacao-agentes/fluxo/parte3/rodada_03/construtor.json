@@ -1,0 +1,124 @@
+{
+ "agente": "construtor",
+ "parte": "parte3",
+ "rodada": 3,
+ "veredito": "aprovado",
+ "resumo": "Rodada 3: respondidas as 2 pendências abertas da rodada 2: 1 implementada (P3-REV-010) e 1 recusada (P3-VAL-001). P3-REV-010: a ordem do quantil da margem de Monte Carlo (0,975, linha 4696 do texto) saiu do código e foi para [conferencias] de configs/parte3.toml (quantil_da_margem), com campo em ConfigConferencias, validação ao carregar e teste; mesmo valor, mesma conta: parte3_conferencias.json do perfil rápido sai idêntico ao da rodada 2 (comparado campo a campo) e nenhuma outra conta foi tocada. Não foi trocado por quantil_dos_limites (1,96) nem por 1 - alfa/2. python -m pytest -q: 257 testes passam, 0 pulados (2 min 39 s; fluxo/parte3/rodada_03/logs/construtor_pytest.txt). python -m abssm parte3 tudo --perfil rapido --do-zero termina com código 0 em 56 s (fluxo/parte3/rodada_03/logs/construtor_rapido.txt). O que continua falhando: python ferramentas/referencia_parte3.py --conferir, reexecutado nesta rodada, termina com código 1 ('DIFERENÇA em relação ao arquivo gravado'); ferramentas/referencia_parte3.py e kb/valores_referencia_parte3.json não mudaram desde 21/12 e o construtor não pode editá-los, portanto P3-VAL-001 é recusada de novo e a verificação do validador voltará a falhar até a autora ou a sessão principal decidir a lacuna L3-V-001 (a rodada tende a ficar estagnada nessa única pendência). Efeito colateral a conferir pelos outros agentes: configs/parte3.toml ganhou três linhas depois da linha 117, de modo que as tolerâncias do Apêndice B.1 passaram das linhas 125-127 para 128-130. Não feito: execução completa (proibida ao construtor); Tabelas 3.4 a 3.6, Figuras 3.8 e 3.9 e resumos de PRG3-07 seguem sem comparação com o texto.",
+ "alteracoes": [
+  {
+   "arquivo": "configs/parte3.toml",
+   "tipo": "alterado",
+   "motivo": "P3-REV-010: chave quantil_da_margem = 0.975 em [conferencias], com a linha do texto"
+  },
+  {
+   "arquivo": "src/abssm/parte3/parametros.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-010: campo quantil_da_margem em ConfigConferencias e validação (entre 0,5 e 1)"
+  },
+  {
+   "arquivo": "src/abssm/parte3/conferencias.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-010: conferencias_subsecao_3_3_1 lê a ordem do quantil da configuração em vez do literal 0.975"
+  },
+  {
+   "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+   "tipo": "alterado",
+   "motivo": "P3-REV-010: teste que fixa os três valores da linha 4696 na configuração e caso de configuração inválida"
+  },
+  {
+   "arquivo": "docs/escolhas_de_implementacao.md",
+   "tipo": "alterado",
+   "motivo": "P3-REV-010: E3-06-12 passa a registrar também o quantil da margem (exato, não 1,96) e onde fica"
+  },
+  {
+   "arquivo": "docs/execucao.md",
+   "tipo": "alterado",
+   "motivo": "regerado por python -m abssm execucao depois do perfil rápido desta rodada"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_03/logs/construtor_pytest.txt",
+   "tipo": "criado",
+   "motivo": "saída de python -m pytest -q -rsxX desta rodada"
+  },
+  {
+   "arquivo": "fluxo/parte3/rodada_03/logs/construtor_rapido.txt",
+   "tipo": "criado",
+   "motivo": "saída de python -m abssm parte3 tudo --perfil rapido --do-zero desta rodada"
+  }
+ ],
+ "respostas": [
+  {
+   "id_pendencia": "P3-VAL-001",
+   "resposta": "recusada",
+   "justificativa": "Não há o que mudar no código da Parte 3: a correção é em ferramentas/referencia_parte3.py (comparação por igualdade em 10 casas) ou em kb/valores_referencia_parte3.json, que o construtor não pode editar, e os testes de regressão com a tolerância 1e-8 do próprio arquivo passam. Reexecutado nesta rodada: o comando continua terminando com código 1; os dois arquivos não mudaram desde 21/12. Depende da decisão da autora ou da sessão principal (lacuna L3-V-001).",
+   "evidencias": [
+    {
+     "arquivo": "ferramentas/referencia_parte3.py",
+     "linha": 73
+    },
+    {
+     "arquivo": "kb/valores_referencia_parte3.json",
+     "linha": 3
+    }
+   ]
+  },
+  {
+   "id_pendencia": "P3-REV-010",
+   "resposta": "implementada",
+   "evidencias": [
+    {
+     "arquivo": "configs/parte3.toml",
+     "linha": 118,
+     "nota": "quantil_da_margem = 0.975, ctx:4696"
+    },
+    {
+     "arquivo": "src/abssm/parte3/parametros.py",
+     "linha": 151,
+     "nota": "campo em ConfigConferencias"
+    },
+    {
+     "arquivo": "src/abssm/parte3/parametros.py",
+     "linha": 290,
+     "nota": "validação"
+    },
+    {
+     "arquivo": "src/abssm/parte3/conferencias.py",
+     "linha": 273,
+     "nota": "valor lido da configuração"
+    },
+    {
+     "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+     "linha": 43
+    },
+    {
+     "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+     "linha": 58
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 65
+    }
+   ]
+  }
+ ],
+ "escolhas": [
+  {
+   "programa": "PRG3-06",
+   "item": "quantil da margem de Monte Carlo da Subseção 3.3.1 (E3-06-12, completada)",
+   "escolha": "quantil normal de ordem 0,975 calculado (norm.ppf), não a constante 1,96 de teste.quantil_dos_limites; a ordem fica em [conferencias] quantil_da_margem; valor aceito entre 0,5 e 1. As margens impressas (0,004 e 0,008) saem iguais com o quantil exato e com 1,96",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L3-C-001",
+   "pergunta": "As Figuras 3.1 e 3.5 foram desenhadas só a partir dos textos das caixas; disposição, setas e tons são escolhas (E3-08-02 a E3-08-07). Há os arquivos originais para comparar, ou a autora aprova as figuras geradas em figuras/fig_3_1_procedimento.pdf e figuras/fig_3_5_algoritmo.pdf? (mesma questão de L3-M-010, que continua aberta)",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  },
+  {
+   "id": "L3-C-002",
+   "pergunta": "Continua sem resposta (L3-M-008): a convergência, as frações de sigma_xi abaixo de 0,005 e as médias de phi da linha 4982 vêm das réplicas sem efeito, das com efeito ou das duas? O programa de resumos grava as três variantes e indica como principal a das réplicas sem efeito (escolha E3-07-02); só a resposta da autora ou a execução completa permite confirmar.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  }
+ ]
+}

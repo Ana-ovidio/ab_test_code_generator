@@ -1,0 +1,150 @@
+# Valores de planejamento e perfis de execução da Parte 3 (Capítulo 3: dimensionamento do experimento).
+#
+# Ao lado de cada valor: a linha do texto (ctx:N = contexto/dissertacao_AnaOvidio.md:N) e a do código antigo
+# (dim, sim, res, fig = legado/parte3/parte3_dimensiona.py, parte3_simulacao.py, parte3_restricoes.py,
+# parte3_figuras.py). "só código" marca o que o texto não informa e vem do código antigo; "escolha" marca o
+# que não está nem no texto nem no código antigo (docs/escolhas_de_implementacao.md).
+
+[modelo]
+desvio_erro = 1.5                        # sigma_eps; ctx:4884; sim:20
+desvios_base = [0.10, 0.005, 0.05]       # choques de nível, inclinação e sazonalidade; ctx:4884; sim:21
+nivel_inicial = 10.0                     # ctx:4884; sim:22
+inclinacao_inicial = 0.03                # ctx:4884; sim:22
+padrao_semanal = [-0.8, -1.2, -1.0, -0.4, 0.4, 1.4, 1.6]   # soma zero; ctx:4884; sim:23
+periodo_sazonal = 7                      # s = 7; ctx:4582; dim:22
+fracao_tratada = 0.5                     # pi = 1/2, sorteio por unidade; ctx:4884; sim:108, sim:146
+variancia_inicial_difusa = 1e7           # aproxima a inicialização difusa (ctx:4420); só código: dim:23
+
+[teste]
+delta = 0.10                             # efeito mínimo detectável; ctx:4596; sim:24
+alfa = 0.05                              # ctx:4300; sim:24
+poder = 0.80                             # ctx:4300; sim:24
+valor_critico_normal = 1.959964          # z_{1-alfa/2} truncado; ctx:4316; só código: sim:28 (divergência D2)
+quantil_dos_limites = 1.96               # equação (3.17) usa z_{0,975} (ctx:4622-4636); só código: res:250,
+                                         # fig:251, fig:353 (divergência D1)
+
+[efeito_variavel]
+phi = 0.7                                # persistência; ctx:4884; sim:25
+desvio_choque = 0.04                     # sigma_xi; ctx:4884; sim:25
+desvio_novidade = 0.30                   # tau_1 = tau_bar + 0,30; ctx:4884; sim:25
+
+[grafo]
+regioes = 100                            # regiões por período; ctx:4884; sim:26
+tamanho_regiao = 10                      # unidades por região; ctx:4884; sim:26
+efeito_direto = 0.10                     # tau_D; ctx:4884; sim:27
+efeito_vizinhanca = 0.10                 # tau_V (efeito global de 0,20); ctx:4884; sim:27
+blocos_candidatos = [5, 10, 20]          # tamanhos dos blocos candidatos; ctx:4888; sim:227
+bloco_fino = 5                           # candidato mais fino; ctx:4880, ctx:4888; sim:201, res:295
+bloco_grosso = 20                        # candidato mais grosso; ctx:4880, ctx:4888; res:296
+regioes_das_curvas = [50, 100, 200]      # curvas da Figura 3.6; ctx:4822; fig:178
+
+[otimizacao]
+n_min = 20                               # ctx:4586; res:29
+n_max = 5000                             # ctx:4586; res:29
+passo = 2                                # inteiros pares; ctx:4586; res:29
+custo_unidade = 1.0                      # c_u; ctx:4594; res:30
+custo_periodo = 200.0                    # c_d; ctx:4594; res:30, fig:21
+duracoes = [7, 14, 21, 28, 35, 42, 49, 56]   # ctx:4582, ctx:4600; res:31, sim:189
+duracao_do_exemplo = 28                  # ctx:4570; sim:195-197
+
+[emv]
+partida_desvios_base = [0.05, 0.01, 0.10]    # ctx:4888; sim:90
+partida_phi = 0.5                        # ctx:4888; sim:90
+partida_desvio_choque = 0.02             # ctx:4888; sim:90
+limites_log_desvio = [-9.0, 1.0]         # desvios de e^-9 a e; ctx:4888; sim:91
+limites_logit_phi = [-4.0, 4.0]          # texto: phi de 0,02 a 0,98 (ctx:4888); código: logit em +-4, isto é,
+                                         # 0,0180 a 0,9820 (sim:91; divergência D3)
+periodos_fora_da_verossimilhanca = 8     # ctx:4888; sim:95
+variancia_inicial = 1e4                  # só código: sim:95
+passo_gradiente = 1e-4                   # ctx:4888; sim:97
+limiar_desvio_choque_nulo = 0.005        # sigma_xi estimado "abaixo de 0,005"; ctx:4982; sim:128
+
+[simulacao]
+semente = 20261207                       # só código: sim:211 (o texto não lista as sementes, ctx:4892)
+semente_dispersao = 7                    # só código: sim:233
+trajetorias_dispersao = 4000             # ctx:4534, ctx:4888; sim:234
+tarefas_por_lote = 50                    # tamanho do lote enviado a cada processo; não altera resultados; sim:216
+
+[restricoes]
+semente = 20261208                       # fronteiras e cenários; só código: res:277
+semente_emv = 20261209                   # hiperparâmetros estimados; só código: res:300
+alfa_calibracao = 0.04                   # alfa_c; ctx:4892; res:166
+poder_calibracao = 0.82                  # 1 - beta_c; ctx:4892; res:166
+max_verificacoes = 8                     # ctx:4654; res:229
+alfa_calibracao_emv = 0.025              # ctx:4892; res:278
+poder_calibracao_emv = 0.86              # ctx:4892; res:278
+max_verificacoes_emv = 4                 # ctx:4892; res:303
+duracoes_emv = [28, 42, 56]              # ctx:4888; res:301
+duracao_novidade = 28                    # ctx:4888; res:293
+duracao_de_partida_grafo = 7             # a busca com grafo parte da menor duração; só código: res:294-296
+tarefas_por_lote_grafo = 50              # não altera resultados; res:179
+tarefas_por_lote_emv = 20                # não altera resultados; res:184
+limite_da_taxa_observada = 1e-3          # o poder simulado é limitado a [1e-3; 1 - 1e-3] antes de inverter a
+                                         # normal na atualização de n (taxa 0 ou 1 daria efeito padronizado
+                                         # infinito); o texto não cita (ctx:4654); só código: res:211
+
+[figuras]
+aparencia_da_fronteira = "padrao"        # Figura 3.4; fig:120 ("padrao" ou "computacional"); lacuna L3-M-010
+duracoes_do_painel_b = [14, 28, 56]      # curvas da Figura 3.3(b); ctx:4534; fig:85
+rho_max_das_curvas = [1.0, 0.5]          # curvas da Figura 3.7; ctx:4868; fig:194
+# Faixas dos eixos das Figuras 3.3 e 3.7: extremos e número de pontos das grades do código antigo.
+expoentes_do_total_no_painel_a = [3.0, 5.0]  # Figura 3.3(a): N = nT de 10^3 a 10^5; ctx:4520; fig:72
+pontos_do_total_no_painel_a = 80             # pontos da grade logarítmica; só código: fig:72
+expoentes_de_n_no_painel_b = [2.0, 4.3]      # Figura 3.3(b): n de 10^2 a 10^4,3 = 19.953 (o texto mostra de 100 a
+                                             # 20.000, ctx:4538); fig:84
+pontos_de_n_no_painel_b = 40                 # pontos da grade logarítmica (depois arredondados a pares); só
+                                             # código: fig:84
+faixa_de_kappa_min = [0.3, 1.0]              # Figura 3.7: kappa_min de 0,3 a 1; ctx:4862; fig:193
+pontos_de_kappa_min = 100                    # pontos da grade linear; só código: fig:193
+
+[tabela_grafo]
+n_periodos = 21                          # Tabela 3.3; ctx:4794
+tamanhos_de_regiao = [10, 20]            # ctx:4798
+
+[conferencias]
+# Tudo aqui é escolha (o texto dá o resultado, não os pontos): docs/escolhas_de_implementacao.md, PRG3-06.
+fracoes_tratadas = [0.3, 0.5, 0.7]       # conferência da equação (3.8); ctx:4446 ("diferentes valores de pi")
+escalas_dos_desvios = [0.5, 1.0, 3.0]    # idem ("e das variâncias dos estados")
+tolerancia_relativa_eq_3_8 = 1e-6        # "seis casas decimais"; ctx:4446
+n_do_piso = 1e9                          # ctx:4500 (do texto)
+duracoes_do_piso = [14, 28, 56]          # ctx:4500 (do texto)
+tolerancia_do_piso = 5e-6                # "difere de 1 na sexta casa decimal"; ctx:4500
+duracoes_da_aproximacao = [28, 56, 84, 112]   # extremos em ctx:4518; pontos intermediários: escolha
+n_da_aproximacao = [100, 254, 300, 684]       # extremos em ctx:4518; pontos intermediários: escolha
+escalas_da_sensibilidade = [0.5, 2.0]    # "dividir ou multiplicar por 2"; ctx:4518 (do texto)
+semente_fracoes_sorteadas = 20261210     # escolha: continua a série 20261207 a 20261209 do código antigo
+quantil_calibracao = 0.98                # z_{0,98}; ctx:4696, ctx:4928 (do texto)
+replicas_da_margem = 10000               # R = 10.000 na conta da margem de Monte Carlo; ctx:4696 (do texto)
+quantil_da_margem = 0.975                # "a margem de z0,975 erros-padrão"; ctx:4696 (do texto). É a ordem do
+                                         # quantil normal, usada só nesta conferência; não é [teste]
+                                         # quantil_dos_limites (1,96 do código antigo, usado nas restrições)
+duracoes_custo_mesmo_critico = [42, 49]  # ctx:4928 (do texto)
+vizinhos_do_exemplo_harmonico = [2, 18]  # ctx:4760 (do texto)
+rho_max_dos_exemplos = [1.0, 0.5]        # ctx:4860 (do texto)
+kappa_literal_do_texto = 0.44            # valor impresso (ctx:4860), só para registro; o cálculo usa 4/9
+                                         # (ctx:4880; sim:201; fluxo/parte3/APROVACAO.md:18)
+# Identidade do Apêndice B.1 (ctx:5806): o texto a enuncia como igualdade exata; as tolerâncias numéricas da
+# conferência em ponto flutuante são escolha (docs/escolhas_de_implementacao.md, E3-06-14).
+tolerancia_relativa_do_apendice_b1 = 1e-12   # Var(e), Var(u) calculadas contra as formas fechadas
+tolerancia_absoluta_do_apendice_b1 = 1e-18   # covariância entre e_t e u_t, que deve ser nula
+tolerancia_do_determinante_do_apendice_b1 = 1e-12   # |det + 1| da transformação (contraste, média)
+
+# Perfis de execução. "completo": réplicas do capítulo (ctx:4892). "rapido": poucas réplicas, só para testar o
+# encadeamento; os números não são os da dissertação (escolha do construtor).
+[perfis.completo]
+simulacao_replicas = 10000               # sem grafo; ctx:4892; sim:181
+simulacao_replicas_emv = 800             # hiperparâmetros estimados; ctx:4892; sim:182
+simulacao_replicas_grafo = 4000          # com grafo; ctx:4892; sim:183
+restricoes_replicas = 10000              # R por amostra; ctx:4892; res:268
+restricoes_replicas_emv_calibracao = 2000    # ctx:4892; res:269
+restricoes_replicas_emv = 1000           # ctx:4892; res:270
+conferencias_sorteios_de_fracoes = 1000  # escolha (PRG3-06)
+
+[perfis.rapido]
+simulacao_replicas = 200
+simulacao_replicas_emv = 4
+simulacao_replicas_grafo = 40
+restricoes_replicas = 400
+restricoes_replicas_emv_calibracao = 8
+restricoes_replicas_emv = 4
+conferencias_sorteios_de_fracoes = 50

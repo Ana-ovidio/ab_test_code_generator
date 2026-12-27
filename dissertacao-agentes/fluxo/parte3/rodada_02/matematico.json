@@ -1,0 +1,81 @@
+{
+ "agente": "matematico",
+ "parte": "parte3",
+ "rodada": 2,
+ "veredito": "aprovado",
+ "resumo": "Auditados os arquivos com conta que o construtor declarou alterados nesta rodada (configs/parte3.toml; parte3/parametros, restricoes, dimensiona, comparacao, tabelas, conferencias, resumos; nucleo/kalman; figuras/parte3; o campo segundos de parte3/simulacao) e docs/escolhas_de_implementacao.md, relidos inteiros e comparados linha a linha com legado/parte3/parte3_restricoes.py, parte3_dimensiona.py e parte3_figuras.py. Resultado: (1) nenhuma conta mudou. proximo_desenho usa o limite da taxa observada lido da configuração (1e-3, o literal de parte3_restricoes.py:211) e devolve o mesmo desenho que Cenario.proximo do código antigo em 168 combinações que executei (efeito constante e variável, quatro desenhos, três valores críticos, sete taxas, inclusive 0 e 1); dimensiona_restrito e dimensiona passam a chamar custo_do_desenho, que é c_u n T + c_d T da equação (3.14), a mesma expressão de parte3_restricoes.py:255 e parte3_dimensiona.py:165; as grades das Figuras 3.3 e 3.7 vêm da configuração com os extremos e os números de pontos de parte3_figuras.py:72, 84 e 193; a lista de cenarios_das_restricoes montada da configuração é igual à constante CEN_RESTR (parte3_figuras.py:325-335), conferido por execução; as conferências foram só repartidas em uma função por seção, com as mesmas contas e os mesmos 64 itens (nenhum com confere falso no perfil rápido); o valor sentinela -1e10 e a tolerância 1e-12 da soma do padrão semanal não mudaram. (2) As duas pendências da rodada 1 estão corrigidas: E3-07-02 descreve o que o código faz (variante principal sem efeito, convergência pelo mínimo e máximo dos quatro cenários, lacuna L3-M-008 aberta) e o próprio arquivo de resultados diz que a indicação é escolha; E3-06-13 lista as conferências que faltavam. (3) As escolhas novas aplicadas (E3-G-16 a E3-G-22, E3-06-14) estão declaradas no parecer do construtor e em docs/escolhas_de_implementacao.md; os valores de configs/parte3.toml seguem os do texto e do código antigo; os nomes de variável não reintroduzem conflitos de notação. (4) Executei os testes unitários e de regressão sem o marcado como lento: 230 passam. Não conferido por mim: nenhum número de Monte Carlo (Tabelas 3.4 a 3.6 e as linhas 4928 e 4982 do texto), porque não há execução completa; os testes de fumaça e o teste lento não foram reexecutados por mim (o registro do construtor dá 256 aprovados). Observação fora das minhas pendências: python ferramentas/referencia_parte3.py --conferir continua falhando (P3-VAL-001, do validador); pelo registro fluxo/parte3/rodada_02/logs/referencia_diferencas.txt são 14 campos com diferença absoluta de até 3,3e-9 entre o arquivo gravado e o recálculo, abaixo da tolerância 1e-8 do teste 21 da especificação; não é diferença de conta do código novo. A especificação (Seção 8 e D5) ainda dá L3-M-005 como aberta, mas a autora confirmou kappa = 4/9 (fluxo/parte3/APROVACAO.md:18) e o código usa 4/9.",
+ "pendencias": [
+  {
+   "id": "P3-MAT-001",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "PRG3-07: a declaração da escolha E3-07-02 dizia que nenhuma variante era marcada como a do texto, mas o código marcava a variante sem efeito como principal. Corrigido sem mudar a conta: a declaração agora descreve a variante principal (réplicas sem efeito), a convergência pelo mínimo e máximo dos quatro cenários e a lacuna L3-M-008 aberta; o resultado ganhou o campo criterio_da_variante_principal, que diz que a indicação é escolha; há teste.",
+   "evidencias": [
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 74,
+     "nota": "E3-07-02 reescrita: variante principal sem_efeito, convergência nos quatro cenários, L3-M-008 aberta"
+    },
+    {
+     "arquivo": "src/abssm/parte3/resumos.py",
+     "linha": 131,
+     "nota": "variante_principal e criterio_da_variante_principal no resultado"
+    },
+    {
+     "arquivo": "tests/unitarios/test_infra_e_resumos.py",
+     "linha": 179,
+     "nota": "teste do campo e do texto do critério"
+    },
+    {
+     "arquivo": "fluxo/parte3/rodada_02/construtor.json",
+     "linha": 537,
+     "nota": "escolha E3-07-02 declarada como aplicada"
+    }
+   ],
+   "fonte": "contexto/dissertacao_AnaOvidio.md:4982; fluxo/parte3/inventario.json, PRG3-07, nao_determinado_pelo_texto, item 2",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P3-MAT-002",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "PRG3-06: a escolha E3-06-13 não citava todas as conferências feitas além das do inventário. A linha agora lista quantis, variância total, n = 254 e 684, totais das fronteiras e durações inviáveis, média aritmética, fator 4 e duração robusta, e remete aos 64 identificadores de parte3_conferencias.json.",
+   "evidencias": [
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 66,
+     "nota": "E3-06-13 completada"
+    },
+    {
+     "arquivo": "src/abssm/parte3/conferencias.py",
+     "linha": 426,
+     "nota": "lista concatenada das funções por seção; 64 itens no perfil rápido"
+    }
+   ],
+   "fonte": "contexto/dissertacao_AnaOvidio.md:4348; contexto/dissertacao_AnaOvidio.md:4594; contexto/dissertacao_AnaOvidio.md:4880",
+   "acao_sugerida": "nenhuma"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L3-M-003",
+   "pergunta": "Confirma que 'pular' significa só não resolver a numeração da expressão que o texto chama de 'equação (3.4)' (variância do efeito global com regiões), sem retirar cálculo? O código a usa na Figura 3.6, na coluna Planejado da Tabela 3.6 e no desenho com grafo da Tabela 3.5; as docstrings a citam como expressão sem número da Seção 3.4.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4792"
+  },
+  {
+   "id": "L3-M-004",
+   "pergunta": "'do efeito tau não ser constante ao longo de todo o teste' contraria a hipótese da Proposição 3.2.1 e o fim do mesmo parágrafo. É 'ser constante'? Não altera o código.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4474"
+  },
+  {
+   "id": "L3-M-008",
+   "pergunta": "A convergência (98,6% a 99,5%), as frações de sigma_xi abaixo de 0,005 e as médias de phi vêm das réplicas sem efeito, das com efeito ou das duas? Existem os arquivos JSON da execução completa original? O programa grava as três variantes e indica a das réplicas sem efeito como principal (escolha E3-07-02); só a execução completa permite comparar.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  },
+  {
+   "id": "L3-M-010",
+   "pergunta": "Há os arquivos originais das Figuras 3.1 e 3.5 para conferir disposição, setas e cores? O contexto traz só os textos das caixas; as ligações e a geometria do código são escolhas (E3-08-02 a E3-08-07).",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  }
+ ]
+}

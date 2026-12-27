@@ -1,0 +1,30 @@
+{
+ "agente": "matematico",
+ "parte": "parte3",
+ "rodada": 3,
+ "veredito": "aprovado",
+ "resumo": "Auditada a única mudança de conta possível da rodada (P3-REV-010, do revisor): a ordem do quantil da margem de Monte Carlo da Subseção 3.3.1 saiu do literal e foi para configs/parte3.toml:118 (quantil_da_margem = 0.975). Li configs/parte3.toml (linhas 100-150), src/abssm/parte3/parametros.py (138-156, 278-296), src/abssm/parte3/conferencias.py (255-300), src/abssm/parte3/formulas.py:110-112, tests/unitarios/test_infra_e_resumos.py (30-75) e docs/escolhas_de_implementacao.md:65. Resultado: (1) a conta é a mesma. conferencias_subsecao_3_3_1 calcula norm.ppf(0,975) * sqrt(p (1 - p)/R) com R = 10.000 e p = 0,04 e 0,82, que é a 'margem de z0,975 erros-padrão' de contexto/dissertacao_AnaOvidio.md:4696; executei: 0,0038407 e 0,0075299, que arredondam para 0,004 e 0,008, os valores impressos na mesma linha (com 1,96 os arredondamentos são os mesmos). (2) O valor novo não foi confundido com teste.quantil_dos_limites: os limites da equação (3.17) em restricoes.py:252, os resumos (resumos.py:182) e as barras das figuras (figuras/parte3.py:279 e 318) continuam com a constante 1,96 de parte3_restricoes.py:250 e parte3_figuras.py:251, 353-359 (divergência D1 da especificação, já registrada); restricoes.py, resumos.py, formulas.py, nucleo/ e figuras/ não foram modificados desde o meu parecer da rodada 2 (conferido pela data dos arquivos). (3) A escolha aplicada (quantil exato, não 1,96; valor aceito entre 0,5 e 1) está declarada no parecer do construtor e em E3-06-12 de docs/escolhas_de_implementacao.md:65. (4) O teste fixa os três valores da linha 4696 (0,975; 0,98; 10.000) e rejeita 1,96 como ordem de quantil. (5) As tolerâncias do Apêndice B.1 estão agora em configs/parte3.toml:128-130, como o construtor avisou; não encontrei citação com número de linha antigo dessas chaves em src/, tests/, docs/ nem na especificação. Executei os testes unitários e de regressão sem o lento: 231 passam. O registro do validador (fluxo/parte3/rodada_03/logs/rapido_r03_x_r02.txt) dá os nove arquivos do perfil rápido idênticos aos da rodada 2; não refiz essa comparação. Não conferido por mim: nenhum número de Monte Carlo (Tabelas 3.4 a 3.6, linhas 4928 e 4982), porque não há execução completa; testes de fumaça e teste lento não reexecutados por mim. Observações fora das minhas pendências: docs/fluxogramas/parte3.md foi regravado nesta rodada (data 22/12 13:12) e não consta em alteracoes do construtor; é documento gerado pela execução do perfil rápido, sem conta, e não comparei o conteúdo com o da rodada 2. python ferramentas/referencia_parte3.py --conferir continua falhando (P3-VAL-001, do validador): as diferenças são de até 3,3e-9, abaixo da tolerância 1e-8 do teste 21 da especificação, e não vêm de conta do código novo; a decisão é da autora ou da sessão principal, não há correção em src/. Não tenho pendência aberta.",
+ "pendencias": [],
+ "lacunas": [
+  {
+   "id": "L3-M-003",
+   "pergunta": "Confirma que 'pular' significa só não resolver a numeração da expressão que o texto chama de 'equação (3.4)' (variância do efeito global com regiões), sem retirar cálculo? O código a usa na Figura 3.6, na coluna Planejado da Tabela 3.6 e no desenho com grafo da Tabela 3.5; as docstrings a citam como expressão sem número da Seção 3.4.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4792"
+  },
+  {
+   "id": "L3-M-004",
+   "pergunta": "'do efeito tau não ser constante ao longo de todo o teste' contraria a hipótese da Proposição 3.2.1 e o fim do mesmo parágrafo. É 'ser constante'? Não altera o código.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4474"
+  },
+  {
+   "id": "L3-M-008",
+   "pergunta": "A convergência (98,6% a 99,5%), as frações de sigma_xi abaixo de 0,005 e as médias de phi vêm das réplicas sem efeito, das com efeito ou das duas? Existem os arquivos JSON da execução completa original? O programa grava as três variantes e indica a das réplicas sem efeito como principal (escolha E3-07-02); só a execução completa permite comparar.",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4982"
+  },
+  {
+   "id": "L3-M-010",
+   "pergunta": "Há os arquivos originais das Figuras 3.1 e 3.5 para conferir disposição, setas e cores? O contexto traz só os textos das caixas; as ligações e a geometria do código são escolhas (E3-08-02 a E3-08-07).",
+   "onde": "contexto/dissertacao_AnaOvidio.md:4296"
+  }
+ ]
+}

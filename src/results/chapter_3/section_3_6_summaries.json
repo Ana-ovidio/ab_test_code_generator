@@ -1,0 +1,514 @@
+{
+ "comparable_with_the_text": true,
+ "frontiers": {
+  "by_frontier": {
+   "constant": {
+    "durations_with_start": [
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ],
+    "accepted_durations": [
+     7,
+     14,
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ],
+    "initial_error": {
+     "minimum": 0.0468,
+     "maximum": 0.0554,
+     "mean": 0.0525375,
+     "count": 8
+    },
+    "initial_power": {
+     "minimum": 0.7972,
+     "maximum": 0.8077,
+     "mean": 0.8016875,
+     "count": 8
+    },
+    "initial_errors_with_interval_above_alpha": [
+     28,
+     35,
+     56
+    ],
+    "n_increase_by_duration": {
+     "7": 0.10891089108910901,
+     "14": 0.1383399209486167,
+     "21": 0.11242603550295849,
+     "28": 0.15748031496062986,
+     "35": 0.15841584158415833,
+     "42": 0.12941176470588234,
+     "49": 0.12328767123287676,
+     "56": 0.15625
+    },
+    "n_increase": {
+     "minimum": 0.10891089108910901,
+     "maximum": 0.15841584158415833,
+     "mean": 0.13556530500302894,
+     "count": 8
+    },
+    "total_units": {
+     "minimum": 7840,
+     "maximum": 8288,
+     "mean": 8076.25,
+     "count": 8
+    },
+    "critical_value": {
+     "minimum": 2.0335685564233725,
+     "maximum": 2.1067513473836685,
+     "mean": 2.0751413348940098,
+     "count": 8
+    },
+    "error_upper_limit": {
+     "minimum": 0.03881198593485634,
+     "maximum": 0.047498003656826736,
+     "mean": 0.042635041261068624,
+     "count": 8
+    },
+    "power_lower_limit": {
+     "minimum": 0.8131813748542969,
+     "maximum": 0.8234514019257003,
+     "mean": 0.8172609145144858,
+     "count": 8
+    },
+    "checks_by_duration": {
+     "7": 1,
+     "14": 1,
+     "21": 1,
+     "28": 1,
+     "35": 1,
+     "42": 1,
+     "49": 1,
+     "56": 1
+    },
+    "smallest_cost": {
+     "T": 7,
+     "n": 1120,
+     "cost": 9240.0
+    },
+    "cost_by_duration": {
+     "7": 9240.0,
+     "14": 10864.0,
+     "21": 12096.0,
+     "28": 13832.0,
+     "35": 15190.0,
+     "42": 16464.0,
+     "49": 17836.0,
+     "56": 19488.0
+    }
+   },
+   "varying": {
+    "durations_with_start": [
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ],
+    "accepted_durations": [
+     21,
+     28,
+     35,
+     42,
+     49,
+     56
+    ],
+    "initial_error": {
+     "minimum": 0.0485,
+     "maximum": 0.0542,
+     "mean": 0.05146666666666667,
+     "count": 6
+    },
+    "initial_power": {
+     "minimum": 0.7998,
+     "maximum": 0.8056,
+     "mean": 0.8027666666666667,
+     "count": 6
+    },
+    "initial_errors_with_interval_above_alpha": [],
+    "n_increase_by_duration": {
+     "21": 0.6071428571428572,
+     "28": 0.27192982456140347,
+     "35": 0.2679425837320575,
+     "42": 0.21333333333333337,
+     "49": 0.22413793103448265,
+     "56": 0.19999999999999996
+    },
+    "n_increase": {
+     "minimum": 0.19999999999999996,
+     "maximum": 0.6071428571428572,
+     "mean": 0.2974144216340224,
+     "count": 6
+    },
+    "total_units": {
+     "minimum": 12768,
+     "maximum": 56700,
+     "mean": 23597.0,
+     "count": 6
+    },
+    "critical_value": {
+     "minimum": 2.0376357913643073,
+     "maximum": 2.0847497881251016,
+     "mean": 2.064352763248577,
+     "count": 6
+    },
+    "error_upper_limit": {
+     "minimum": 0.04007075296995045,
+     "maximum": 0.048437249848894665,
+     "mean": 0.04343772803503629,
+     "count": 6
+    },
+    "power_lower_limit": {
+     "minimum": 0.8122666625514583,
+     "maximum": 0.8178576781697108,
+     "mean": 0.8153500357971849,
+     "count": 6
+    },
+    "checks_by_duration": {
+     "21": 1,
+     "28": 1,
+     "35": 1,
+     "42": 1,
+     "49": 1,
+     "56": 1
+    },
+    "smallest_cost": {
+     "T": 42,
+     "n": 364,
+     "cost": 23688.0
+    },
+    "cost_by_duration": {
+     "21": 60900.0,
+     "28": 29960.0,
+     "35": 25550.0,
+     "42": 23688.0,
+     "49": 23716.0,
+     "56": 23968.0
+    }
+   }
+  },
+  "pooled": {
+   "starting_points": 14,
+   "initial_error": {
+    "minimum": 0.0468,
+    "maximum": 0.0554,
+    "mean": 0.052078571428571425,
+    "count": 14
+   },
+   "initial_power": {
+    "minimum": 0.7972,
+    "maximum": 0.8077,
+    "mean": 0.80215,
+    "count": 14
+   },
+   "error_intervals_above_alpha": 3,
+   "critical_value": {
+    "minimum": 2.0335685564233725,
+    "maximum": 2.1067513473836685,
+    "mean": 2.0705176613316816,
+    "count": 14
+   },
+   "error_upper_limit": {
+    "minimum": 0.03881198593485634,
+    "maximum": 0.048437249848894665,
+    "mean": 0.04297904987848333,
+    "count": 14
+   },
+   "power_lower_limit": {
+    "minimum": 0.8122666625514583,
+    "maximum": 0.8234514019257003,
+    "mean": 0.8164419664927854,
+    "count": 14
+   },
+   "accepted_at_first_check": 14,
+   "accepted_designs": 14
+  }
+ },
+ "constraint_scenarios": {
+  "novelty": {
+   "accepted": true,
+   "n": 862,
+   "T": 28,
+   "c": 2.031397923803622,
+   "cost": 29736.0,
+   "checks": 1,
+   "reason": null
+  },
+  "known_graph": {
+   "accepted": true,
+   "n": 1000,
+   "T": 21,
+   "c": 2.039912990074284,
+   "cost": 25200.0,
+   "checks": 1,
+   "reason": null
+  },
+  "fine_graph_worst_case": {
+   "accepted": true,
+   "n": 1000,
+   "T": 56,
+   "c": 2.0521650800436624,
+   "cost": 67200.0,
+   "checks": 1,
+   "reason": null
+  },
+  "coarse_graph": {
+   "accepted": true,
+   "n": 1000,
+   "T": 42,
+   "c": 2.0651187979741117,
+   "cost": 50400.0,
+   "checks": 1,
+   "reason": null
+  },
+  "mle_T28": {
+   "accepted": false,
+   "n": null,
+   "T": null,
+   "c": 3.1586789159840922,
+   "cost": null,
+   "checks": 0,
+   "reason": "formulas with calibrated c: power not reached"
+  },
+  "mle_T42": {
+   "accepted": false,
+   "n": null,
+   "T": null,
+   "c": 3.226206778644771,
+   "cost": null,
+   "checks": 3,
+   "reason": "limit of n or of T reached"
+  },
+  "mle_T56": {
+   "accepted": true,
+   "n": 502,
+   "T": 56,
+   "c": 2.732740114521922,
+   "cost": 39312.0,
+   "checks": 2,
+   "reason": null
+  }
+ },
+ "maximum_likelihood": {
+  "variants": {
+   "without_novelty": {
+    "without_effect": {
+     "replicas": 800,
+     "convergence": 0.99125,
+     "zero_shock_sd_fraction": 0.36125,
+     "rejection_rate": 0.15875,
+     "joint_rate": 0.1,
+     "rate_inside_zero_shock_sd": 0.2768166089965398,
+     "rate_outside_zero_shock_sd": 0.09197651663405089,
+     "mean_phi": 0.34907116665602783
+    },
+    "with_effect": {
+     "replicas": 800,
+     "convergence": 0.99375,
+     "zero_shock_sd_fraction": 0.3375,
+     "rejection_rate": 0.83375,
+     "joint_rate": 0.3075,
+     "rate_inside_zero_shock_sd": 0.911111111111111,
+     "rate_outside_zero_shock_sd": 0.7943396226415095,
+     "mean_phi": 0.3779088495448494
+    },
+    "pooled": {
+     "replicas": 1600,
+     "convergence": 0.9925,
+     "zero_shock_sd_fraction": 0.349375,
+     "rejection_rate": 0.49625,
+     "joint_rate": 0.20375,
+     "rate_inside_zero_shock_sd": 0.5831842576028622,
+     "rate_outside_zero_shock_sd": 0.44956772334293954,
+     "mean_phi": 0.36349000810043863
+    }
+   },
+   "with_novelty": {
+    "without_effect": {
+     "replicas": 800,
+     "convergence": 0.99625,
+     "zero_shock_sd_fraction": 0.42875,
+     "rejection_rate": 0.19625,
+     "joint_rate": 0.13375,
+     "rate_inside_zero_shock_sd": 0.3119533527696793,
+     "rate_outside_zero_shock_sd": 0.10940919037199125,
+     "mean_phi": 0.5609222962333806
+    },
+    "with_effect": {
+     "replicas": 800,
+     "convergence": 0.99,
+     "zero_shock_sd_fraction": 0.4475,
+     "rejection_rate": 0.7975,
+     "joint_rate": 0.365,
+     "rate_inside_zero_shock_sd": 0.8156424581005586,
+     "rate_outside_zero_shock_sd": 0.7828054298642534,
+     "mean_phi": 0.5543372941704314
+    },
+    "pooled": {
+     "replicas": 1600,
+     "convergence": 0.993125,
+     "zero_shock_sd_fraction": 0.438125,
+     "rejection_rate": 0.496875,
+     "joint_rate": 0.249375,
+     "rate_inside_zero_shock_sd": 0.5691868758915835,
+     "rate_outside_zero_shock_sd": 0.44048943270300334,
+     "mean_phi": 0.557629795201906
+    }
+   }
+  },
+  "main_variant": "without_effect",
+  "main_variant_criterion": "choice of the code, not information from the text: fractions of zero sigma_xi, conditional rates and means of phi on the replicas without effect; convergence by the minimum and the maximum of the four scenarios (without and with novelty, without and with effect)",
+  "convergence": {
+   "minimum": 0.99,
+   "maximum": 0.99625
+  }
+ },
+ "mean_global_estimate_fine_candidate": {
+  "mean": 0.14430144972732814,
+  "se": 0.0007357484962206405,
+  "reps": 4000
+ },
+ "planned_powers": {
+  "rows": [
+   {
+    "scenario": "constant_H1",
+    "analysis": "diff_means",
+    "planned": 0.6213894255061666,
+    "rate": 0.6144,
+    "se": 0.004867367255508875,
+    "inside": true
+   },
+   {
+    "scenario": "constant_H1",
+    "analysis": "ss_constant",
+    "planned": 0.8026510032486489,
+    "rate": 0.8069,
+    "se": 0.003947307816727751,
+    "inside": true
+   },
+   {
+    "scenario": "varying_fluct_H1",
+    "analysis": "ss_varying",
+    "planned": 0.8002058212726219,
+    "rate": 0.8024,
+    "se": 0.0039818869898579495,
+    "inside": true
+   },
+   {
+    "scenario": "varying_novelty_H1",
+    "analysis": "ss_varying",
+    "planned": 0.8002058212726219,
+    "rate": 0.8003,
+    "se": 0.003997748241197787,
+    "inside": true
+   },
+   {
+    "scenario": "varying_fluct_H1_n_constant",
+    "analysis": "ss_varying",
+    "planned": 0.556398147670219,
+    "rate": 0.5566,
+    "se": 0.004967861109169619,
+    "inside": true
+   },
+   {
+    "scenario": "graph_H1",
+    "analysis": "global_m10",
+    "planned": 0.8632608892629811,
+    "rate": 0.86875,
+    "se": 0.00533908787856128,
+    "inside": true
+   },
+   {
+    "scenario": "graph_H1",
+    "analysis": "global_m5",
+    "planned": 0.8770556990491044,
+    "rate": 0.87525,
+    "se": 0.005224639640683365,
+    "inside": true
+   },
+   {
+    "scenario": "graph_H1",
+    "analysis": "global_m20",
+    "planned": 0.579389264412898,
+    "rate": 0.574,
+    "se": 0.007818631593827657,
+    "inside": true
+   },
+   {
+    "scenario": "graph_H1_spillover",
+    "analysis": "global_m10",
+    "planned": 0.8632608892629811,
+    "rate": 0.8575,
+    "se": 0.005527064094073815,
+    "inside": true
+   },
+   {
+    "scenario": "graph_H1_spillover",
+    "analysis": "global_m5",
+    "planned": 0.4842005934494979,
+    "rate": 0.46475,
+    "se": 0.007886023039213111,
+    "inside": false
+   },
+   {
+    "scenario": "graph_H1_spillover",
+    "analysis": "global_m20",
+    "planned": 0.579389264412898,
+    "rate": 0.56175,
+    "se": 0.007845172679743894,
+    "inside": false
+   },
+   {
+    "scenario": "graph_H1_spillover_robust",
+    "analysis": "global_m5",
+    "planned": 0.8347784353527018,
+    "rate": 0.8335,
+    "se": 0.005890198426199239,
+    "inside": true
+   }
+  ],
+  "total": 12,
+  "inside_interval": 10,
+  "outside_interval": [
+   "graph_H1_spillover/global_m5",
+   "graph_H1_spillover/global_m20"
+  ]
+ },
+ "printed_in_the_text": {
+  "dissertacao_AnaOvidio.md:4928": {
+   "calibrated_critical_value": "entre 2,03 e 2,11",
+   "n_increase_constant_effect": "entre 11% e 16%",
+   "total_units_constant_effect": "entre 7.840 e 8.288",
+   "smallest_cost_constant_effect": "T = 7, n = 1.120",
+   "n_increase_varying_effect": "20% a 27% entre 28 e 56 períodos; 61% em T = 21",
+   "smallest_cost_varying_effect": "T = 42, n = 364, J = 23.688; diferença de 28 para T = 49",
+   "error_upper_limit": "entre 0,039 e 0,048",
+   "power_lower_limit": "entre 0,812 e 0,824",
+   "initial_error": "entre 0,047 e 0,055, média 0,052",
+   "initial_power": "entre 0,797 e 0,808",
+   "error_intervals_above_alpha": "três dos 14",
+   "mean_critical_value": "2,07",
+   "checks": "todos aceitos na primeira verificação",
+   "cost_estimated_hyperparameters": "J = 39.200 (T = 56, n = 500), diante de 23.968"
+  },
+  "dissertacao_AnaOvidio.md:4982": {
+   "convergence": "98,6% a 99,5%",
+   "zero_shock_sd_fraction": "36% sem novidade e 43% com novidade",
+   "rate_inside_zero_shock_sd": "0,28 e 0,31",
+   "rate_outside_zero_shock_sd": "0,09 e 0,11",
+   "mean_phi": "0,35 sem novidade e 0,56 com novidade",
+   "mean_global_estimate_fine_candidate": "0,144",
+   "planned_powers": "dez de doze no intervalo"
+  }
+ }
+}

@@ -1,0 +1,36 @@
+# Consenso — parte3, rodada 5
+
+Resultado: sem consenso
+
+| Agente | Veredito |
+|---|---|
+| construtor | aprovado |
+| validador | mudancas_necessarias |
+| matematico | aprovado |
+| revisor | aprovado |
+
+## O que impede o consenso
+- validador: veredito 'mudancas_necessarias'
+- pendência bloqueante aberta: P3-VAL-002 (validador)
+- pendência bloqueante aberta: P3-VAL-003 (validador)
+- pendência bloqueante aberta: P3-VAL-004 (validador)
+- validador: há verificação com resultado 'falhou'
+
+## Itens que o validador não executou (não bloqueiam, mas não estão verificados)
+- 4g. Regressão com as réplicas do perfil completo, fronteiras e cenários de hiperparâmetros conhecidos e de grafo das restrições (PRG3-03), código antigo — motivo: o programa antigo não tem opção para rodar só essa parte; a chamada inteira (.venv/bin/python legado/parte3/parte3_restricoes.py --processos 8 --saida <pasta temporária>) leva, pelos tempos registrados nesta máquina, cerca de 348 s (parte sem estimação, log da autora em fluxo/parte3/APROVACAO.md:37) mais 537 s (parte com estimação, medida no item 4f), isto é, perto de 15 minutos, sem margem. Com as réplicas do perfil rápido essa parte é igual campo a campo (item 4c). Fica para a autora; serve para dizer se o 0,823 do item 9d vem também do código antigo
+- 11b. Compilação do texto em LaTeX com as figuras e tabelas geradas — motivo: não há fonte LaTeX em contexto/ (só dissertacao_AnaOvidio.md e LEIAME.md) e latexmk, pdflatex, xelatex e tectonic não estão instalados
+
+## Lacunas para a autora responder
+- [construtor] As Figuras 3.1 e 3.5 foram desenhadas só a partir dos textos das caixas; disposição, setas e tons são escolhas (E3-08-02 a E3-08-07). Há os arquivos originais para comparar, ou a autora aprova as figuras geradas em figuras/fig_3_1_procedimento.pdf e figuras/fig_3_5_algoritmo.pdf? (mesma questão de L3-M-010) (onde: contexto/dissertacao_AnaOvidio.md:4296)
+- [construtor] Em parte respondida pela execução completa: as frações de sigma_xi abaixo de 0,005, as taxas condicionais e as médias de phi da linha 4982 coincidem com a variante das réplicas sem efeito e não com as outras duas. Falta a convergência: o código dá 99,0% a 99,6% nos quatro cenários e o texto, 98,6% a 99,5%. De que réplicas e de que execução vem a faixa do texto? (onde: contexto/dissertacao_AnaOvidio.md:4982)
+- [construtor] Nos cenários de hiperparâmetros estimados da etapa restricoes, a execução completa de 24/12/2026 difere do texto: Tabela 3.5, T = 28, erro 0,135 (texto 0,136); T = 56, desenho aceito (502; 56) com 0,025 [0,035] e 0,869 [0,848] (texto (500; 56), 0,033 [0,044], 0,863 [0,842]); J = 39.312 (texto 39.200); T = 42, n = 4.698 e limite 0,796 (texto 4.774 e 0,797). O código antigo, nesta máquina, dá o mesmo que o novo no cenário testado (T = 28). Em que ambiente (Python 3.13?) e com que versão dos programas foram gerados os números do texto? A autora prefere atualizar o texto com os números desta execução ou refazer a execução no ambiente original? (onde: contexto/dissertacao_AnaOvidio.md:4904)
+- [construtor] O texto diz que o limite inferior do poder nos desenhos aceitos das duas fronteiras ficou 'entre 0,812 e 0,824'; a execução completa, cuja Tabela 3.4 coincide inteira com o texto, dá máximo 0,8235 (T = 42, efeito constante), que imprime 0,823. É arredondamento do texto (0,824 -> 0,823)? (onde: contexto/dissertacao_AnaOvidio.md:4928)
+- [validador] Mantida da rodada 4, sem resposta: a autora confirma a leitura do coordenador de que a conferência dos valores de referência pode usar a tolerância de 1e-8 do próprio arquivo (fluxo/parte3/APROVACAO.md:29)? (onde: fluxo/parte3/APROVACAO.md:27)
+- [validador] Os números do texto para os cenários de hiperparâmetros estimados (Tabela 3.5, linhas de T = 28 e T = 56; linha 4928: n = 4.774, 0,797, n = 500, J = 39.200) e a faixa de convergência de 98,6% a 99,5% não saem nem do código novo nem do código antigo nesta máquina (Python 3.12.16, NumPy 2.5.5). Em que ambiente e com que versão dos programas foram gerados? A autora prefere refazer a execução no ambiente original ou atualizar o texto com os números de 24/12/2026? (onde: contexto/dissertacao_AnaOvidio.md:4904)
+- [validador] Na frase 'a variância calculada com frações sorteadas ficou entre 0,1% e 0,5% acima do valor da equação (3.8)', a faixa é dos extremos dos sorteios ou de um valor médio? Com 1.000 sorteios a média é 0,28%, mas o máximo é 0,64% (4 sorteios em 1.000 fora da faixa); o critério usado (média na faixa) é escolha de implementação (E3-06-05). (onde: contexto/dissertacao_AnaOvidio.md:4474)
+- [matematico] Mantida, sem resposta: confirma que 'pular' significa só não resolver a numeração da expressão que o texto chama de 'equação (3.4)' (variância do efeito global com regiões), sem retirar cálculo? O código a usa na Figura 3.6, na coluna Planejado da Tabela 3.6 e no desenho com grafo da Tabela 3.5. (onde: contexto/dissertacao_AnaOvidio.md:4792)
+- [matematico] Mantida, sem resposta: 'do efeito tau não ser constante ao longo de todo o teste' contraria a hipótese da Proposição 3.2.1 e o fim do mesmo parágrafo. É 'ser constante'? Não altera o código. (onde: contexto/dissertacao_AnaOvidio.md:4474)
+- [matematico] Respondida em parte pela execução completa: frações de sigma_xi abaixo de 0,005, taxas condicionais e médias de phi coincidem com o texto só na variante das réplicas sem efeito. Falta a convergência: o texto diz 98,6% a 99,5% (789 e 796 de 800 réplicas) e a execução dá 99,0% a 99,6% (792 e 797) nos quatro cenários; o código antigo dá o mesmo que o novo nesta máquina. De que execução e de que ambiente vem a faixa do texto? Existem os arquivos JSON originais? (onde: contexto/dissertacao_AnaOvidio.md:4982)
+- [matematico] Mantida, sem resposta: há os arquivos originais das Figuras 3.1 e 3.5 para conferir disposição, setas e cores? As ligações e a geometria do código são escolhas (E3-08-02 a E3-08-07). (onde: contexto/dissertacao_AnaOvidio.md:4296)
+- [matematico] Nos cenários de hiperparâmetros estimados das restrições, o texto dá 0,136 (T = 28), n = 4.774 com limite 0,797 (T = 42) e (500; 56) com 0,033 [0,044], 0,863 [0,842] e J = 39.200 (T = 56); a execução de 24/12/2026 dá 0,135; 4.698 e 0,796; (502; 56), 0,025 [0,035], 0,869 [0,848] e 39.312, e o código antigo dá o mesmo que o novo nesta máquina. Os números do texto fecham entre si, e bastam uma a três réplicas diferentes entre 1.000 ou 2.000 para passar de uns aos outros (poder 0,812 em vez de 0,813 na segunda verificação de T = 42; c abaixo de 2,733 em vez de 2,73274 em T = 56). Em que ambiente (Python 3.13?) e com que versão dos programas o texto foi gerado? A autora quer refazer a etapa nesse ambiente ou atualizar a Tabela 3.5, a Figura 3.8 e os parágrafos das linhas 4928 com os números desta execução? (onde: contexto/dissertacao_AnaOvidio.md:4904)
+- [matematico] O texto diz que o limite inferior do poder nos desenhos aceitos das duas fronteiras ficou 'entre 0,812 e 0,824'. Na execução, o máximo é 0,8308 - 1,96 raiz(0,8308 x 0,1692/10.000) = 0,82345 (efeito constante, T = 42), que imprime 0,823; a Tabela 3.4 das mesmas fronteiras coincide inteira. O 0,824 veio de arredondar 0,82345 em duas etapas (0,8235 e depois 0,824)? Se sim, a frase deve dizer 0,823. (onde: contexto/dissertacao_AnaOvidio.md:4928)

@@ -1,0 +1,24 @@
+{
+ "name": "section_3_0",
+ "failed": [],
+ "checks": [
+  {
+   "id": "figure_3_1_texts_not_empty",
+   "description": "every box and label of figure_3_1 has a text",
+   "reference": "/Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3_flowcharts.toml",
+   "computed": 10,
+   "expected": 10,
+   "passed": true,
+   "criterion": "no empty text"
+  },
+  {
+   "id": "figure_3_1_steps",
+   "description": "number of steps of the procedure",
+   "reference": "/Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3_flowcharts.toml",
+   "computed": 7,
+   "expected": 7,
+   "passed": true,
+   "criterion": "equality"
+  }
+ ]
+}

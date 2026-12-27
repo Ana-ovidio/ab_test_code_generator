@@ -1,0 +1,27 @@
+{
+ "name": "section_b_1",
+ "failed": [],
+ "checks": [
+  {
+   "id": "contrast_and_mean",
+   "description": "covariance of (e_t, u_t) of equation (B.1) and determinant of the transformation",
+   "reference": "dissertacao_AnaOvidio.md:5806",
+   "computed": {
+    "covariance": [
+     [
+      0.03543307086614173,
+      0.0
+     ],
+     [
+      0.0,
+      0.008858267716535433
+     ]
+    ],
+    "determinant": -1.0
+   },
+   "expected": "Var(e) = sigma^2/[pi(1-pi)n], Var(u) = sigma^2/n, covariância nula, determinante -1",
+   "passed": true,
+   "criterion": "numerical equality (relative tolerance 1e-12, absolute 1e-18; determinant 1e-12)"
+  }
+ ]
+}

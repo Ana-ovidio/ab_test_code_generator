@@ -1,0 +1,148 @@
+{
+ "agente": "revisor",
+ "parte": "parte3",
+ "rodada": 2,
+ "veredito": "mudancas_necessarias",
+ "resumo": "Segunda revisão. Lidos inteiros os arquivos de código, configuração, testes e documentação listados em alteracoes de fluxo/parte3/rodada_02/construtor.json (os dois arquivos de log do construtor não foram lidos: a execução é do validador). As nove pendências da rodada 1 (quatro bloqueantes e cinco melhorias) foram implementadas e conferidas por leitura do código: todas resolvidas, nenhuma recusada ou contestada, portanto nada foi para fluxo/parte3/BACKLOG.md (o arquivo não foi criado). As correções não tocam algoritmo, ordem de sorteios, sementes nem valores: as constantes foram só deslocadas para configs/parte3.toml com os mesmos valores e há teste que fixa cada uma. Aberta uma melhoria nova (P3-REV-010), sem efeito nos números: o quantil 0,975 da margem de Monte Carlo ficou como literal em conferencias.py, ao lado de dois valores da mesma linha do texto que já vêm da configuração. Nenhuma bloqueante nova. Observações sem pendência: (1) com --so-emv repetido, a duração acumulada do manifesto soma também o tempo de tentativas anteriores com hiperparâmetros estimados que foram substituídas (src/abssm/parte3/etapas.py:156); o comportamento está descrito em E3-G-18 e aparece na coluna Observações, por isso não é pendência, mas convém a autora saber ao ler docs/execucao.md; (2) a pasta não é um repositório git nesta máquina, então o campo versao_do_codigo dos manifestos sai com commit nulo; não é defeito do código (src/abssm/infra/registro.py:79 trata o caso), mas a execução completa deveria ser feita depois do primeiro registro local para que o manifesto identifique a versão; (3) python -m compileall em src passou; não há verificador estático instalado e nenhum foi instalado. Nada a encaminhar ao matemático nesta rodada.",
+ "pendencias": [
+  {
+   "id": "P3-REV-001",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Duração do manifesto e de docs/execucao.md subestimada em execução retomada. Conferido: o arquivo parcial guarda o bloco tempo (início da primeira chamada, segundos acumulados, retomadas), gravado a cada cenário e também na interrupção; o manifesto traz inicio_da_primeira_execucao, retomadas e duracao_acumulada_segundos; a tabela usa os campos acumulados e tem a coluna Observações. O limite restante (processo encerrado à força perde o tempo depois do último parcial) está registrado em E3-G-18 e no cabeçalho da tabela.",
+   "evidencias": [
+    {"arquivo": "src/abssm/infra/registro.py", "linha": 158, "nota": "registra_retomada"},
+    {"arquivo": "src/abssm/infra/registro.py", "linha": 204, "nota": "campos novos do manifesto"},
+    {"arquivo": "src/abssm/parte3/etapas.py", "linha": 88, "nota": "tempo gravado no parcial ao sair de etapa interrompida"},
+    {"arquivo": "src/abssm/parte3/etapas.py", "linha": 119, "nota": "bloco tempo a cada cenário concluído"},
+    {"arquivo": "src/abssm/infra/relatorio.py", "linha": 31, "nota": "tempo_total usado pela tabela"},
+    {"arquivo": "tests/fumaca/test_cli.py", "linha": 101, "nota": "teste dos campos na retomada"},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 34, "nota": "E3-G-18"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Requisitos declarados pela autora, item 3; Registro de execução; Perfis de execução)"
+  },
+  {
+   "id": "P3-REV-002",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Manifesto da etapa fluxogramas copiava a configuração errada. Conferido: a etapa informa ao registro o conteúdo e o caminho de configs/parte3_fluxogramas.toml, há a opção --config-fluxogramas e o teste de fumaça confere a seção figura_3_5 no manifesto.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/etapas.py", "linha": 257},
+    {"arquivo": "src/abssm/figuras/fluxogramas.py", "linha": 51, "nota": "TextosDosFluxogramas guarda bruto e arquivo"},
+    {"arquivo": "src/abssm/cli.py", "linha": 44},
+    {"arquivo": "tests/fumaca/test_cli.py", "linha": 41},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 35, "nota": "E3-G-19"}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Registro de execução: configuração usada (cópia))"
+  },
+  {
+   "id": "P3-REV-003",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Durações de planejamento repetidas como literais em comparacao.py. Conferido: cenarios_das_restricoes(parametros) monta a lista de otimizacao.duracao_do_exemplo e restricoes.duracoes_emv; o cenário ausente gera aviso no log; a regressão compara a lista com CEN_RESTR do código antigo e há teste com outra configuração.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/comparacao.py", "linha": 160},
+    {"arquivo": "src/abssm/parte3/comparacao.py", "linha": 201, "nota": "aviso no log"},
+    {"arquivo": "src/abssm/parte3/tabelas.py", "linha": 138},
+    {"arquivo": "src/abssm/figuras/parte3.py", "linha": 319},
+    {"arquivo": "tests/regressao/test_figuras_e_tabelas.py", "linha": 137},
+    {"arquivo": "tests/regressao/test_figuras_e_tabelas.py", "linha": 154}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central; Erros e validação)"
+  },
+  {
+   "id": "P3-REV-004",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Tolerâncias da conferência do Apêndice B.1 sem registro. Conferido: as três tolerâncias estão em [conferencias] de configs/parte3.toml com os mesmos valores, em ConfigConferencias, e registradas como escolha E3-06-14.",
+   "evidencias": [
+    {"arquivo": "configs/parte3.toml", "linha": 125},
+    {"arquivo": "src/abssm/parte3/parametros.py", "linha": 155},
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 414},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 67}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: tolerância que o texto não determina é escolha registrada)"
+  },
+  {
+   "id": "P3-REV-005",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Configuração aceitava fracao_tratada diferente de 0,5. Conferido: a validação exige 0,5 com mensagem que explica o sorteio por inteiros; o sorteio não foi trocado; há caso de teste e registro em E3-G-20.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/parametros.py", "linha": 263},
+    {"arquivo": "tests/unitarios/test_infra_e_resumos.py", "linha": 52},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 36}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Erros e validação)"
+  },
+  {
+   "id": "P3-REV-006",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Docstrings afirmavam que o valor sentinela da log-verossimilhança chegava ao log. Conferido (primeira alternativa da ação sugerida): comentário e docstrings dizem que a ocorrência sai só em DEBUG e não chega a execucao.log, e a escolha está registrada em E3-G-16; valor e caminho numérico inalterados.",
+   "evidencias": [
+    {"arquivo": "src/abssm/nucleo/kalman.py", "linha": 16},
+    {"arquivo": "src/abssm/nucleo/kalman.py", "linha": 54},
+    {"arquivo": "src/abssm/nucleo/kalman.py", "linha": 93},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 32}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Erros e validação)"
+  },
+  {
+   "id": "P3-REV-007",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Função conferencias com cerca de 200 linhas. Conferido: uma função por seção, concatenadas na ordem do capítulo; o mapa aponta A3-020 a A3-029 para a função da seção.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 144},
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 426},
+    {"arquivo": "docs/mapa_figuras.md", "linha": 53},
+    {"arquivo": "docs/mapa_figuras.md", "linha": 59}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Funções e módulos; Requisitos da autora, item 4)"
+  },
+  {
+   "id": "P3-REV-008",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Chave de ordenação e conta do custo duplicadas. Conferido: custo_e_duracao_final é usada por tabelas e resumos, e dimensiona chama custo_do_desenho.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/comparacao.py", "linha": 85},
+    {"arquivo": "src/abssm/parte3/tabelas.py", "linha": 91},
+    {"arquivo": "src/abssm/parte3/resumos.py", "linha": 38},
+    {"arquivo": "src/abssm/parte3/dimensiona.py", "linha": 171}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Padrões de engenharia, Funções e módulos)"
+  },
+  {
+   "id": "P3-REV-009",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Faixas das Figuras 3.3 e 3.7 como literais. Conferido: extremos e número de pontos estão em [figuras] de configs/parte3.toml, com a linha do texto e do código antigo, são validados ao carregar e há teste que fixa os valores do código antigo; registro em E3-G-21.",
+   "evidencias": [
+    {"arquivo": "configs/parte3.toml", "linha": 91},
+    {"arquivo": "configs/parte3.toml", "linha": 97},
+    {"arquivo": "src/abssm/figuras/parte3.py", "linha": 78},
+    {"arquivo": "src/abssm/figuras/parte3.py", "linha": 255},
+    {"arquivo": "tests/unitarios/test_infra_e_resumos.py", "linha": 38},
+    {"arquivo": "docs/escolhas_de_implementacao.md", "linha": 37}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: valores de planejamento na configuração)"
+  },
+  {
+   "id": "P3-REV-010",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "Na conferência das margens de Monte Carlo (Subseção 3.3.1), o quantil 0,975 está escrito como literal no código, enquanto os outros dois valores tirados da mesma linha do texto (quantil de calibração 0,98 e R = 10.000) vêm de [conferencias] em configs/parte3.toml. Quem lê a configuração não encontra o terceiro valor da conta.",
+   "evidencias": [
+    {"arquivo": "src/abssm/parte3/conferencias.py", "linha": 273, "nota": "quantil_975 = norm.ppf(0.975)"},
+    {"arquivo": "configs/parte3.toml", "linha": 116, "nota": "quantil_calibracao = 0.98, da mesma linha do texto"},
+    {"arquivo": "configs/parte3.toml", "linha": 117, "nota": "replicas_da_margem = 10000, idem"},
+    {"arquivo": "contexto/dissertacao_AnaOvidio.md", "linha": 4696, "nota": "\"a margem de z0,975 erros-padrão\""}
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: os valores saem do código e vão para arquivos de configuração)",
+   "acao_sugerida": "Acrescentar em [conferencias] de configs/parte3.toml uma chave (por exemplo quantil_da_margem = 0.975, com o comentário ctx:4696 (do texto)), o campo correspondente em ConfigConferencias, e ler o valor em conferencias_subsecao_3_3_1. Mesmo valor, mesmo resultado: os itens margem_alfa_c e margem_poder_c de parte3_conferencias.json e tests/unitarios/test_numeros_do_texto.py não mudam. Não trocar por quantil_dos_limites (1,96) nem por 1 - alfa/2: isso mudaria a conta e é assunto do matemático."
+  }
+ ],
+ "lacunas": []
+}

@@ -1,0 +1,41 @@
+# Textos dos fluxogramas do Capítulo 3 (Figuras 3.1 e 3.5), redesenhados em Python a pedido da autora
+# (fluxo/parte3/APROVACAO.md:28). ctx:N = contexto/dissertacao_AnaOvidio.md:N.
+#
+# Os textos são os do arquivo de contexto, com os símbolos em notação matemática do Matplotlib. A exportação
+# perdeu a ligadura "fi" em "ltro" (ctx:4272) e em "ver- ica" (ctx:4288): lidos como "filtro" e "verifica".
+# As quebras de linha, as posições e as ligações entre as caixas não vêm do texto: são escolhas
+# (docs/escolhas_de_implementacao.md, PRG3-08; lacuna L3-M-010).
+
+[figura_3_1]
+passos = [
+    'Entradas: $\delta$, $\alpha$, $1-\beta$ e parâmetros de planejamento',                    # ctx:4266-4268
+    'Variância do efeito, $V(n,T)$, pela recursão do filtro',                                  # ctx:4270-4272
+    'Poder e efeito mínimo detectável',                                                        # ctx:4274-4276
+    'Problema: minimizar $J(n,T)$ com erro tipo I $\leq\alpha$ e poder $\geq 1-\beta$',        # ctx:4278-4280
+    'Ponto de partida pelas fórmulas: enumeração em $T$ e bisseção em $n$',                    # ctx:4282-4284
+    'Simulação: calibra o valor crítico $c$ e verifica as duas restrições',                    # ctx:4286-4288
+    'Saída: $n^{*}$, $T^{*}$ e $c^{*}$',                                                       # ctx:4290
+]
+nota = 'Com interferência: alvo passa ao efeito global; grafo conhecido ou candidato'         # ctx:4292
+rotulo_aceito = 'aceito'                                                                       # ctx:4294
+rotulo_nao_aceito = 'não aceito: aumenta $n$ ou $T$'                                           # ctx:4294
+
+[figura_3_5]
+entradas = 'Entradas: $\delta$, $\alpha$, $1-\beta$, duração $T$ e parâmetros de planejamento'                       # ctx:4656
+etapa_a = 'a) Ponto de partida: $n^{(0)}=n^{*}(T)$ pelas expressões analíticas, com $c=z_{1-\alpha/2}$'              # ctx:4658
+etapa_b = 'b) Calibração: $R$ réplicas sem efeito; $c$ passa a ser o quantil $1-\alpha_c$ de $|Z|$, no mínimo $z_{1-\alpha/2}$'   # ctx:4660
+etapa_c = 'c) Atualização: menor $n$ com poder analítico de pelo menos $1-\beta_c$ para o valor crítico $c$'         # ctx:4662
+etapa_d = 'd) Verificação: $R$ réplicas novas, sem efeito e com efeito; calculam-se $\hat{\alpha}^{+}_{R}$ e $\widehat{\mathrm{Poder}}^{-}_{R}$'   # ctx:4664-4666
+decisao_erro = '$\hat{\alpha}^{+}_{R}\leq\alpha$?'                                             # ctx:4668
+decisao_poder = '$\widehat{\mathrm{Poder}}^{-}_{R}\geq 1-\beta$?'                              # ctx:4670
+aceito = 'Desenho aceito na duração $T$: $(n,T,c)$'                                            # ctx:4672
+repete = 'Repete-se para cada $T\in\mathcal{T}$ e escolhe-se o desenho aceito de menor custo'  # ctx:4674
+aumenta = 'Aumenta $n$ (ou $T$, se $n$ é fixo)'                                                # ctx:4676
+inviavel = 'Duração $T$ inviável'                                                              # ctx:4678
+rotulo_sim_erro = 'sim'                                                                        # ctx:4680
+rotulo_sim_poder = 'sim'                                                                       # ctx:4682
+rotulo_nao_erro = 'não'                                                                        # ctx:4684
+rotulo_recalibra = 'recalibra'                                                                 # ctx:4686
+rotulo_nao_poder = 'não'                                                                       # ctx:4688
+rotulo_repete_verificacao = 'repete a verificação'                                             # ctx:4690
+rotulo_limite = 'se $n>n_{\max}$ ou após oito verificações'                                    # ctx:4692

@@ -1,0 +1,194 @@
+{
+ "constant": [
+  {
+   "T": 7,
+   "n": 1010,
+   "feasible": true,
+   "total": 7070,
+   "cost": 7070.0,
+   "iterations": 12,
+   "power": 0.8003342737056216,
+   "mde": 0.09995749987853468,
+   "cost_per_day": 8470.0
+  },
+  {
+   "T": 14,
+   "n": 506,
+   "feasible": true,
+   "total": 7084,
+   "cost": 7084.0,
+   "iterations": 11,
+   "power": 0.8011090924523482,
+   "mde": 0.09985867879624838,
+   "cost_per_day": 9884.0
+  },
+  {
+   "T": 21,
+   "n": 338,
+   "feasible": true,
+   "total": 7098,
+   "cost": 7098.0,
+   "iterations": 11,
+   "power": 0.8018813336706474,
+   "mde": 0.09976015022881198,
+   "cost_per_day": 11298.0
+  },
+  {
+   "T": 28,
+   "n": 254,
+   "feasible": true,
+   "total": 7112,
+   "cost": 7112.0,
+   "iterations": 11,
+   "power": 0.8026510033103932,
+   "mde": 0.09966191273554798,
+   "cost_per_day": 12712.0
+  },
+  {
+   "T": 35,
+   "n": 202,
+   "feasible": true,
+   "total": 7070,
+   "cost": 7070.0,
+   "iterations": 12,
+   "power": 0.80033427370899,
+   "mde": 0.09995749987810515,
+   "cost_per_day": 14070.0
+  },
+  {
+   "T": 42,
+   "n": 170,
+   "feasible": true,
+   "total": 7140,
+   "cost": 7140.0,
+   "iterations": 11,
+   "power": 0.804182651660188,
+   "mde": 0.09946630525999474,
+   "cost_per_day": 15540.0
+  },
+  {
+   "T": 49,
+   "n": 146,
+   "feasible": true,
+   "total": 7154,
+   "cost": 7154.0,
+   "iterations": 11,
+   "power": 0.8049446422826858,
+   "mde": 0.0993689324464001,
+   "cost_per_day": 16954.0
+  },
+  {
+   "T": 56,
+   "n": 128,
+   "feasible": true,
+   "total": 7168,
+   "cost": 7168.0,
+   "iterations": 11,
+   "power": 0.8057040851512057,
+   "mde": 0.09927184504419503,
+   "cost_per_day": 18368.0
+  }
+ ],
+ "varying": [
+  {
+   "T": 7,
+   "n": null,
+   "feasible": false
+  },
+  {
+   "T": 14,
+   "n": null,
+   "feasible": false
+  },
+  {
+   "T": 21,
+   "n": 1680,
+   "feasible": true,
+   "total": 35280,
+   "cost": 35280.0,
+   "iterations": 12,
+   "power": 0.8000451288087093,
+   "mde": 0.0999943685644502,
+   "cost_per_day": 39480.0
+  },
+  {
+   "T": 28,
+   "n": 684,
+   "feasible": true,
+   "total": 19152,
+   "cost": 19152.0,
+   "iterations": 11,
+   "power": 0.8002058212726219,
+   "mde": 0.09997387937294384,
+   "cost_per_day": 24752.0
+  },
+  {
+   "T": 35,
+   "n": 418,
+   "feasible": true,
+   "total": 14630,
+   "cost": 14630.0,
+   "iterations": 11,
+   "power": 0.8001351272848113,
+   "mde": 0.09998289343924831,
+   "cost_per_day": 21630.0
+  },
+  {
+   "T": 42,
+   "n": 300,
+   "feasible": true,
+   "total": 12600,
+   "cost": 12600.0,
+   "iterations": 12,
+   "power": 0.8012752506710288,
+   "mde": 0.09983748212206976,
+   "cost_per_day": 21000.0
+  },
+  {
+   "T": 49,
+   "n": 232,
+   "feasible": true,
+   "total": 11368,
+   "cost": 11368.0,
+   "iterations": 12,
+   "power": 0.8005958711178639,
+   "mde": 0.0999241395142312,
+   "cost_per_day": 21168.0
+  },
+  {
+   "T": 56,
+   "n": 190,
+   "feasible": true,
+   "total": 10640,
+   "cost": 10640.0,
+   "iterations": 12,
+   "power": 0.8018328545831819,
+   "mde": 0.09976633665333154,
+   "cost_per_day": 21840.0
+  }
+ ],
+ "smallest_cost": {
+  "constant": {
+   "T": 7,
+   "n": 1010,
+   "feasible": true,
+   "total": 7070,
+   "cost": 7070.0,
+   "iterations": 12,
+   "power": 0.8003342737056216,
+   "mde": 0.09995749987853468,
+   "cost_per_day": 8470.0
+  },
+  "varying": {
+   "T": 42,
+   "n": 300,
+   "feasible": true,
+   "total": 12600,
+   "cost": 12600.0,
+   "iterations": 12,
+   "power": 0.8012752506710288,
+   "mde": 0.09983748212206976,
+   "cost_per_day": 21000.0
+  }
+ }
+}
