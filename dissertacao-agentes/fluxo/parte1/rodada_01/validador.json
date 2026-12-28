@@ -1,0 +1,189 @@
+{
+ "agente": "validador",
+ "parte": "parte1",
+ "rodada": 1,
+ "veredito": "mudancas_necessarias",
+ "resumo": "23 verificações: 19 ok, 1 falhou, 3 nao_executado. A suíte inteira passa (487, nenhum pulado); o perfil rápido roda todas as etapas e grava os arquivos esperados; com os resultados completos guardados pela autora, os exemplos, as Tabelas 2.2, 2.3 e 2.6 a 2.8 e os 58 números do texto corrido coincidem com o texto. Falhou o item 10: quatro tolerâncias no código não estão na configuração nem na lista de escolhas (P1-VAL-001, aberta). Não executados: a simulação completa refeita (cerca de uma hora), a compilação em LaTeX (sem fonte e sem latexmk) e a leitura de dados/reais/LEIAME.md. Primeira rodada: não há pendências anteriores.",
+ "verificacoes": [
+  {
+   "descricao": "1. ambiente: Apple M3, 8 núcleos, 16 GB, Darwin 25.6.0, Python 3.12.16, numpy 2.5.5, scipy 1.18.1, matplotlib 3.11.2, pytest 9.2.0",
+   "comando": ".venv/bin/python ferramentas/ambiente.py --saida fluxo/parte1/rodada_01/logs/ambiente.json",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/ambiente.json"
+  },
+  {
+   "descricao": "2. instalação: o pacote abssm importa (de src/abssm/__init__.py)",
+   "comando": ".venv/bin/python -c \"import abssm; print(abssm.__file__)\"",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/import.txt"
+  },
+  {
+   "descricao": "3. suíte inteira: 487 passaram, 0 falharam, 0 pulados, 0 falhas esperadas, em 268 s (opção -rsxX não listou nenhum teste pulado ou xfail). Da Parte 1: 24 de fumaça, 72 de regressão, 134 unitários. git status idêntico antes e depois.",
+   "comando": ".venv/bin/python -m pytest -q -rsxX",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/pytest.txt; fluxo/parte1/rodada_01/logs/pytest_contagem_por_arquivo.txt"
+  },
+  {
+   "descricao": "4a. regressão da Parte 3: valores de referência conferem com o código antigo (maior diferença 3,3e-09, tolerância 1e-08)",
+   "comando": ".venv/bin/python ferramentas/referencia_parte3.py --conferir",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/referencia_parte3.txt"
+  },
+  {
+   "descricao": "4b. regressão da Parte 1 contra legado/parte1 (PRG1-01 a PRG1-04): os 72 testes de tests/regressao/test_parte1_exemplos.py e test_parte1_simulacao.py passaram dentro da suíte inteira",
+   "comando": ".venv/bin/python -m pytest -q -rsxX",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/pytest.txt; fluxo/parte1/rodada_01/logs/pytest_contagem_por_arquivo.txt"
+  },
+  {
+   "descricao": "4c. arquivos antigos x novos, byte a byte: src/abssm/parte1/kf.c igual a legado/parte1/kf.c; Tabelas 2.6, 2.7 e 2.8 geradas pelo código novo dos CSV guardados iguais a legado/parte1/tabelas/mc_constante.tex, mc_tau30.tex e mc_taubar.tex (as 3 primeiras linhas \"No such file\" do log são de um laço mal escrito pelo validador, repetido corretamente logo abaixo)",
+   "comando": "cmp src/abssm/parte1/kf.c legado/parte1/kf.c; cmp <saida>/tabelas/tab_2_N_<nome>.tex legado/parte1/tabelas/<nome>.tex",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/cmp_legado.txt"
+  },
+  {
+   "descricao": "4d. simulação nova x CSV guardados, mesmas sementes e poucas réplicas (etapa comparacao do perfil rápido), campo a campo: nenhuma coluna sem otimização fora de 1e-9 nos quatro blocos (maior diferença 4,3e-11). Colunas com máxima verossimilhança diferem nesta máquina: no acompanhamento diário (180 linhas, não reduzido no perfil rápido) tau_M3 até 0,0419, var_M3 até 0,0024, phi_M3 até 0,154, tau_ee até 4,1e-4; nas 16 repetições comuns tau_M3 até 8,3e-4 e phi_M3 até 0,023. Fato registrado, sem juízo: a regra para essas colunas só vale no perfil completo (item 9).",
+   "comando": ".venv/bin/python -m abssm parte1 tudo --perfil rapido --resultados fluxo/parte1/rodada_01/logs/rapido/resultados --figuras fluxo/parte1/rodada_01/logs/rapido/figuras --tabelas fluxo/parte1/rodada_01/logs/rapido/tabelas",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/rapido/resultados/parte1/comparacao_com_guardados.json"
+  },
+  {
+   "descricao": "5a. perfil rápido de todas as etapas da Parte 1 pela CLI, em pasta limpa: exemplos, exemplo-filtro, simulacao (40 de 40 tarefas, núcleo em C), figuras, tabelas, numeros e comparacao concluíram com código de saída 0 em 72 s. Gravados: 8 PDF (Figuras 2.2 a 2.9), 5 .tex (Tabelas 2.2, 2.3, 2.6, 2.7, 2.8), 4 CSV (16, 180, 6 e 12 linhas, com as mesmas colunas dos guardados), exemplos_numericos.json/.txt, exemplo_filtro.json, numeros_do_texto.json/.md, resumo_da_simulacao.txt, comparacao_com_guardados.json. Nenhum arquivo rastreado do repositório mudou. Só encadeamento: nenhum número deste perfil foi comparado com o texto.",
+   "comando": ".venv/bin/python -m abssm parte1 tudo --perfil rapido --resultados fluxo/parte1/rodada_01/logs/rapido/resultados --figuras fluxo/parte1/rodada_01/logs/rapido/figuras --tabelas fluxo/parte1/rodada_01/logs/rapido/tabelas",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/cli_rapido_tudo.txt"
+  },
+  {
+   "descricao": "5b. cada artefato do inventário com situação codigo_disponivel ou inferido_do_texto (33 de 38; os outros 5 são sem_calculo e também constam) aparece na seção da Parte 1 de docs/mapa_figuras.md com a linha do texto e, para figuras e tabelas, o número: 0 faltando",
+   "comando": ".venv/bin/python - (script embutido: cruza fluxo/parte1/inventario.json com docs/mapa_figuras.md, linhas 88 em diante)",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/mapa_x_inventario.txt"
+  },
+  {
+   "descricao": "6a. figuras: os 16 PDF (8 do perfil rápido e 8 do completo a partir dos guardados) têm tamanho entre 25 e 51 kB, cabeçalho %PDF-1.4, marca %%EOF e 1 página; dois foram abertos e renderizados (fig_2_7 do rápido e fig_2_3 do completo). Não foi feita comparação visual com as figuras da dissertação.",
+   "comando": ".venv/bin/python - (script embutido: lê cabeçalho, fim e páginas); ferramenta Read em 2 PDF",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/manifestos_e_pdfs.txt"
+  },
+  {
+   "descricao": "6b. tabelas em LaTeX x texto, linhas e colunas: 2.2 = 6 x 5 (ctx:1819-1824); 2.3 = 6 x 9 (ctx:1857-1862); 2.6 = 6 x 5 (ctx:2461-2466); 2.7 = 6 x 5 (ctx:2583-2588); 2.8 = 6 x 10 (ctx:2613-2618); iguais nos arquivos do perfil completo. Os arquivos gravam só o corpo da tabela (E1-02-01).",
+   "comando": ".venv/bin/python fluxo/parte1/rodada_01/logs/confere_deterministicos.py",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/confere_deterministicos.txt"
+  },
+  {
+   "descricao": "7. manifestos: os 7 do perfil rápido e os 5 do completo desta rodada (mais os 12 deixados pelo construtor em resultados/) contêm comando, sementes, replicas, inicio, fim, maquina (processador, núcleos, memória, sistema, Python, versões dos pacotes) e versao_do_codigo (commit 446a67f, alteracoes_nao_registradas = true); nenhum campo obrigatório ausente",
+   "comando": ".venv/bin/python - (script embutido: lê cada manifesto.json)",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/manifestos_e_pdfs.txt"
+  },
+  {
+   "descricao": "8a. texto x código, exemplos determinísticos (perfil completo, pasta limpa): 123 conferências, 0 falhas. Exemplo motivador (ctx:1127-1137), exemplo da Seção 2.1.5 (ctx:1333-1391), exemplo da Seção 2.2.3 (ctx:1490-1522), ganho com kappa = 1e4 (ctx:1833, maior diferença 1,5e-05 < 2e-05), período 2 (ctx:1850), intervalo 0,243 ± 0,253 (ctx:1887), contas do Apêndice A.5 em frações (ctx:6145-6204) e todas as células das Tabelas 2.2 e 2.3",
+   "comando": ".venv/bin/python -m abssm parte1 tudo --perfil completo --resultados fluxo/parte1/rodada_01/logs/completo_guardados/resultados --figuras fluxo/parte1/rodada_01/logs/completo_guardados/figuras --tabelas fluxo/parte1/rodada_01/logs/completo_guardados/tabelas --docs fluxo/parte1/rodada_01/logs/completo_guardados/docs && .venv/bin/python fluxo/parte1/rodada_01/logs/confere_deterministicos.py",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/cli_completo_guardados.txt; fluxo/parte1/rodada_01/logs/confere_deterministicos.txt"
+  },
+  {
+   "descricao": "8b. texto x código, tabelas calculadas dos resultados completos guardados pela autora (legado/parte1/monte_carlo_cap1.csv, 4800 linhas): todas as células das Tabelas 2.6 (30), 2.7 (30) e 2.8 (60) iguais às do texto; os 5 .tex gerados nesta rodada são iguais byte a byte aos de tabelas/ do repositório",
+   "comando": ".venv/bin/python fluxo/parte1/rodada_01/logs/confere_deterministicos.py",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/confere_deterministicos.txt"
+  },
+  {
+   "descricao": "8c. texto x código, os 58 números do texto corrido (PRG1-08) no perfil completo com os resultados guardados: 58 comparados, 0 divergentes; docs/numeros_do_texto_parte1.md gerado nesta rodada é igual byte a byte ao do repositório. A comparação é a do próprio programa (regras E1-08-11); o validador leu a saída e não recalculou os 54 que dependem da simulação.",
+   "comando": ".venv/bin/python -m abssm parte1 tudo --perfil completo --resultados fluxo/parte1/rodada_01/logs/completo_guardados/resultados --figuras fluxo/parte1/rodada_01/logs/completo_guardados/figuras --tabelas fluxo/parte1/rodada_01/logs/completo_guardados/tabelas --docs fluxo/parte1/rodada_01/logs/completo_guardados/docs",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/cli_completo_guardados.txt; fluxo/parte1/rodada_01/logs/numeros_do_texto_duas_fontes.txt"
+  },
+  {
+   "descricao": "9a. Monte Carlo, resultados completos guardados pela autora (não é simulação refeita): as 66 taxas das Tabelas 2.6 a 2.8 (coberturas e proporções de erro acima de 0,10), recalculadas pelo validador direto do CSV sem usar o pacote, são COMPATÍVEL em compativel_mc.py e iguais ao texto no arredondamento impresso. A primeira tentativa do script usou o alvo errado para a Tabela 2.8 (coluna taumed em vez de tau_bar = 0,25): erro do script do validador, guardado em log à parte.",
+   "comando": ".venv/bin/python fluxo/parte1/rodada_01/logs/compativel_guardados.py   (chama 66 vezes: .venv/bin/python ferramentas/compativel_mc.py --tipo taxa --texto <célula> --simulado <taxa> --reps 200|2000)",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/compativel_guardados.txt; fluxo/parte1/rodada_01/logs/compativel_guardados_tentativa1_alvo_errado_no_script.txt"
+  },
+  {
+   "descricao": "9b. Monte Carlo, simulação completa refeita pelo código novo (200 repetições por cenário, 2000 dos modelos com tau constante, checagem e sensibilidade) comparada com o texto e com os CSV guardados",
+   "comando": ".venv/bin/python -m abssm parte1 tudo --perfil completo --simular --processos 8   (depois, para cada taxa das Tabelas 2.6 a 2.8: .venv/bin/python ferramentas/compativel_mc.py --tipo taxa --texto <célula> --simulado <taxa> --reps <200|2000>)",
+   "resultado": "nao_executado",
+   "motivo": "passa de 15 minutos: o texto registra cerca de 63 minutos em dois núcleos (ctx:2392) e a ajuda da CLI diz \"cerca de uma hora\"; não há registro do tempo com 8 processos. Fica para a autora. Fato observado no perfil rápido e não usado como veredito: refeito nesta máquina, o acompanhamento diário dá M3 no dia 30 do cenário DQ = 0,2347 (0,235), e o texto imprime 0,238 (ctx:2381); os demais números lidos do acompanhamento diário (N1-15 a N1-23) coincidem no arredondamento impresso (fluxo/parte1/rodada_01/logs/numeros_do_texto_duas_fontes.txt)."
+  },
+  {
+   "descricao": "10a. escolhas declaradas: as 36 escolhas de construtor.json têm o id em docs/escolhas_de_implementacao.md (linhas 116 a 176); os 10 itens de nao_determinado_pelo_texto de PRG1-08 correspondem a E1-08-01 a E1-08-10",
+   "comando": ".venv/bin/python - (script embutido: cruza construtor.json e inventario.json com docs/escolhas_de_implementacao.md)",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/escolhas.txt"
+  },
+  {
+   "descricao": "10b. constantes de semente, tolerância e valor inicial no código da Parte 1: sementes vêm todas da configuração; ficaram fora da configuração e da lista de escolhas: FOLGA_DO_ARREDONDAMENTO = 1e-9 (tabelas.py:22), TOLERANCIA_DA_SOMA_DO_PERFIL_SEMANAL = 1e-12 (parametros.py:25, cujo comentário remete a E1-G-08, que trata de outro assunto), literal 1e-12 (parametros.py:340) e fator 1e-6 da regra no_maximo (numeros.py:76). Ver P1-VAL-001.",
+   "comando": "grep -nE (sementes; notação científica, atol, rtol, tolerancia; nomes em maiúsculas com literal; opções do otimizador) src/abssm/parte1/*.py src/abssm/figuras/parte1.py src/abssm/infra/retomada.py src/abssm/infra/tabular.py; grep dos mesmos termos em docs/escolhas_de_implementacao.md e configs/parte1.toml",
+   "resultado": "falhou",
+   "evidencia": "fluxo/parte1/rodada_01/logs/grep_constantes.txt; fluxo/parte1/rodada_01/logs/constantes_x_escolhas.txt"
+  },
+  {
+   "descricao": "11a. compilação: sem erro de sintaxe em src",
+   "comando": ".venv/bin/python -m compileall -q src",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/compileall.txt"
+  },
+  {
+   "descricao": "11b. compilação do texto em LaTeX com as figuras e tabelas geradas",
+   "resultado": "nao_executado",
+   "motivo": "contexto/ só tem dissertacao_AnaOvidio.txt (não há fonte .tex) e latexmk e pdflatex não estão instalados (which não os encontra)"
+  },
+  {
+   "descricao": "12a. sigilo: git status --short não lista nada de dados/; git ls-files lista um único caminho sob dados/, dados/reais/LEIAME.md, exceção explícita de .gitignore:3 e registrado no commit 446a67f, anterior a esta rodada. Nenhum arquivo de dados é listado. O código da Parte 1 não cita dados/ (grep sem resultado). Os logs desta rodada só contêm mensagens das etapas e resultados de dados simulados.",
+   "comando": "git status --short; git ls-files; grep -rn \"dados/\" src/abssm/parte1 src/abssm/figuras/parte1.py src/abssm/infra/tabular.py src/abssm/infra/retomada.py",
+   "resultado": "ok",
+   "evidencia": "fluxo/parte1/rodada_01/logs/git_sigilo.txt"
+  },
+  {
+   "descricao": "12b. sigilo: conteúdo de dados/reais/LEIAME.md (único arquivo rastreado sob dados/)",
+   "resultado": "nao_executado",
+   "motivo": "o validador não lê dados/reais/; a autora confirma que o arquivo não contém valores. kb/50_requisitos_repositorio.md:132 diz que dados/ fica fora do controle de versão, e .gitignore:3 abre exceção para esse arquivo."
+  }
+ ],
+ "pendencias": [
+  {
+   "id": "P1-VAL-001",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "Quatro tolerâncias estão escritas no código da Parte 1 sem constar de configs/parte1.toml nem da lista de docs/escolhas_de_implementacao.md (roteiro, item 10): a folga de 1e-9 do arredondamento das tabelas e dos números; a tolerância de 1e-12 da validação de que o perfil semanal soma zero, cujo comentário diz estar em E1-G-08, mas E1-G-08 é a retomada da simulação (docs/escolhas_de_implementacao.md:123); o literal 1e-12 da validação de complemento_do_phi_inicial; e o fator 1e-6 da meia unidade usada nas regras de conferência de PRG1-08, que E1-08-11 (docs/escolhas_de_implementacao.md:174) descreve sem citar a folga. Nenhuma das quatro mudou resultado nas execuções desta rodada. Fora do critério, por não serem semente, tolerância nem valor inicial de busca, mas no mesmo grep: 0,25 repetido em src/abssm/figuras/parte1.py:206 (a configuração já tem efeito_longo_prazo) e 1e8 repetido em src/abssm/parte1/exemplo_filtro.py:19 (a configuração já tem variancia_inicial_com_periodos_anteriores).",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 22,
+     "nota": "FOLGA_DO_ARREDONDAMENTO = 1e-9, migrada de legado/parte1/tabelas_cap1.py:20; não está na configuração nem na lista"
+    },
+    {
+     "arquivo": "src/abssm/parte1/parametros.py",
+     "linha": 25,
+     "nota": "TOLERANCIA_DA_SOMA_DO_PERFIL_SEMANAL = 1e-12; o comentário da linha 24 remete a E1-G-08, que não trata disso"
+    },
+    {
+     "arquivo": "src/abssm/parte1/parametros.py",
+     "linha": 340,
+     "nota": "literal 1e-12 na validação de complemento_do_phi_inicial"
+    },
+    {
+     "arquivo": "src/abssm/parte1/numeros.py",
+     "linha": 76,
+     "nota": "meia_unidade = 0.5 * 10 ** -casas * 1e-6, usada nas regras no_maximo e faixa_contem"
+    }
+   ],
+   "fonte": "roteiro do validador, item 10; kb/60_contratos.md:236-237 (escolha de implementação não declarada é bloqueante); fluxo/parte1/rodada_01/logs/constantes_x_escolhas.txt",
+   "acao_sugerida": "registrar as quatro em docs/escolhas_de_implementacao.md (e em escolhas de construtor.json), com a origem no código antigo quando houver, ou levá-las para configs/parte1.toml; corrigir a remissão do comentário de parametros.py:24"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L1-V-001",
+   "pergunta": "Refeito nesta máquina (Apple M3, compilador do sistema), o acompanhamento diário difere dos resultados guardados nas colunas com máxima verossimilhança (tau_M3 até 0,042; phi_M3 até 0,15), e o número \"0,238\" de M3 no dia 30 do cenário DQ sai 0,235. As figuras e os números oficiais continuam vindo dos CSV guardados (L1-M-002, L1-C-002)? Se passarem a vir da simulação refeita, esse número do texto muda.",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:2381"
+  },
+  {
+   "id": "L1-V-002",
+   "pergunta": "dados/reais/LEIAME.md está no controle de versão por exceção do .gitignore, enquanto kb/50_requisitos_repositorio.md:132 diz que dados/ fica fora. A autora confirma que a exceção é desejada e que o arquivo não contém valores?",
+   "onde": "kb/50_requisitos_repositorio.md:132"
+  }
+ ]
+}

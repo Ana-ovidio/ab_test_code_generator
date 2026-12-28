@@ -1,0 +1,1601 @@
+{
+ "parte": "parte1",
+ "fontes_lidas": [
+  "contexto/dissertacao_AnaOvidio.txt",
+  "legado/parte1/sim_cap1.py",
+  "legado/parte1/kf.c",
+  "legado/parte1/exemplo_kalman.py",
+  "legado/parte1/exemplos_numericos.py",
+  "legado/parte1/figuras_cap1.py",
+  "legado/parte1/tabelas_cap1.py",
+  "legado/parte1/gerar_tudo.py",
+  "legado/parte1/README.md",
+  "legado/parte1/requirements.txt",
+  "legado/parte1/fluxograma_organizacao.tex",
+  "legado/parte1/tabelas/mc_constante.tex",
+  "legado/parte1/tabelas/mc_tau30.tex",
+  "legado/parte1/tabelas/mc_taubar.tex",
+  "legado/parte1/monte_carlo_cap1.csv",
+  "legado/parte1/monte_carlo_descarte8_cap1.csv",
+  "legado/parte1/checagem_inicios_cap1.csv",
+  "legado/parte1/estimativas_diarias_cap1.csv"
+ ],
+ "programas": [
+  {
+   "id": "PRG1-01",
+   "nome": "exemplos_numericos",
+   "finalidade": "números do exemplo motivador e dados e contas dos exemplos das Seções 2.1.5 (diferença de médias, 8 unidades) e 2.2.3 (Frisch-Waugh-Lovell com tendência e par seno-cosseno)",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte1/exemplos_numericos.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:1125",
+    "contexto/dissertacao_AnaOvidio.txt:1332",
+    "contexto/dissertacao_AnaOvidio.txt:1493",
+    "contexto/dissertacao_AnaOvidio.txt:1510"
+   ],
+   "depende_de": [],
+   "pontos_de_migracao": [
+    "no exemplo 2.2.3 o vetor y é arredondado a duas casas antes da projeção (exemplos_numericos.py:40); os resíduos impressos em contexto:1510-1511 saem do y arredondado",
+    "sigma^2 estimado com 3 graus de liberdade = 8 - 5 colunas (exemplos_numericos.py:48; contexto:1521)",
+    "o programa só imprime; o código novo grava os valores em arquivo para o teste contra o texto"
+   ]
+  },
+  {
+   "id": "PRG1-02",
+   "nome": "exemplo_kalman",
+   "finalidade": "exemplo numérico do filtro da Seção 2.3.5: gera os dados (Tabela 2.2), roda o filtro do modelo reduzido (2.30) com o limite difuso exato no período 1 (Tabela 2.3), confere o período 2 em frações exatas (Apêndice A.5) e desenha as Figuras 2.2 e 2.3",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte1/exemplo_kalman.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:1809",
+    "contexto/dissertacao_AnaOvidio.txt:1817",
+    "contexto/dissertacao_AnaOvidio.txt:1853",
+    "contexto/dissertacao_AnaOvidio.txt:1882",
+    "contexto/dissertacao_AnaOvidio.txt:1943",
+    "contexto/dissertacao_AnaOvidio.txt:6142"
+   ],
+   "depende_de": [],
+   "pontos_de_migracao": [
+    "semente 53 e ordem dos sorteios: 5 choques do nível, depois matriz 6x2 de erros das médias (exemplo_kalman.py:59-61); médias arredondadas a 2 casas antes do filtro (62-64)",
+    "no período 1 usa o limite difuso exato K1 = C^{-1} (exemplo_kalman.py:85-89), não kappa = 1e4; a Tabela 2.3 imprime 'infinito' e (1,000; 0,000) (contexto:1857)",
+    "covariância corrigida por (I - KC)P (exemplo_kalman.py:99), como (2.27); o filtro da simulação (kf.c) usa a forma de Joseph",
+    "main() faz ainda duas demonstrações impressas que o texto só comenta em palavras (contexto:1900-1904): tamanhos variando (semente 7, exemplo_kalman.py:322-330) e dois períodos anteriores ao teste (332-338)",
+    "docstring e comentários citam numeração antiga: (41), (47)-(48), (49), (50) e 'seção 1.1.5' (exemplo_kalman.py:4-5, 32, 94-95); no texto atual são (2.17), (2.24)-(2.25), (2.26), (2.27) e Seção 2.5"
+   ]
+  },
+  {
+   "id": "PRG1-03",
+   "nome": "filtro_kalman_duas_series",
+   "finalidade": "filtro de Kalman com duas observações por período (2.26)-(2.27), covariância inicial kappa*I, estado inicial nulo, e log-verossimilhança (2.28) sem os primeiros 'descarte' períodos; devolve estado e covariância filtrados do último período",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte1/kf.c"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2390",
+    "contexto/dissertacao_AnaOvidio.txt:1689",
+    "contexto/dissertacao_AnaOvidio.txt:1702",
+    "contexto/dissertacao_AnaOvidio.txt:1748",
+    "contexto/dissertacao_AnaOvidio.txt:2363"
+   ],
+   "depende_de": [],
+   "pontos_de_migracao": [
+    "atualização da covariância na forma de Joseph, (I-KC)P(I-KC)' + K H K' (kf.c:25-28); o texto escreve (I-KC)P em (2.27): mesma matriz em aritmética exata",
+    "se det(F_t) <= 0 devolve -infinito (kf.c:21); sim_cap1.py:156 troca por 1e12 na função objetivo",
+    "termo de verossimilhança somado só para t >= descarte, índice a partir de 0 (kf.c:29)",
+    "dimensão máxima do estado 12 (kf.c:3); compilado com gcc -O3 -march=native (sim_cap1.py:9-10)",
+    "o argumento RQR recebe a matriz Q já na dimensão do estado (sim_cap1.py:127-134 e 115)"
+   ]
+  },
+  {
+   "id": "PRG1-04",
+   "nome": "simulacao_seis_cenarios",
+   "finalidade": "estudo da Seção 2.5: gerador dos seis cenários (2.61), estimadores com tau constante (linear simples, determinístico, espaço de estados) e versões dinâmicas M1, M2, M2c e M3, máxima verossimilhança com vários pontos de partida, acompanhamento diário da primeira repetição, repetições de Monte Carlo, checagem da otimização e análise de sensibilidade; grava os quatro arquivos CSV",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte1/sim_cap1.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2316",
+    "contexto/dissertacao_AnaOvidio.txt:2352",
+    "contexto/dissertacao_AnaOvidio.txt:2359",
+    "contexto/dissertacao_AnaOvidio.txt:2366",
+    "contexto/dissertacao_AnaOvidio.txt:2374",
+    "contexto/dissertacao_AnaOvidio.txt:2384",
+    "contexto/dissertacao_AnaOvidio.txt:2390",
+    "contexto/dissertacao_AnaOvidio.txt:2395"
+   ],
+   "depende_de": [
+    "PRG1-03"
+   ],
+   "pontos_de_migracao": [
+    "ordem dos sorteios de uma realização (sim_cap1.py:45-63): base estocástica (por dia: choque da inclinação, depois do nível), efeito de novidade (29 normais), depois por dia: Poisson, Bernoulli das unidades, erros das unidades",
+    "fim de semana detectado por gamma > 0 (sim_cap1.py:58), que neste perfil equivale a sexta, sábado e domingo",
+    "sementes dos pontos de partida sorteados: 10000 + r nas repetições (sim_cap1.py:226, 229, 235, 251) e 30000 + d no acompanhamento diário (207, 210); o texto não as informa",
+    "cada ponto sorteado consome 4 uniformes e 1 uniforme do logit, também no modelo de tau constante, que usa só os 3 primeiros desvios (sim_cap1.py:169-171)",
+    "a análise de sensibilidade troca a variável global DESCARTE para 8 e refaz as repetições 0 a 199 (sim_cap1.py:297-300); no código novo, descarte é parâmetro",
+    "M3 e o espaço de estados com tau constante não se reproduzem bit a bit em outra máquina (README.md:42; conferido nesta rodada); os demais estimadores sim",
+    "usa pandas para gravar e resumir (sim_cap1.py:276-302); pandas não está em .venv",
+    "colunas M3f (só os cinco pontos fixos, sim_cap1.py:238-241) e taumed (222) existem no CSV e não entram em tabela do texto, salvo taumed na frase de contexto:2635"
+   ]
+  },
+  {
+   "id": "PRG1-05",
+   "nome": "figuras_simulacao",
+   "finalidade": "Figuras 2.4 a 2.9 a partir de estimativas_diarias_cap1.csv: efeito estimado e variância estimada por dia, na primeira repetição de cada cenário",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte1/figuras_cap1.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2391",
+    "contexto/dissertacao_AnaOvidio.txt:2433",
+    "contexto/dissertacao_AnaOvidio.txt:2455",
+    "contexto/dissertacao_AnaOvidio.txt:2505",
+    "contexto/dissertacao_AnaOvidio.txt:2529",
+    "contexto/dissertacao_AnaOvidio.txt:2553",
+    "contexto/dissertacao_AnaOvidio.txt:2574"
+   ],
+   "depende_de": [
+    "PRG1-04"
+   ],
+   "pontos_de_migracao": [
+    "as seis figuras são desenhadas por chamadas no nível do módulo (figuras_cap1.py:70-76), com duas funções: efeito e variancia",
+    "faixas de sexta a domingo em [k-0,5; k+2,5] para k = 5, 12, 19, 26 (figuras_cap1.py:60); eixo vertical logarítmico de 5e-4 a 4,5e-2 (62)",
+    "paleta própria (figuras_cap1.py:15-21), diferente da paleta única de kb/50_requisitos_repositorio.md: ver lacuna L1-M-008"
+   ]
+  },
+  {
+   "id": "PRG1-06",
+   "nome": "tabelas_simulacao",
+   "finalidade": "corpo em LaTeX das Tabelas 2.6, 2.7 e 2.8 a partir de monte_carlo_cap1.csv",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte1/tabelas_cap1.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2459",
+    "contexto/dissertacao_AnaOvidio.txt:2581",
+    "contexto/dissertacao_AnaOvidio.txt:2609"
+   ],
+   "depende_de": [
+    "PRG1-04"
+   ],
+   "pontos_de_migracao": [
+    "arredondamento meio para cima com folga 1e-9 (tabelas_cap1.py:18-21)",
+    "variância empírica com denominador R-1 (Series.var do pandas, tabelas_cap1.py:35); mediana do pandas (61)",
+    "cobertura: |erro| <= 1,96 * raiz da variância informada (tabelas_cap1.py:24-25)",
+    "Tabela 2.6 usa todas as repetições do cenário (2000); Tabelas 2.7 e 2.8 usam rep < 200 (tabelas_cap1.py:31, 45, 57)"
+   ]
+  },
+  {
+   "id": "PRG1-07",
+   "nome": "gerar_tudo",
+   "finalidade": "encadeia os programas: exemplos, exemplo do filtro, figuras e tabelas a partir dos CSV guardados; com --simular, refaz antes a simulação",
+   "origem": "codigo_disponivel",
+   "codigo": {
+    "arquivo": "legado/parte1/gerar_tudo.py"
+   },
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2390"
+   ],
+   "depende_de": [
+    "PRG1-01",
+    "PRG1-02",
+    "PRG1-04",
+    "PRG1-05",
+    "PRG1-06"
+   ],
+   "pontos_de_migracao": [
+    "fixa OPENBLAS_NUM_THREADS, OMP_NUM_THREADS e MKL_NUM_THREADS em 1 (gerar_tudo.py:12)"
+   ]
+  },
+  {
+   "id": "PRG1-08",
+   "nome": "numeros_do_texto",
+   "finalidade": "números do texto corrido das Seções 2.3.5, 2.4.2 e 2.5.4 a 2.5.8 que vêm de cálculo e que nenhuma função de legado/parte1 imprime: viés, proporção de phi estimado no limite inferior, medianas de phi e do desvio-padrão nas repetições com erro acima de 0,10, razão M3/tau constante, resumos da checagem da otimização e da análise de sensibilidade, valores das figuras citados no texto, regime estacionário do exemplo do filtro, meia-vida e erros-padrão de Monte Carlo",
+   "origem": "inferido_do_texto",
+   "codigo": null,
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2578",
+    "contexto/dissertacao_AnaOvidio.txt:2631",
+    "contexto/dissertacao_AnaOvidio.txt:2621",
+    "contexto/dissertacao_AnaOvidio.txt:2468",
+    "contexto/dissertacao_AnaOvidio.txt:2371",
+    "contexto/dissertacao_AnaOvidio.txt:2406",
+    "contexto/dissertacao_AnaOvidio.txt:2413",
+    "contexto/dissertacao_AnaOvidio.txt:2479",
+    "contexto/dissertacao_AnaOvidio.txt:1893",
+    "contexto/dissertacao_AnaOvidio.txt:2401",
+    "contexto/dissertacao_AnaOvidio.txt:2005"
+   ],
+   "depende_de": [
+    "PRG1-02",
+    "PRG1-04"
+   ],
+   "nao_determinado_pelo_texto": [
+    {
+     "item": "critério para contar phi estimado 'no limite inferior do intervalo de busca' (contexto:2260 e 2631-2632: 9% dos ajustes, 21% em DC, 24,5% em EC)",
+     "escolha": "phi_M3 < 0,0185 (isto é, igual a 0,018 com três casas), nas repetições 0 a 199 de cada cenário",
+     "justificativa": "recalculado de legado/parte1/monte_carlo_cap1.csv: com esse critério saem DC 21,0%, EC 24,5% e 8,6% no total; com phi no limite exato (phi < 0,017987) saem 17,0%, 13,5% e 5,75%, e com phi < 0,019 saem 21,0%, 26,5% e 9,1%. Nenhum programa antigo faz a conta; ver lacuna L1-M-001"
+    },
+    {
+     "item": "repetições e definição do viés das versões dinâmicas (contexto:2578) e das médias dos modelos com tau constante (contexto:2435)",
+     "escolha": "viés = média de (estimativa - tau30) nas repetições 0 a 199; médias dos modelos com tau constante nas 2000 repetições",
+     "justificativa": "o texto diz só 'o viés no último dia'; com essa definição o CSV antigo dá M1 de -0,0098 a 0,0100, M3 de -0,0051 a 0,0027, M2 e M2c de -0,0244 a 0,0003, e médias de 0,2487 a 0,2497, que conferem com o texto"
+    },
+    {
+     "item": "como se mede 'cerca de 35% acima da versão com tau constante nas mesmas 200 repetições' (contexto:2468)",
+     "escolha": "REQM de M3 dividida pela REQM do espaço de estados com tau constante, ambas com rep < 200, em DC e EC",
+     "justificativa": "recalculado: 1,350 em DC e 1,339 em EC; sim_cap1.py:256-272 imprime as duas REQM em subconjuntos diferentes e não a razão"
+    },
+    {
+     "item": "definição dos grupos e das medidas de contexto:2619-2624 (mediana de phi, mediana do desvio-padrão informado, 5 de 67)",
+     "escolha": "grupo = repetições 0 a 199 com |bar_M3 - 0,25| > 0,10; mediana de phi_M3 no grupo e no cenário inteiro; mediana de raiz(varbar_M3) no grupo e fora dele; cobertura com 1,96",
+     "justificativa": "recalculado: 67 repetições (1, 10, 22, 0, 8, 26), 5 cobertas; medianas de phi no grupo 0,944 (DQ), 0,906 (EN), 0,918 (EQ), 0,776 (DN) e no conjunto 0,853, 0,679, 0,828; conferem com o texto"
+    },
+    {
+     "item": "resumos da checagem da otimização (contexto:2371-2373)",
+     "escolha": "maior valor de ll_dp48 - ll_dp16; número de ajustes com |tau_dp48 - tau_dp16| > 0,005; proporção de ajustes com ll_dp16 - ll_log16 > 0,1; sobre as 120 linhas de checagem_inicios_cap1.csv",
+     "justificativa": "sim_cap1.py:245-253 grava as colunas e nenhuma função as resume; recalculado: 0,066, 4 e 21,7%"
+    },
+    {
+     "item": "resumo da análise de sensibilidade (contexto:2405-2407)",
+     "escolha": "maior diferença absoluta, entre os seis cenários, da REQM de tau_M3 e das coberturas de tau30 e de tau_bar de M3, entre monte_carlo_cap1.csv (rep < 200) e monte_carlo_descarte8_cap1.csv",
+     "justificativa": "sim_cap1.py:302 imprime as medidas de cada execução, não a diferença; recalculado: 0,0027 na REQM, 3,0 pontos na cobertura de tau30 e 2,5 na de tau_bar"
+    },
+    {
+     "item": "valores das figuras citados no texto (contexto:2413-2415, 2479-2481, 2380-2381)",
+     "escolha": "lidos de estimativas_diarias_cap1.csv: razão var_simples/var_det nos dias 8 a 30; maior valor de 1 - var_ee/var_det em EC; phi_M3 e var_M3 nos dias 10 e 11 de EN e 7 e 8 de DN; tau_M2, tau_M2c, tau_M3 e tau_t no dia 30 de EN; tau_M3 no dia 30 de DQ contra tau_M3 da repetição 0 de DQ em monte_carlo_cap1.csv",
+     "justificativa": "recalculado: razão de 1,46 a 1,60 em DC e de 1,35 a 1,51 em EC; 18,4%; phi 0,020 -> 0,777 e 0,472 -> 0,051; 0,431, 0,229, 0,268 e 0,158; 0,238 contra 0,229"
+    },
+    {
+     "item": "como se obtêm os valores de regime estacionário do exemplo do filtro (contexto:1892-1896: 0,021 e 0,83)",
+     "escolha": "iterar a predição (2.26) e a correção (2.27) do modelo (2.30), com H = diag(0,05; 0,05) e variância do choque do nível 0,10, até a variação de P ficar abaixo de 1e-12",
+     "justificativa": "a covariância não depende dos dados; exemplo_kalman.py:317 só deixa um comentário; recalculado com filtro() em 1200 períodos: P_mumu = 0,02073 e soma da linha do nível = 0,82843"
+    },
+    {
+     "item": "quais coberturas entram no intervalo 'entre 1,1 e 3,2 pontos percentuais' (contexto:2401-2402)",
+     "escolha": "raiz(p(1-p)/200) no menor e no maior valor entre as coberturas das Tabelas 2.7 e 2.8",
+     "justificativa": "com p = 97,5% dá 1,10 e com p = 29,0% dá 3,21; os outros dois números do parágrafo são raiz(0,95*0,05/2000) = 0,49 ponto e raiz(2/1999) = 0,032"
+    },
+    {
+     "item": "nome e formato da saída",
+     "escolha": "resultados/parte1/numeros_do_texto.json, com um registro por número: linha do texto, valor impresso, valor calculado e arquivos de entrada; e uma tabela em docs/",
+     "justificativa": "o texto não cita arquivo para esses números"
+    }
+   ]
+  }
+ ],
+ "artefatos": [
+  {
+   "id": "A1-001",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1168,
+    "numero": "2.1"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "fluxograma da organização do capítulo; em legado/parte1 é um desenho TikZ (fluxograma_organizacao.tex), sem Python e sem cálculo; ver lacuna L1-M-006"
+  },
+  {
+   "id": "A1-002",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1882,
+    "numero": "2.2"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/exemplo_kalman.py",
+    "funcao": "fig_series"
+   },
+   "programa": "PRG1-02",
+   "nota": "grava figuras/kalman_exemplo_series.pdf e .png (exemplo_kalman.py:206-207, chamada em 343)"
+  },
+  {
+   "id": "A1-003",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1943,
+    "numero": "2.3"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/exemplo_kalman.py",
+    "funcao": "fig_tau_variancias"
+   },
+   "programa": "PRG1-02",
+   "nota": "grava figuras/kalman_exemplo_tau_variancias.pdf e .png (exemplo_kalman.py:269-270, chamada em 344)"
+  },
+  {
+   "id": "A1-004",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2433,
+    "numero": "2.4"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/figuras_cap1.py",
+    "funcao": "efeito"
+   },
+   "programa": "PRG1-05",
+   "nota": "chamada em figuras_cap1.py:75, grava sim_constantes_efeito.pdf"
+  },
+  {
+   "id": "A1-005",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2455,
+    "numero": "2.5"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/figuras_cap1.py",
+    "funcao": "variancia"
+   },
+   "programa": "PRG1-05",
+   "nota": "chamada em figuras_cap1.py:76, grava sim_constantes_variancia.pdf"
+  },
+  {
+   "id": "A1-006",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2505,
+    "numero": "2.6"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/figuras_cap1.py",
+    "funcao": "efeito"
+   },
+   "programa": "PRG1-05",
+   "nota": "chamada em figuras_cap1.py:70, grava sim_det_efeito.pdf"
+  },
+  {
+   "id": "A1-007",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2529,
+    "numero": "2.7"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/figuras_cap1.py",
+    "funcao": "efeito"
+   },
+   "programa": "PRG1-05",
+   "nota": "chamada em figuras_cap1.py:71, grava sim_est_efeito.pdf"
+  },
+  {
+   "id": "A1-008",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2553,
+    "numero": "2.8"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/figuras_cap1.py",
+    "funcao": "variancia"
+   },
+   "programa": "PRG1-05",
+   "nota": "chamada em figuras_cap1.py:72, grava sim_det_variancia.pdf"
+  },
+  {
+   "id": "A1-009",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2574,
+    "numero": "2.9"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/figuras_cap1.py",
+    "funcao": "variancia"
+   },
+   "programa": "PRG1-05",
+   "nota": "chamada em figuras_cap1.py:73, grava sim_est_variancia.pdf"
+  },
+  {
+   "id": "A1-010",
+   "tipo": "figura",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 6128,
+    "numero": "A.1"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "esquema geométrico da projeção de um vetor sobre col(Z); legado/parte1/README.md:33 informa que o código de origem (operacoes_vetoriais.png) não foi localizado; ver lacuna L1-M-006"
+  },
+  {
+   "id": "A1-011",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1723,
+    "numero": "2.1"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "tabela em palavras: os dois papéis do filtro de Kalman"
+  },
+  {
+   "id": "A1-012",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1817,
+    "numero": "2.2"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/exemplo_kalman.py",
+    "funcao": "gerar_dados"
+   },
+   "programa": "PRG1-02",
+   "nota": "impressa por main() em exemplo_kalman.py:286-288; recalculada nesta rodada, confere com o texto nas 24 células"
+  },
+  {
+   "id": "A1-013",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1853,
+    "numero": "2.3"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/exemplo_kalman.py",
+    "funcao": "filtro"
+   },
+   "programa": "PRG1-02",
+   "nota": "impressa por main() em exemplo_kalman.py:303-310; recalculada nesta rodada, confere com o texto"
+  },
+  {
+   "id": "A1-014",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2289,
+    "numero": "2.4"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "comparação em palavras do efeito constante e do efeito variável nos três modelos"
+  },
+  {
+   "id": "A1-015",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2339,
+    "numero": "2.5"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "definição dos seis cenários em palavras; os valores estão na Seção 2.5.2 e vão para a configuração"
+  },
+  {
+   "id": "A1-016",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2459,
+    "numero": "2.6"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/tabelas_cap1.py",
+    "funcao": "tabela_constante"
+   },
+   "programa": "PRG1-06",
+   "nota": "legado/parte1/tabelas/mc_constante.tex confere com o texto nas 18 células"
+  },
+  {
+   "id": "A1-017",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2581,
+    "numero": "2.7"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/tabelas_cap1.py",
+    "funcao": "tabela_tau30"
+   },
+   "programa": "PRG1-06",
+   "nota": "legado/parte1/tabelas/mc_tau30.tex confere com o texto nas 48 células"
+  },
+  {
+   "id": "A1-018",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2609,
+    "numero": "2.8"
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/tabelas_cap1.py",
+    "funcao": "tabela_taubar"
+   },
+   "programa": "PRG1-06",
+   "nota": "legado/parte1/tabelas/mc_taubar.tex confere com o texto nas 54 células"
+  },
+  {
+   "id": "A1-019",
+   "tipo": "tabela",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2655,
+    "numero": "2.9"
+   },
+   "situacao": "sem_calculo",
+   "justificativa": "resumo em palavras e fórmulas das hipóteses e da variância de cada modelo"
+  },
+  {
+   "id": "A1-020",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1125
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/exemplos_numericos.py",
+    "funcao": "motivador"
+   },
+   "programa": "PRG1-01",
+   "nota": "exemplo motivador: 0,15; 2,9; 0,87; 0,42; 0,30 (contexto:1125-1137)"
+  },
+  {
+   "id": "A1-021",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1332
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/exemplos_numericos.py",
+    "funcao": "exemplo_1_1"
+   },
+   "programa": "PRG1-01",
+   "nota": "tabela sem número e contas do exemplo da Seção 2.1.5 (contexto:1332-1391)"
+  },
+  {
+   "id": "A1-022",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1493
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/exemplos_numericos.py",
+    "funcao": "exemplo_1_2"
+   },
+   "programa": "PRG1-01",
+   "nota": "tabela sem número e contas do exemplo da Seção 2.2.3 (contexto:1493-1522)"
+  },
+  {
+   "id": "A1-023",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1833
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/exemplo_kalman.py",
+    "funcao": "main"
+   },
+   "programa": "PRG1-02",
+   "nota": "ganho do período 1 com kappa = 1e4 (exemplo_kalman.py:290-293; diferença máxima recalculada 1,5e-5) e intervalo 0,243 +- 0,253 de contexto:1887 (exemplo_kalman.py:318-319)"
+  },
+  {
+   "id": "A1-024",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 1893
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:1893",
+    "contexto/dissertacao_AnaOvidio.txt:1895"
+   ]
+  },
+  {
+   "id": "A1-025",
+   "tipo": "dados",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2391
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/sim_cap1.py",
+    "funcao": "repeticao"
+   },
+   "programa": "PRG1-04",
+   "nota": "monte_carlo_cap1.csv, gravado em sim_cap1.py:282-286; 4800 linhas (2000 em DC e EC, 200 nos demais)"
+  },
+  {
+   "id": "A1-026",
+   "tipo": "dados",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2377
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/sim_cap1.py",
+    "funcao": "diario"
+   },
+   "programa": "PRG1-04",
+   "nota": "estimativas_diarias_cap1.csv, gravado em sim_cap1.py:279-280; 180 linhas"
+  },
+  {
+   "id": "A1-027",
+   "tipo": "dados",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2369
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/sim_cap1.py",
+    "funcao": "checagem_inicios"
+   },
+   "programa": "PRG1-04",
+   "nota": "checagem_inicios_cap1.csv, gravado em sim_cap1.py:288-289; 120 linhas"
+  },
+  {
+   "id": "A1-028",
+   "tipo": "dados",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2405
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/sim_cap1.py",
+    "funcao": "repeticao"
+   },
+   "programa": "PRG1-04",
+   "nota": "monte_carlo_descarte8_cap1.csv, com DESCARTE = 8, gravado em sim_cap1.py:297-300; 1200 linhas"
+  },
+  {
+   "id": "A1-029",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2371
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2369",
+    "contexto/dissertacao_AnaOvidio.txt:2371",
+    "contexto/dissertacao_AnaOvidio.txt:2373"
+   ]
+  },
+  {
+   "id": "A1-030",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2406
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2405",
+    "contexto/dissertacao_AnaOvidio.txt:2406"
+   ]
+  },
+  {
+   "id": "A1-031",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2634
+   },
+   "situacao": "codigo_disponivel",
+   "gerador": {
+    "arquivo": "legado/parte1/sim_cap1.py",
+    "funcao": "repeticao"
+   },
+   "programa": "PRG1-04",
+   "nota": "tau_ee no cenário EN para r < 100 (sim_cap1.py:227-229); a frase de contexto:2634-2636 é impressa no bloco principal, sim_cap1.py:292-295; recalculado: 0,2970, 0,3000 e 54,0%"
+  },
+  {
+   "id": "A1-032",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2578
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2578",
+    "contexto/dissertacao_AnaOvidio.txt:2435",
+    "contexto/dissertacao_AnaOvidio.txt:2603"
+   ]
+  },
+  {
+   "id": "A1-033",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2631
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2631",
+    "contexto/dissertacao_AnaOvidio.txt:2632",
+    "contexto/dissertacao_AnaOvidio.txt:2260"
+   ]
+  },
+  {
+   "id": "A1-034",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2621
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2621",
+    "contexto/dissertacao_AnaOvidio.txt:2622",
+    "contexto/dissertacao_AnaOvidio.txt:2623",
+    "contexto/dissertacao_AnaOvidio.txt:2624"
+   ]
+  },
+  {
+   "id": "A1-035",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2479
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2413",
+    "contexto/dissertacao_AnaOvidio.txt:2414",
+    "contexto/dissertacao_AnaOvidio.txt:2479",
+    "contexto/dissertacao_AnaOvidio.txt:2480",
+    "contexto/dissertacao_AnaOvidio.txt:2381"
+   ]
+  },
+  {
+   "id": "A1-036",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2401
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2401",
+    "contexto/dissertacao_AnaOvidio.txt:2403",
+    "contexto/dissertacao_AnaOvidio.txt:2404"
+   ]
+  },
+  {
+   "id": "A1-037",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2468
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2467",
+    "contexto/dissertacao_AnaOvidio.txt:2468"
+   ]
+  },
+  {
+   "id": "A1-038",
+   "tipo": "numero",
+   "no_texto": {
+    "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+    "linha": 2005
+   },
+   "situacao": "inferido_do_texto",
+   "programa": "PRG1-08",
+   "evidencias": [
+    "contexto/dissertacao_AnaOvidio.txt:2004",
+    "contexto/dissertacao_AnaOvidio.txt:2005",
+    "contexto/dissertacao_AnaOvidio.txt:2329"
+   ]
+  }
+ ],
+ "equacoes": [
+  {
+   "numero": "2.5",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1247",
+   "descricao": "estimador do efeito constante pela diferença das médias dos grupos, com as unidades de todos os dias",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:84"
+  },
+  {
+   "numero": "2.10",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1308",
+   "descricao": "variância da diferença de médias: sigma^2 (1/n0 + 1/n1), com sigma^2 estimada por SQR/(N-2)",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:83"
+  },
+  {
+   "numero": "2.12",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1444",
+   "descricao": "matriz Z = [1 t S]: intercepto, dia e indicadoras sazonais (6 na simulação; seno e cosseno no exemplo)",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:72"
+  },
+  {
+   "numero": "2.13",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1449",
+   "descricao": "matriz residual M_Z = I - Z (Z'Z)^{-1} Z'",
+   "programa": "PRG1-01",
+   "implementada_em": "legado/parte1/exemplos_numericos.py:45"
+  },
+  {
+   "numero": "2.14",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1451",
+   "descricao": "efeito = W'M_Z Y / W'M_Z W",
+   "programa": "PRG1-01",
+   "implementada_em": "legado/parte1/exemplos_numericos.py:47"
+  },
+  {
+   "numero": "2.15",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1454",
+   "descricao": "variância do efeito = sigma^2 / W'M_Z W; na simulação, elemento de sigma^2 (X'X)^{-1} com sigma^2 = SQR/gl",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:89"
+  },
+  {
+   "numero": "2.16",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1463",
+   "descricao": "variância escrita com R^2 de W sobre Z: sigma^2 / [(n1 n0/n)(1 - R^2)]",
+   "programa": "PRG1-01",
+   "implementada_em": "legado/parte1/exemplos_numericos.py:51"
+  },
+  {
+   "numero": "2.18",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1560",
+   "descricao": "nível da tendência linear local: mu_{t+1} = mu_t + nu_t + eta_t (gerador da base estocástica e linha 0 da transição)",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:53"
+  },
+  {
+   "numero": "2.19",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1561",
+   "descricao": "inclinação: nu_{t+1} = nu_t + zeta_t",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:52"
+  },
+  {
+   "numero": "2.20",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1580",
+   "descricao": "sazonalidade por indicadoras estocásticas de período 7: linha de -1 e subdiagonal de 1 na transição",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:124"
+  },
+  {
+   "numero": "2.21",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1604",
+   "descricao": "equação de estado: transição em blocos e covariância dos choques na dimensão do estado",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:122"
+  },
+  {
+   "numero": "2.24",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1664",
+   "descricao": "observação agregada: duas médias por período; linha do controle (nível e sazonal corrente), linha do tratamento (mais o efeito)",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:130"
+  },
+  {
+   "numero": "2.25",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1672",
+   "descricao": "covariância das médias; na simulação, variância amostral de cada grupo no dia dividida por n (contexto:1678)",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:146"
+  },
+  {
+   "numero": "2.26",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1689",
+   "descricao": "predição do estado e da covariância",
+   "programa": "PRG1-03",
+   "implementada_em": "legado/parte1/kf.c:11"
+  },
+  {
+   "numero": "2.27",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1702",
+   "descricao": "correção: inovação, sua covariância 2x2, ganho, estado e covariância corrigidos",
+   "programa": "PRG1-03",
+   "implementada_em": "legado/parte1/kf.c:17"
+  },
+  {
+   "numero": "2.28",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1748",
+   "descricao": "log-verossimilhança pela decomposição em erros de predição, sem os primeiros períodos",
+   "programa": "PRG1-03",
+   "implementada_em": "legado/parte1/kf.c:29"
+  },
+  {
+   "numero": "2.29",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1783",
+   "descricao": "nível como passeio aleatório no exemplo reduzido (gerador dos dados da Tabela 2.2)",
+   "programa": "PRG1-02",
+   "implementada_em": "legado/parte1/exemplo_kalman.py:60"
+  },
+  {
+   "numero": "2.30",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1804",
+   "descricao": "matrizes do exemplo reduzido: transição identidade, choque só no nível, C = [[1,0],[1,1]], H = diag(0,05; 0,05)",
+   "programa": "PRG1-02",
+   "implementada_em": "legado/parte1/exemplo_kalman.py:37"
+  },
+  {
+   "numero": "2.31",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1832",
+   "descricao": "ganho do período 1 no limite difuso: K1 = C^{-1}",
+   "programa": "PRG1-02",
+   "implementada_em": "legado/parte1/exemplo_kalman.py:88"
+  },
+  {
+   "numero": "2.32",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1844",
+   "descricao": "estado e covariância do período 1: C^{-1} Y1 e C^{-1} H C^{-T}",
+   "programa": "PRG1-02",
+   "implementada_em": "legado/parte1/exemplo_kalman.py:89"
+  },
+  {
+   "numero": "2.33",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1885",
+   "descricao": "estimativa filtrada do efeito igual à média dos contrastes; variância 0,10/t; linha do ganho (-1/t; 1/t)",
+   "programa": "PRG1-02",
+   "implementada_em": "legado/parte1/exemplo_kalman.py:312"
+  },
+  {
+   "numero": "2.35",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:1978",
+   "descricao": "reversão à média do efeito; no gerador da novidade, com tau_bar = 0,25, phi = 0,8 e desvio do choque 0,02",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:39"
+  },
+  {
+   "numero": "2.39",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:2001",
+   "descricao": "trajetória esperada tau_bar + phi^k d; usada nos números do exemplo motivador",
+   "programa": "PRG1-01",
+   "implementada_em": "legado/parte1/exemplos_numericos.py:16"
+  },
+  {
+   "numero": "2.40",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:2004",
+   "descricao": "meia-vida h = ln(1/2)/ln(phi); 3,1 para phi = 0,8",
+   "programa": "PRG1-08"
+  },
+  {
+   "numero": "2.44",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:2042",
+   "descricao": "M1: contraste do dia e variância sigma^2 (1/n0t + 1/n1t), com sigma^2 combinada em todas as células",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:92"
+  },
+  {
+   "numero": "2.45",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:2061",
+   "descricao": "M2 e M2c: regressão com W e W phi^Delta, phi por mínimos quadrados perfilados na grade",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:98"
+  },
+  {
+   "numero": "2.52",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:2151",
+   "descricao": "M3: bloco do efeito com tau_t e tau_bar; transição [[phi, 1-phi],[0,1]], choque só em tau_t",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:131"
+  },
+  {
+   "numero": "2.61",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:2320",
+   "descricao": "gerador da métrica por unidade: nível, perfil semanal, efeito do dia e erro normal de desvio 1,5",
+   "programa": "PRG1-04",
+   "implementada_em": "legado/parte1/sim_cap1.py:60"
+  },
+  {
+   "numero": "A.10",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:6155",
+   "descricao": "covariância predita do período 2 em frações exatas",
+   "programa": "PRG1-02",
+   "implementada_em": "legado/parte1/exemplo_kalman.py:135"
+  },
+  {
+   "numero": "A.11",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:6190",
+   "descricao": "ganho do período 2: [[2/3, 1/6], [-1/2, 1/2]]",
+   "programa": "PRG1-02",
+   "implementada_em": "legado/parte1/exemplo_kalman.py:139"
+  },
+  {
+   "numero": "A.12",
+   "origem": "contexto/dissertacao_AnaOvidio.txt:6210",
+   "descricao": "covariância corrigida do período 2: [[1/30, -1/40], [-1/40, 1/20]]",
+   "programa": "PRG1-02",
+   "implementada_em": "legado/parte1/exemplo_kalman.py:142"
+  }
+ ],
+ "parametros": [
+  {
+   "nome": "DIAS",
+   "valor": 30,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2316",
+   "origem_codigo": "legado/parte1/sim_cap1.py:17",
+   "confere": true
+  },
+  {
+   "nome": "S (período sazonal)",
+   "valor": 7,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2321",
+   "origem_codigo": "legado/parte1/sim_cap1.py:17",
+   "confere": true
+  },
+  {
+   "nome": "TAU_BAR",
+   "valor": 0.25,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2326",
+   "origem_codigo": "legado/parte1/sim_cap1.py:17",
+   "confere": true
+  },
+  {
+   "nome": "SIGMA (desvio do erro individual)",
+   "valor": 1.5,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2320",
+   "origem_codigo": "legado/parte1/sim_cap1.py:17",
+   "confere": true
+  },
+  {
+   "nome": "UNIDADES (média de Poisson por dia)",
+   "valor": 400,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2317",
+   "origem_codigo": "legado/parte1/sim_cap1.py:17",
+   "confere": true
+  },
+  {
+   "nome": "fator de sexta a domingo",
+   "valor": 1.3,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2317",
+   "origem_codigo": "legado/parte1/sim_cap1.py:58",
+   "confere": true
+  },
+  {
+   "nome": "probabilidade de tratamento",
+   "valor": 0.5,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2318",
+   "origem_codigo": "legado/parte1/sim_cap1.py:59",
+   "confere": true
+  },
+  {
+   "nome": "SEMANA (segunda a domingo)",
+   "valor": [
+    -1.0,
+    -1.2,
+    -0.9,
+    -0.4,
+    0.7,
+    1.7,
+    1.1
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2321",
+   "origem_codigo": "legado/parte1/sim_cap1.py:19",
+   "confere": true
+  },
+  {
+   "nome": "NIVEL0",
+   "valor": 10.0,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2323",
+   "origem_codigo": "legado/parte1/sim_cap1.py:18",
+   "confere": true
+  },
+  {
+   "nome": "INCL0",
+   "valor": 0.03,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2323",
+   "origem_codigo": "legado/parte1/sim_cap1.py:18",
+   "confere": true
+  },
+  {
+   "nome": "SD_ETA",
+   "valor": 0.3,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2325",
+   "origem_codigo": "legado/parte1/sim_cap1.py:18",
+   "confere": true
+  },
+  {
+   "nome": "SD_ZETA",
+   "valor": 0.01,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2325",
+   "origem_codigo": "legado/parte1/sim_cap1.py:18",
+   "confere": true
+  },
+  {
+   "nome": "novidade: desvio inicial d1",
+   "valor": 0.3,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2328",
+   "origem_codigo": "legado/parte1/sim_cap1.py:37",
+   "confere": true
+  },
+  {
+   "nome": "novidade: phi",
+   "valor": 0.8,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2328",
+   "origem_codigo": "legado/parte1/sim_cap1.py:39",
+   "confere": true
+  },
+  {
+   "nome": "novidade: desvio do choque",
+   "valor": 0.02,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2328",
+   "origem_codigo": "legado/parte1/sim_cap1.py:39",
+   "confere": true
+  },
+  {
+   "nome": "queda linear: amplitude e duração (dias)",
+   "valor": [
+    0.3,
+    14
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2330",
+   "origem_codigo": "legado/parte1/sim_cap1.py:36",
+   "confere": true
+  },
+  {
+   "nome": "GRADE_PHI",
+   "valor": "0,02 a 0,98, passo 0,02 (49 valores)",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2356",
+   "origem_codigo": "legado/parte1/sim_cap1.py:20",
+   "confere": true
+  },
+  {
+   "nome": "KAPPA",
+   "valor": 10000.0,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2363",
+   "origem_codigo": "legado/parte1/sim_cap1.py:21",
+   "confere": true
+  },
+  {
+   "nome": "DESCARTE",
+   "valor": 5,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2363",
+   "origem_codigo": "legado/parte1/sim_cap1.py:21",
+   "confere": true
+  },
+  {
+   "nome": "DESCARTE na análise de sensibilidade",
+   "valor": 8,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2405",
+   "origem_codigo": "legado/parte1/sim_cap1.py:297",
+   "confere": true
+  },
+  {
+   "nome": "LIM_DP (limites dos desvios-padrão)",
+   "valor": [
+    0.0,
+    4.4817
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2361",
+   "origem_codigo": "legado/parte1/sim_cap1.py:26",
+   "confere": true
+  },
+  {
+   "nome": "LIM_LOGIT (limites de logit(phi))",
+   "valor": [
+    -4.0,
+    5.0
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2362",
+   "origem_codigo": "legado/parte1/sim_cap1.py:26",
+   "confere": true
+  },
+  {
+   "nome": "P0 (valores iniciais, em variância e phi)",
+   "valor": [
+    0.02,
+    0.0001,
+    0.001,
+    0.001,
+    0.7
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2362",
+   "origem_codigo": "legado/parte1/sim_cap1.py:25",
+   "confere": true
+  },
+  {
+   "nome": "phi inicial das quatro variantes de M3",
+   "valor": [
+    0.3,
+    0.6,
+    0.85,
+    0.95
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2367",
+   "origem_codigo": "legado/parte1/sim_cap1.py:192",
+   "confere": true
+  },
+  {
+   "nome": "N_ALEAT (pontos sorteados em M3)",
+   "valor": 16,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2367",
+   "origem_codigo": "legado/parte1/sim_cap1.py:22",
+   "confere": true
+  },
+  {
+   "nome": "log sigma^2 dos pontos sorteados",
+   "valor": "uniforme em [-14, 0]",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2368",
+   "origem_codigo": "legado/parte1/sim_cap1.py:169",
+   "confere": true
+  },
+  {
+   "nome": "logit(phi) dos pontos sorteados",
+   "valor": "uniforme em [-3,5; 4,5], phi de 0,029 a 0,989",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2368",
+   "origem_codigo": "legado/parte1/sim_cap1.py:170",
+   "confere": true
+  },
+  {
+   "nome": "N_ALEAT_CONST (pontos sorteados com tau constante)",
+   "valor": 4,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2369",
+   "origem_codigo": "legado/parte1/sim_cap1.py:183",
+   "confere": true
+  },
+  {
+   "nome": "REP_DIN",
+   "valor": 200,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2395",
+   "origem_codigo": "legado/parte1/sim_cap1.py:23",
+   "confere": true
+  },
+  {
+   "nome": "REP_CONST",
+   "valor": 2000,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2395",
+   "origem_codigo": "legado/parte1/sim_cap1.py:23",
+   "confere": true
+  },
+  {
+   "nome": "REP_EE_N",
+   "valor": 100,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2634",
+   "origem_codigo": "legado/parte1/sim_cap1.py:23",
+   "confere": true
+  },
+  {
+   "nome": "semente da repetição r",
+   "valor": "5000 + r",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2384",
+   "origem_codigo": "legado/parte1/sim_cap1.py:221",
+   "confere": true
+  },
+  {
+   "nome": "checagem: repetições por cenário",
+   "valor": 20,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2370",
+   "origem_codigo": "legado/parte1/sim_cap1.py:288",
+   "confere": true
+  },
+  {
+   "nome": "checagem: pontos sorteados na variante ampliada",
+   "valor": 48,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2371",
+   "origem_codigo": "legado/parte1/sim_cap1.py:250",
+   "confere": true
+  },
+  {
+   "nome": "primeiro dia com máxima verossimilhança no acompanhamento diário",
+   "valor": 7,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2378",
+   "origem_codigo": "legado/parte1/sim_cap1.py:160",
+   "confere": true
+  },
+  {
+   "nome": "z do intervalo de 95%",
+   "valor": 1.96,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2397",
+   "origem_codigo": "legado/parte1/tabelas_cap1.py:13",
+   "confere": true
+  },
+  {
+   "nome": "limiar do erro absoluto de tau_bar",
+   "valor": 0.1,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2401",
+   "origem_codigo": "legado/parte1/tabelas_cap1.py:61",
+   "confere": true
+  },
+  {
+   "nome": "processos em paralelo",
+   "valor": 2,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2392",
+   "origem_codigo": "legado/parte1/sim_cap1.py:278",
+   "confere": true
+  },
+  {
+   "nome": "semente dos pontos sorteados nas repetições",
+   "valor": "10000 + r",
+   "origem_texto": null,
+   "origem_codigo": "legado/parte1/sim_cap1.py:235",
+   "confere": null
+  },
+  {
+   "nome": "semente dos pontos sorteados no acompanhamento diário",
+   "valor": "30000 + d",
+   "origem_texto": null,
+   "origem_codigo": "legado/parte1/sim_cap1.py:207",
+   "confere": null
+  },
+  {
+   "nome": "LIM_LOGVAR (limites de log sigma^2 na checagem)",
+   "valor": [
+    -20.0,
+    3.0
+   ],
+   "origem_texto": null,
+   "origem_codigo": "legado/parte1/sim_cap1.py:26",
+   "confere": null
+  },
+  {
+   "nome": "piso do desvio-padrão ao converter para log sigma^2",
+   "valor": 1e-10,
+   "origem_texto": null,
+   "origem_codigo": "legado/parte1/sim_cap1.py:152",
+   "confere": null
+  },
+  {
+   "nome": "valor da função objetivo quando a verossimilhança não é finita",
+   "valor": 1000000000000.0,
+   "origem_texto": null,
+   "origem_codigo": "legado/parte1/sim_cap1.py:156",
+   "confere": null
+  },
+  {
+   "nome": "exemplo do filtro: SEMENTE",
+   "valor": 53,
+   "origem_texto": null,
+   "origem_codigo": "legado/parte1/exemplo_kalman.py:28",
+   "confere": null
+  },
+  {
+   "nome": "exemplo do filtro: períodos",
+   "valor": 6,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1812",
+   "origem_codigo": "legado/parte1/exemplo_kalman.py:29",
+   "confere": true
+  },
+  {
+   "nome": "exemplo do filtro: efeito",
+   "valor": 0.25,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1815",
+   "origem_codigo": "legado/parte1/exemplo_kalman.py:30",
+   "confere": true
+  },
+  {
+   "nome": "exemplo do filtro: nível inicial",
+   "valor": 10.0,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1819",
+   "origem_codigo": "legado/parte1/exemplo_kalman.py:31",
+   "confere": true
+  },
+  {
+   "nome": "exemplo do filtro: variância individual",
+   "valor": 2.25,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1809",
+   "origem_codigo": "legado/parte1/exemplo_kalman.py:32",
+   "confere": true
+  },
+  {
+   "nome": "exemplo do filtro: unidades por grupo",
+   "valor": 45,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1809",
+   "origem_codigo": "legado/parte1/exemplo_kalman.py:33",
+   "confere": true
+  },
+  {
+   "nome": "exemplo do filtro: variância do choque do nível",
+   "valor": 0.1,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1810",
+   "origem_codigo": "legado/parte1/exemplo_kalman.py:35",
+   "confere": true
+  },
+  {
+   "nome": "exemplo do filtro: kappa da conferência do ganho",
+   "valor": 10000.0,
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1833",
+   "origem_codigo": "legado/parte1/exemplo_kalman.py:291",
+   "confere": true
+  },
+  {
+   "nome": "exemplos 2.1.5 e 2.2.3: erros",
+   "valor": [
+    -0.8,
+    0.3,
+    -0.2,
+    0.7,
+    0.1,
+    -0.5,
+    0.6,
+    -0.2
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1333",
+   "origem_codigo": "legado/parte1/exemplos_numericos.py:7",
+   "confere": true
+  },
+  {
+   "nome": "exemplos 2.1.5 e 2.2.3: intercepto e efeito",
+   "valor": [
+    2,
+    0.25
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1316",
+   "origem_codigo": "legado/parte1/exemplos_numericos.py:23",
+   "confere": true
+  },
+  {
+   "nome": "exemplo 2.2.3: atribuição",
+   "valor": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1490",
+   "origem_codigo": "legado/parte1/exemplos_numericos.py:37",
+   "confere": true
+  },
+  {
+   "nome": "exemplo 2.2.3: tendência, seno, cosseno, período",
+   "valor": [
+    0.8,
+    0.9,
+    0.4,
+    12
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1473",
+   "origem_codigo": "legado/parte1/exemplos_numericos.py:40",
+   "confere": true
+  },
+  {
+   "nome": "motivador: unidades por grupo e desvio",
+   "valor": [
+    200,
+    1.5
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1124",
+   "origem_codigo": "legado/parte1/exemplos_numericos.py:13",
+   "confere": true
+  },
+  {
+   "nome": "motivador: efeito inicial excedente e persistência",
+   "valor": [
+    0.3,
+    0.8
+   ],
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:1136",
+   "origem_codigo": "legado/parte1/exemplos_numericos.py:16",
+   "confere": true
+  },
+  {
+   "nome": "Python",
+   "valor": "3.13",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2389",
+   "origem_codigo": "legado/parte1/README.md:11",
+   "confere": true
+  },
+  {
+   "nome": "NumPy",
+   "valor": "2.5 (2.5.3 em requirements.txt)",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2389",
+   "origem_codigo": "legado/parte1/requirements.txt:1",
+   "confere": true
+  },
+  {
+   "nome": "SciPy",
+   "valor": "1.18 (1.18.1)",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2389",
+   "origem_codigo": "legado/parte1/requirements.txt:2",
+   "confere": true
+  },
+  {
+   "nome": "Matplotlib",
+   "valor": "3.11 (3.11.2)",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2390",
+   "origem_codigo": "legado/parte1/requirements.txt:4",
+   "confere": true
+  },
+  {
+   "nome": "pandas",
+   "valor": "3.0.5",
+   "origem_texto": null,
+   "origem_codigo": "legado/parte1/requirements.txt:3",
+   "confere": null
+  },
+  {
+   "nome": "compilador do filtro",
+   "valor": "GCC 13.3; gcc -O3 -march=native",
+   "origem_texto": "contexto/dissertacao_AnaOvidio.txt:2390",
+   "origem_codigo": "legado/parte1/sim_cap1.py:9",
+   "confere": true
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L1-M-001",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:2631",
+   "pergunta": "Qual critério definiu 'phi estimado no limite inferior do intervalo de busca' (9% dos ajustes; 21% em DC e 24,5% em EC, também em contexto:2260)? Com monte_carlo_cap1.csv, phi exatamente no limite (0,01799) ocorre em 17,0% (DC), 13,5% (EC) e 5,75% do total; os números do texto saem com phi < 0,0185 (DC 21,0%, EC 24,5%, total 8,6%). Nenhum programa antigo faz essa conta. O código novo usa phi < 0,0185 até a resposta."
+  },
+  {
+   "id": "L1-M-002",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:2391",
+   "pergunta": "M3 e o espaço de estados com tau constante não se reproduzem bit a bit fora da máquina original (legado/parte1/README.md:42). Nesta máquina (Apple M3, clang), três repetições refeitas com o código antigo deram os estimadores lineares, M1, M2 e M2c iguais ao CSV a menos de 2e-12, e M3 com diferença de até 7,7e-4 em tau30, 1,7e-3 em tau_bar e, em DC, phi diferente (verossimilhança plana). Qual é a regra de aceitação da migração para M3: (a) as tabelas oficiais saem dos CSV guardados em legado/parte1 (reprodução exata) e a simulação refeita é conferida por tolerância, com os limites que o README relata (REQM igual na terceira casa, cobertura até 1,5 ponto), ou (b) outra? O código novo adota (a) até a resposta."
+  },
+  {
+   "id": "L1-M-003",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:2390",
+   "pergunta": "O texto cita os programas sim_cap1.py, kf.c e figuras_cap1.py pelo nome, e não cita exemplo_kalman.py, exemplos_numericos.py nem tabelas_cap1.py. No repositório novo os nomes mudam (o capítulo agora é o 2). Que caminhos o texto deve citar, nesta frase e na nota de fonte de cada figura? O fluxo entrega o mapa figura/tabela -> comando e módulo em docs/mapa_figuras.md; o texto é atualizado pela autora."
+  },
+  {
+   "id": "L1-M-004",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:6052",
+   "pergunta": "O título do Apêndice A é 'Demonstrações e contas do Capítulo 1' (também nos cabeçalhos de página, contexto:6093 e 6168), mas a frase seguinte (contexto:6053) e as referências internas dizem Capítulo 2. É resto da numeração antiga?"
+  },
+  {
+   "id": "L1-M-005",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:2390",
+   "pergunta": "O texto afirma que o filtro de Kalman da simulação foi implementado em C (GCC 13.3). O repositório novo deve manter o núcleo em C (exige compilador; README.md:9 restringe a Linux e macOS) ou usar o filtro em NumPy do pacote, com a mesma conta (forma de Joseph, kappa, descarte)? A segunda opção torna a frase do texto desatualizada e pode mudar o ponto em que o otimizador de M3 para. Proposta: manter kf.c como referência de regressão e testar a versão em NumPy contra ele a 1e-10 nos estados filtrados e na verossimilhança; a autora decide qual das duas a simulação usa."
+  },
+  {
+   "id": "L1-M-006",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:1168",
+   "pergunta": "As Figuras 2.1 (fluxograma em TikZ) e A.1 (esquema da projeção, cujo código não foi localizado, README.md:33) devem ser redesenhadas em Python, como foi pedido para os fluxogramas da Parte 3? Por padrão ficam sem cálculo e o repositório não as recria."
+  },
+  {
+   "id": "L1-M-007",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:2389",
+   "pergunta": "O texto informa Python 3.13, GCC 13.3 e cerca de 63 minutos em dois núcleos. O ambiente do repositório é Python 3.12.16, NumPy 2.5.5, compilador clang, sem pandas (fluxo/ambiente.json). A tabela de máquina e tempo sairá do manifesto desta máquina. O texto mantém os números da execução original ou passa a citar os do manifesto? E pandas entra como dependência, ou a leitura dos CSV é feita sem ele?"
+  },
+  {
+   "id": "L1-M-008",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:1883",
+   "pergunta": "As figuras antigas da Parte 1 usam uma paleta própria (exemplo_kalman.py:45-52 e figuras_cap1.py:15-21), diferente da paleta única registrada em kb/50_requisitos_repositorio.md (#5B48A8, #E0782A, #555555, #BDBDBD). A legenda da Figura 2.2 fala em linha roxa e linha laranja, o que vale nas duas. As figuras novas mantêm as cores antigas (iguais às que estão no texto) ou adotam a paleta única?"
+  }
+ ]
+}

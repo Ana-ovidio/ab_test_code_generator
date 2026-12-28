@@ -1,0 +1,169 @@
+# Valores de planejamento e perfis de execução da Parte 1 (Capítulo 2 e Apêndice A: testes A/B sem interferência).
+#
+# Ao lado de cada valor: a linha do texto (ctx:N = contexto/dissertacao_AnaOvidio.txt:N) e a do código antigo
+# (sim, kf, ek, en, fig, tab = legado/parte1/sim_cap1.py, kf.c, exemplo_kalman.py, exemplos_numericos.py,
+# figuras_cap1.py, tabelas_cap1.py; lm = legado/parte1/README.md). "só código" marca o que o texto não informa e vem do código antigo;
+# "escolha" marca o que não está nem no texto nem no código antigo (docs/escolhas_de_implementacao.md).
+
+[exemplo_motivador]
+unidades_por_grupo = 200                 # ctx:1124; en:13
+desvio_erro = 1.5                        # ctx:1121, ctx:1125; en:13
+perfil_semanal = [-1.0, -1.2, -0.9, -0.4, 0.7, 1.7, 1.1]   # segunda a domingo; ctx:2321 (ctx:1130 usa sábado e terça); en:14
+inclinacao_diaria = 0.03                 # ctx:1130; en:15
+n_dias = 30                              # ctx:1120; en:15-16
+efeito_longo_prazo = 0.25                # ctx:1122, ctx:1136; en:16
+excedente_inicial = 0.30                 # efeito começa em 0,55 = 0,25 + 0,30; ctx:1136; en:16
+persistencia = 0.8                       # a parcela excedente se reduz em 20% a cada dia; ctx:1136; en:16
+dias_da_primeira_semana = 7              # ctx:1137; en:17
+
+[exemplos_lineares]
+erros = [-0.80, 0.30, -0.20, 0.70, 0.10, -0.50, 0.60, -0.20]   # ctx:1333-1340, ctx:1494-1501; en:7
+intercepto = 2.0                         # ctx:1316 (inventário); en:23, en:40
+efeito = 0.25                            # ctx:1346; en:8
+atribuicao_2_1_5 = [0, 0, 0, 0, 1, 1, 1, 1]   # ctx:1333-1340; en:22
+variancia_do_erro = 1.0                  # sigma^2 = 1 do mecanismo gerador; ctx:1353, ctx:1519; en:31, en:52
+atribuicao_2_2_3 = [0, 1, 1, 0, 0, 1, 1, 0]   # ctx:1490; en:37
+coeficiente_tendencia = 0.8              # ctx:1473 (inventário); en:40
+coeficiente_seno = 0.9                   # ctx:1473 (inventário); en:40
+coeficiente_cosseno = 0.4                # ctx:1473 (inventário); en:40
+periodo_do_ciclo = 12                    # par seno-cosseno de período 12; ctx:1484; en:39
+casas_do_arredondamento = 2              # y arredondado a duas casas antes da projeção (a tabela de ctx:1494-1501
+                                         # imprime duas casas); só código: en:40
+
+[exemplo_filtro]
+semente = 53                             # só código: ek:28 (o texto não informa a semente)
+n_periodos = 6                           # ctx:1812; ek:29
+efeito = 0.25                            # ctx:1815; ek:30
+nivel_inicial = 10.0                     # ctx:1819; ek:31
+variancia_erro = 2.25                    # sigma_eps = 1,5; ctx:1809; ek:32
+unidades_por_grupo = 45                  # ctx:1809; ek:33
+variancia_choque_nivel = 0.10            # ctx:1810; ek:35
+casas_do_arredondamento = 2              # médias e nível arredondados a duas casas (Tabela 2.2, ctx:1819-1824);
+                                         # só código: ek:62-64
+variancia_inicial_da_conferencia = 1e4   # ganho do período 1 com kappa = 1e4; ctx:1833; ek:291
+quantil_do_intervalo = 1.96              # intervalo de 95% do último período; ctx:1887; ek:319
+# Duas demonstrações que o texto só comenta em palavras (ctx:1900-1904); valores só do código antigo.
+semente_dos_tamanhos = 7                 # tamanhos de grupo variando; só código: ek:322
+media_dos_tamanhos = 45                  # Poisson(45); só código: ek:323
+tamanho_minimo = 10                      # só código: ek:323
+periodos_anteriores = 2                  # dois períodos anteriores ao teste; só código: ek:333-334
+variancia_inicial_com_periodos_anteriores = 1e8   # só código: ek:334
+deslocamentos_do_tratamento_antes = [0.03, -0.02] # só código: ek:333
+incremento_da_semente_dos_periodos_anteriores = 1 # semente 53 + 1; só código: ek:332
+# Regime estacionário (PRG1-08; ctx:1892-1896): o texto dá os limites 0,021 e 0,83, não como foram obtidos.
+tolerancia_do_regime_estacionario = 1e-12    # escolha (inventário, PRG1-08, item 8): itera até a variação de P
+                                             # ficar abaixo deste valor
+maximo_de_periodos_do_regime = 1000000       # escolha: teto de iterações; erro se não convergir. P_mumu converge como
+                                             # 1/t (a variação por período cai como 0,025/t^2): a tolerância acima é
+                                             # atingida perto de 158 mil períodos
+
+[gerador]
+n_dias = 30                              # T = 30; ctx:2316; sim:17
+media_de_unidades = 400                  # Poisson de média 400; ctx:2317; sim:17
+fator_de_sexta_a_domingo = 1.3           # ctx:2317; sim:58
+dias_da_semana_com_fator = [5, 6, 7]     # sexta, sábado e domingo, com 1 = segunda-feira (ctx:2317, ctx:2322); o
+                                         # código antigo testa gamma > 0 (sim:58), que neste perfil dá os mesmos dias
+probabilidade_de_tratamento = 0.5        # ctx:2318; sim:59
+desvio_erro = 1.5                        # sigma_eps; ctx:2320; sim:17
+perfil_semanal = [-1.0, -1.2, -0.9, -0.4, 0.7, 1.7, 1.1]   # segunda a domingo, soma nula; ctx:2321; sim:19
+nivel_inicial = 10.0                     # ctx:2323, ctx:2325; sim:18
+inclinacao_inicial = 0.03                # ctx:2323, ctx:2325; sim:18
+desvio_choque_nivel = 0.30               # sigma_eta; ctx:2325; sim:18
+desvio_choque_inclinacao = 0.01          # sigma_zeta; ctx:2325; sim:18
+efeito_longo_prazo = 0.25                # tau_bar; ctx:2326; sim:17
+novidade_desvio_inicial = 0.30           # d_1; ctx:2328; sim:37
+novidade_persistencia = 0.8              # phi; ctx:2328; sim:39
+novidade_desvio_choque = 0.02            # sigma_xi; ctx:2328; sim:39
+queda_amplitude = 0.30                   # ctx:2330; sim:36
+queda_duracao = 14                       # dias; ctx:2330; sim:36
+
+[estimacao]
+periodo_sazonal = 7                      # s = 7; ctx:2321; sim:17
+grade_phi_inicio = 0.02                  # grade {0,02; 0,04; ...; 0,98}; ctx:2356; sim:20
+grade_phi_fim = 0.98                     # ctx:2356; sim:20
+grade_phi_passo = 0.02                   # ctx:2356; sim:20
+
+[filtro]
+nucleo = "c"                             # "c": kf.c compilado, como afirma o texto (ctx:2390) e faz sim:8-15;
+                                         # "numpy": a mesma conta em NumPy (cerca de dez vezes mais lenta). A
+                                         # autora ainda não decidiu (lacuna L1-M-005); vale o texto.
+compilador = "gcc"                       # ctx:2390 (GCC 13.3); sim:9
+opcoes_de_compilacao = ["-O3", "-march=native", "-shared", "-fPIC"]   # só código: sim:9
+bibliotecas = ["-lm"]                    # só código: sim:10
+variancia_inicial = 1e4                  # kappa; ctx:2363; sim:21
+periodos_fora_da_verossimilhanca = 5     # ctx:2363; sim:21
+periodos_fora_na_sensibilidade = 8       # ctx:2405; sim:297
+
+[otimizacao]
+variancias_iniciais = [0.02, 1e-4, 1e-3, 1e-3]   # sigma2 de eta, zeta, omega e xi; ctx:2362; sim:25
+phi_inicial = 0.7                        # ctx:2362; sim:25
+complemento_do_phi_inicial = 0.3         # 1 - phi escrito como em sim:25, log(0.7 / 0.3): em ponto flutuante,
+                                         # 1 - 0.7 = 0,30000000000000004 mudaria o último bit do ponto de partida
+limite_inferior_do_desvio = 0.0          # ctx:2361; sim:26
+log_do_limite_superior_do_desvio = 1.5   # exp(1,5) = 4,48; ctx:2361; sim:26
+limites_logit_phi = [-4.0, 5.0]          # phi em [0,018; 0,993]; ctx:2362; sim:26
+phis_iniciais_fixos = [0.3, 0.6, 0.85, 0.95]     # quatro variantes do ponto inicial em M3; ctx:2367; sim:192
+pontos_sorteados_m3 = 16                 # ctx:2367-2368; sim:22
+pontos_sorteados_tau_constante = 4       # ctx:2369; sim:183
+faixa_do_log_variancia_sorteado = [-14.0, 0.0]   # log sigma^2 uniforme; ctx:2368; sim:169
+faixa_do_logit_sorteado = [-3.5, 4.5]    # phi entre 0,03 e 0,99, uniforme na escala logística; ctx:2368; sim:170
+teto_da_funcao_objetivo = 1e12           # valor da função objetivo quando a verossimilhança não é finita;
+                                         # só código: sim:156
+# Checagem da otimização (ctx:2369-2373).
+pontos_sorteados_da_checagem = 48        # ctx:2371; sim:250
+limites_log_variancia_da_checagem = [-20.0, 3.0] # busca em log sigma^2; só código: sim:26
+piso_do_desvio_na_escala_log = 1e-10     # desvio mínimo ao converter para log sigma^2; só código: sim:152
+
+[estudo]
+semente_base = 5000                      # a repetição r usa a semente 5000 + r; ctx:2384; sim:221
+semente_dos_pontos_sorteados = 10000     # 10000 + r nas repetições e na checagem; só código: sim:226, sim:235, sim:251
+semente_dos_pontos_sorteados_no_diario = 30000   # 30000 + d no acompanhamento diário; só código: sim:207, sim:210
+tarefas_por_lote = 4                     # não altera resultados; sim:284
+tarefas_entre_gravacoes = 96             # escolha: a etapa grava o resultado parcial a cada 96 tarefas concluídas
+                                         # (execução retomável); não altera resultados
+
+[medidas]
+quantil_do_intervalo = 1.96              # cobertura do intervalo de 95%; ctx:2397; tab:13
+limiar_do_erro_de_longo_prazo = 0.10     # proporção de erros acima de 0,10; ctx:2401; tab:61
+efeito_longo_prazo = 0.25                # tau_bar, alvo da Tabela 2.8; ctx:2349; tab:13
+
+[numeros_do_texto]
+# PRG1-08, inferido do texto. As definições são escolhas registradas no inventário (nao_determinado_pelo_texto)
+# e em docs/escolhas_de_implementacao.md; aqui ficam os limiares que o texto cita ou que as escolhas usam.
+limiar_phi_no_limite_inferior = 0.0185   # escolha (lacuna L1-M-001; ctx:2631): phi_M3 < 0,0185
+limiar_da_mudanca_de_tau = 0.005         # "mudou mais de 0,005"; ctx:2372
+limiar_da_queda_da_verossimilhanca = 0.1 # "mais de 0,1 abaixo"; ctx:2373
+persistencia_da_meia_vida = 0.8          # ctx:2005, ctx:2329
+primeiro_dia_da_razao_de_variancias = 8  # "a partir do oitavo dia"; ctx:2413
+cobertura_nominal = 0.95                 # ctx:2403
+
+[comparacao]
+# Regra de aceitação da simulação refeita contra os CSV guardados em legado/parte1 (lacuna L1-M-002; vale a
+# proposta (a) do inventário até a resposta da autora).
+tolerancia_sem_otimizacao = 1e-9         # escolha (especificação, Seção 5): colunas dos estimadores sem otimização
+casas_da_reqm = 3                        # "as REQM de M3 não mudaram na terceira casa decimal"; lm:51
+tolerancia_da_cobertura = 1.5            # "as coberturas mudaram no máximo 1,5 ponto percentual"; lm:51
+
+[fontes]
+pasta_dos_resultados_guardados = "legado/parte1"   # CSV do código antigo (ctx:2391); relativa à raiz do repositório
+
+# Perfis de execução. "completo": repetições do capítulo (ctx:2395). "rapido": poucas repetições, só para testar
+# o encadeamento; os números não são os da dissertação (escolha do construtor).
+# fonte_dos_resultados: de onde as etapas figuras, tabelas e numeros leem os CSV quando a linha de comando não
+# traz --fonte. "guardados": os de legado/parte1 (tabelas oficiais, lacuna L1-M-002); "simulacao": os gravados
+# pela etapa simulacao na pasta de resultados.
+[perfis.completo]
+repeticoes_dinamicas = 200               # ctx:2395; sim:23
+repeticoes_constantes = 2000             # modelos com tau constante nos cenários C; ctx:2395; sim:23
+repeticoes_ee_novidade = 100             # espaço de estados com tau constante em DN e EN; ctx:2634; sim:23
+repeticoes_da_checagem = 20              # por cenário; ctx:2370; sim:288
+repeticoes_da_sensibilidade = 200        # ctx:2405; sim:299
+fonte_dos_resultados = "guardados"       # escolha (E1-G-06); proposta (a) da lacuna L1-M-002
+
+[perfis.rapido]
+repeticoes_dinamicas = 2                 # escolha (E1-G-02): o texto só dá as repetições do estudo completo (ctx:2395)
+repeticoes_constantes = 4                # escolha (E1-G-02)
+repeticoes_ee_novidade = 2               # escolha (E1-G-02)
+repeticoes_da_checagem = 1               # escolha (E1-G-02)
+repeticoes_da_sensibilidade = 2          # escolha (E1-G-02)
+fonte_dos_resultados = "simulacao"       # escolha (E1-G-06): não há resultados guardados com estas repetições

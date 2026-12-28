@@ -1,0 +1,501 @@
+{
+ "agente": "construtor",
+ "parte": "parte1",
+ "rodada": 1,
+ "veredito": "aprovado",
+ "resumo": "Rodada 1 da Parte 1: construídos os oito programas do inventário. PRG1-01 a PRG1-07 foram migrados de legado/parte1 sem mudança de algoritmo, parametrização, ordem dos sorteios e sementes; os testes de regressão comparam cada função com a antiga e dão igualdade bit a bit, inclusive nas linhas completas de repeticao, checagem, sensibilidade e acompanhamento diário (com M3) quando as duas versões rodam nesta máquina. PRG1-08 (inferido do texto) calcula 58 números do texto corrido; com os CSV guardados todos coincidem no arredondamento impresso. As Tabelas 2.6 a 2.8 geradas dos CSV guardados são idênticas aos arquivos de legado/parte1/tabelas; as Tabelas 2.2 e 2.3 e os exemplos reproduzem as células do texto. python -m pytest -q, rodado ao fim com todo o código e a documentação desta rodada: 487 testes passaram (Partes 1 e 3), em cerca de 4 minutos. Perfil rápido (python -m abssm parte1 tudo --perfil rapido): concluído em cerca de 64 s, sem divergência nas colunas sem otimização. O que NÃO foi feito: a simulação completa não foi rodada (regra 12), portanto a regra de aceitação da simulação refeita contra os guardados (etapa comparacao no perfil completo) ainda não foi exercida com as repetições do capítulo; as figuras e tabelas oficiais saem dos CSV guardados. As lacunas L1-M-001 a L1-M-008 seguem sem resposta da autora e foram tratadas pelas propostas do inventário. Achado: a tolerância de 1e-10 proposta em L1-M-005 entre o filtro em NumPy e o kf.c não é atingível (o próprio kf.c com outras opções de compilação muda a log-verossimilhança em 1,7e-8); o teste usa 1e-6, 1e-8 e 1e-10 (E1-03-02). docs/mapa_figuras.md e docs/escolhas_de_implementacao.md ainda citam, nas seções da Parte 3, o arquivo de contexto .md e a numeração antiga dos capítulos; não foram alterados nesta rodada.",
+ "alteracoes": [
+  {
+   "arquivo": "docs/escolhas_de_implementacao.md",
+   "tipo": "alterado",
+   "motivo": "seções da Parte 1 (E1-G-01 a E1-G-12, E1-02, E1-03, E1-04, E1-08)"
+  },
+  {
+   "arquivo": "docs/execucao.md",
+   "tipo": "alterado",
+   "motivo": "regerado por python -m abssm execucao, com as etapas da Parte 1 (completo a partir dos guardados; rápido com simulação)"
+  },
+  {
+   "arquivo": "docs/mapa_figuras.md",
+   "tipo": "alterado",
+   "motivo": "seção da Parte 1: Figuras 2.2 a 2.9, Tabelas 2.2, 2.3, 2.6 a 2.8, arquivos da simulação e números do texto"
+  },
+  {
+   "arquivo": "pyproject.toml",
+   "tipo": "alterado",
+   "motivo": "package-data para src/abssm/parte1/kf.c e comentário sobre a importação dos programas de legado/parte1 nos testes"
+  },
+  {
+   "arquivo": "src/abssm/cli.py",
+   "tipo": "alterado",
+   "motivo": "subcomando parte1 (etapas, tudo, fluxograma); os caminhos da Parte 3 não mudaram"
+  },
+  {
+   "arquivo": "tests/conftest.py",
+   "tipo": "alterado",
+   "motivo": "fixtures da Parte 1 (parâmetros, programas antigos importados sem alterar legado/, núcleo em C, execuções da CLI)"
+  },
+  {
+   "arquivo": "configs/parte1.toml",
+   "tipo": "criado",
+   "motivo": "valores de planejamento e perfis da Parte 1, com a linha do texto e do código antigo ao lado de cada valor"
+  },
+  {
+   "arquivo": "docs/fluxogramas/parte1.md",
+   "tipo": "criado",
+   "motivo": "fluxograma dos programas da Parte 1, gerado por python -m abssm parte1 fluxograma"
+  },
+  {
+   "arquivo": "docs/numeros_do_texto_parte1.md",
+   "tipo": "criado",
+   "motivo": "tabela dos 58 números do texto corrido (PRG1-08), gerada pela etapa numeros no perfil completo"
+  },
+  {
+   "arquivo": "figuras/fig_2_2_kalman_exemplo_series.pdf",
+   "tipo": "criado",
+   "motivo": "figura do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "figuras/fig_2_3_kalman_exemplo_tau_variancias.pdf",
+   "tipo": "criado",
+   "motivo": "figura do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "figuras/fig_2_4_sim_constantes_efeito.pdf",
+   "tipo": "criado",
+   "motivo": "figura do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "figuras/fig_2_5_sim_constantes_variancia.pdf",
+   "tipo": "criado",
+   "motivo": "figura do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "figuras/fig_2_6_sim_det_efeito.pdf",
+   "tipo": "criado",
+   "motivo": "figura do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "figuras/fig_2_7_sim_est_efeito.pdf",
+   "tipo": "criado",
+   "motivo": "figura do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "figuras/fig_2_8_sim_det_variancia.pdf",
+   "tipo": "criado",
+   "motivo": "figura do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "figuras/fig_2_9_sim_est_variancia.pdf",
+   "tipo": "criado",
+   "motivo": "figura do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "src/abssm/figuras/parte1.py",
+   "tipo": "criado",
+   "motivo": "PRG1-02 e PRG1-05: Figuras 2.2 a 2.9, migradas de exemplo_kalman.py e figuras_cap1.py"
+  },
+  {
+   "arquivo": "src/abssm/infra/retomada.py",
+   "tipo": "criado",
+   "motivo": "resultado parcial e retomada da simulação da Parte 1 (E1-G-08)"
+  },
+  {
+   "arquivo": "src/abssm/infra/tabular.py",
+   "tipo": "criado",
+   "motivo": "leitura e gravação de CSV sem pandas (E1-G-04)"
+  },
+  {
+   "arquivo": "src/abssm/parte1/__init__.py",
+   "tipo": "criado",
+   "motivo": "pacote da Parte 1"
+  },
+  {
+   "arquivo": "src/abssm/parte1/comparacao.py",
+   "tipo": "criado",
+   "motivo": "comparação da simulação refeita com os resultados guardados (regra da lacuna L1-M-002)"
+  },
+  {
+   "arquivo": "src/abssm/parte1/espaco_estados.py",
+   "tipo": "criado",
+   "motivo": "PRG1-04: matrizes do sistema, máxima verossimilhança com vários pontos de partida, M3 e espaço de estados com tau constante"
+  },
+  {
+   "arquivo": "src/abssm/parte1/estimadores.py",
+   "tipo": "criado",
+   "motivo": "PRG1-04: linear simples, determinístico, M1, M2 e M2c"
+  },
+  {
+   "arquivo": "src/abssm/parte1/estudo.py",
+   "tipo": "criado",
+   "motivo": "PRG1-04: tarefas do estudo (acompanhamento diário, repetições, checagem, sensibilidade)"
+  },
+  {
+   "arquivo": "src/abssm/parte1/etapas.py",
+   "tipo": "criado",
+   "motivo": "PRG1-07: etapas, manifestos, perfis e fluxograma"
+  },
+  {
+   "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+   "tipo": "criado",
+   "motivo": "PRG1-02: exemplo do filtro (Tabelas 2.2 e 2.3, Apêndice A.5) e regime estacionário (PRG1-08)"
+  },
+  {
+   "arquivo": "src/abssm/parte1/exemplos.py",
+   "tipo": "criado",
+   "motivo": "PRG1-01: exemplo motivador e exemplos das Seções 2.1.5 e 2.2.3"
+  },
+  {
+   "arquivo": "src/abssm/parte1/filtro.py",
+   "tipo": "criado",
+   "motivo": "PRG1-03: filtro de duas séries (núcleo em C compilado fora do repositório e alternativa em NumPy)"
+  },
+  {
+   "arquivo": "src/abssm/parte1/gerador.py",
+   "tipo": "criado",
+   "motivo": "PRG1-04: gerador dos seis cenários, com a ordem dos sorteios do código antigo"
+  },
+  {
+   "arquivo": "src/abssm/parte1/kf.c",
+   "tipo": "criado",
+   "motivo": "PRG1-03: cópia byte a byte de legado/parte1/kf.c"
+  },
+  {
+   "arquivo": "src/abssm/parte1/numeros.py",
+   "tipo": "criado",
+   "motivo": "PRG1-08: 58 números do texto corrido, inferido do texto"
+  },
+  {
+   "arquivo": "src/abssm/parte1/parametros.py",
+   "tipo": "criado",
+   "motivo": "leitura e validação de configs/parte1.toml"
+  },
+  {
+   "arquivo": "src/abssm/parte1/tabelas.py",
+   "tipo": "criado",
+   "motivo": "PRG1-06: medidas e corpo das Tabelas 2.6 a 2.8; Tabelas 2.2 e 2.3"
+  },
+  {
+   "arquivo": "tabelas/tab_2_2_exemplo_filtro_dados.tex",
+   "tipo": "criado",
+   "motivo": "tabela do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "tabelas/tab_2_3_exemplo_filtro.tex",
+   "tipo": "criado",
+   "motivo": "tabela do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "tabelas/tab_2_6_mc_constante.tex",
+   "tipo": "criado",
+   "motivo": "tabela do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "tabelas/tab_2_7_mc_tau30.tex",
+   "tipo": "criado",
+   "motivo": "tabela do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "tabelas/tab_2_8_mc_taubar.tex",
+   "tipo": "criado",
+   "motivo": "tabela do texto gerada no perfil completo (resultados guardados)"
+  },
+  {
+   "arquivo": "tests/fumaca/test_cli_parte1.py",
+   "tipo": "criado",
+   "motivo": "fumaça da CLI: perfil rápido com simulação, perfil completo dos guardados, retomada"
+  },
+  {
+   "arquivo": "tests/regressao/test_parte1_exemplos.py",
+   "tipo": "criado",
+   "motivo": "regressão de PRG1-01 e PRG1-02 contra o código antigo"
+  },
+  {
+   "arquivo": "tests/regressao/test_parte1_simulacao.py",
+   "tipo": "criado",
+   "motivo": "regressão de PRG1-03 e PRG1-04 contra o código antigo e contra os CSV guardados"
+  },
+  {
+   "arquivo": "tests/unitarios/test_parte1_figuras_e_infra.py",
+   "tipo": "criado",
+   "motivo": "figuras, arredondamento, CSV, configuração e núcleo do filtro"
+  },
+  {
+   "arquivo": "tests/unitarios/test_parte1_identidades.py",
+   "tipo": "criado",
+   "motivo": "identidades e casos-limite (especificação, Seção 7, itens 11 a 21)"
+  },
+  {
+   "arquivo": "tests/unitarios/test_parte1_numeros_do_texto.py",
+   "tipo": "criado",
+   "motivo": "números determinísticos impressos no texto, Tabelas 2.2, 2.3, 2.6 a 2.8 e os 58 números de PRG1-08"
+  }
+ ],
+ "respostas": [],
+ "escolhas": [
+  {
+   "id": "E1-G-01",
+   "programa": "PRG1-07 (geral)",
+   "item": "formato e lugar dos valores de planejamento",
+   "escolha": "`configs/parte1.toml`, validado ao carregar (`src/abssm/parte1/parametros.py`); cada valor com a linha do texto e a do código antigo",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-02",
+   "programa": "PRG1-07 (geral)",
+   "item": "perfil `rapido`",
+   "escolha": "2 repetições das versões dinâmicas, 4 dos modelos com τ constante, 2 do espaço de estados com τ constante na novidade, 1 de checagem por cenário, 2 de sensibilidade; os 30 dias do acompanhamento diário não são reduzidos",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-03",
+   "programa": "PRG1-07 (geral)",
+   "item": "pastas e nomes de saída",
+   "escolha": "resultados em `<resultados>/parte1/`; figuras `fig_2_N_<nome antigo>.pdf`; tabelas `tab_2_N_<nome antigo>.tex`; CSV com os nomes antigos sem o sufixo `_cap1` (`monte_carlo.csv`, `estimativas_diarias.csv`, `checagem_inicios.csv`, `monte_carlo_descarte8.csv`); perfil rápido em `resultados/rapido/`",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-04",
+   "programa": "PRG1-07 (geral)",
+   "item": "CSV sem pandas",
+   "escolha": "leitura e gravação em `src/abssm/infra/tabular.py` (biblioteca padrão e NumPy); números gravados com `repr`, que volta sem perda; as medidas das tabelas reproduzem o tratamento de células vazias do pandas",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-05",
+   "programa": "PRG1-07 (geral)",
+   "item": "o filtro da Parte 1 não reutiliza `abssm.nucleo.kalman`",
+   "escolha": "módulo próprio, `src/abssm/parte1/filtro.py`",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-06",
+   "programa": "PRG1-07 (geral)",
+   "item": "fonte dos resultados das etapas `figuras`, `tabelas` e `numeros`",
+   "escolha": "opção `--fonte guardados|simulacao`; padrão por perfil em `configs/parte1.toml`: `guardados` (os quatro CSV de `legado/parte1`) no perfil completo e `simulacao` no rápido; `--fonte guardados` é recusado fora do perfil completo; `tudo` só refaz a simulação com `--simular` (ou quando a fonte é `simulacao`)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-07",
+   "programa": "PRG1-07 (geral)",
+   "item": "etapa `comparacao`",
+   "escolha": "compara a simulação refeita com os CSV guardados: colunas dos estimadores sem otimização a 1e-9 nas linhas comuns; no perfil completo, também REQM de cada célula das Tabelas 2.6 a 2.8 igual na terceira casa e coberturas a no máximo 1,5 ponto percentual; diferença fora da regra vai para o log como aviso e para `comparacao_com_guardados.json`",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-08",
+   "programa": "PRG1-07 (geral)",
+   "item": "retomada da simulação",
+   "escolha": "`simulacao.parcial.json`, gravado a cada 96 tarefas concluídas (`tarefas_entre_gravacoes`), com a assinatura da configuração; `--do-zero` ignora; lógica em `src/abssm/infra/retomada.py`, cópia pública das funções internas da Parte 3",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-09",
+   "programa": "PRG1-07 (geral)",
+   "item": "paralelismo",
+   "escolha": "`--processos N`; lotes de `tarefas_por_lote = 4`, como `chunksize=4` do código antigo (sim:281-289)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-10",
+   "programa": "PRG1-07 (geral)",
+   "item": "aparência das figuras",
+   "escolha": "cores, marcadores e tamanhos do código antigo (ek:45-52, fig:15-21); cada figura é desenhada dentro de um contexto próprio do Matplotlib, sem alterar a configuração global; só PDF (o código antigo grava também PNG)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-11",
+   "programa": "PRG1-07 (geral)",
+   "item": "textos dos títulos impressos pelos exemplos",
+   "escolha": "\"Exemplo da Seção 2.1.5\" e \"2.2.3\" no lugar de \"1.1\" e \"1.2\"",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-G-12",
+   "programa": "PRG1-07 (geral)",
+   "item": "medida indefinida nas tabelas",
+   "escolha": "célula `n/d` quando nenhuma repetição tem a estimativa",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-02-01",
+   "programa": "PRG1-02",
+   "item": "corpo em LaTeX das Tabelas 2.2 e 2.3",
+   "escolha": "arquivos `tab_2_2_exemplo_filtro_dados.tex` e `tab_2_3_exemplo_filtro.tex`, com as células no arredondamento do texto e vírgula decimal",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-02-02",
+   "programa": "PRG1-02",
+   "item": "conferência do período 2 em frações",
+   "escolha": "as médias são convertidas com `Fraction(...).limit_denominator(1000)`, como no código antigo (ek:237-238)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-02-03",
+   "programa": "PRG1-02",
+   "item": "variância inicial da demonstração com períodos anteriores",
+   "escolha": "1e8 (ek:334), em `configs/parte1.toml`",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-03-01",
+   "programa": "PRG1-03",
+   "item": "núcleo do filtro",
+   "escolha": "`nucleo = \"c\"` em `configs/parte1.toml`: `src/abssm/parte1/kf.c`, cópia byte a byte de `legado/parte1/kf.c`, compilada com o mesmo comando do código antigo (`gcc -O3 -march=native -shared -fPIC`, sim:7-10); alternativa `nucleo = \"numpy\"` (`filtra_duas_series`, a mesma recursão, sem compilador)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-03-02",
+   "programa": "PRG1-03",
+   "item": "tolerância entre os dois núcleos",
+   "escolha": "log-verossimilhança 1e-6, estado 1e-8, covariância 1e-10 (teste `test_filtro_em_numpy_faz_a_mesma_conta_de_kf_c`)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-03-03",
+   "programa": "PRG1-03",
+   "item": "onde fica a biblioteca compilada",
+   "escolha": "`$ABSSM_PASTA_DE_COMPILACAO` ou `<pasta temporária do sistema>/abssm_compilado/kf_<soma de verificação da fonte e do comando>.so`; gravação atômica; erro claro, que cita `nucleo = \"numpy\"`, se o compilador faltar",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-03-04",
+   "programa": "PRG1-03",
+   "item": "períodos fora da verossimilhança e variância inicial",
+   "escolha": "`periodos_fora_da_verossimilhanca = 5`, `periodos_fora_na_sensibilidade = 8`, `variancia_inicial = 1e4`, em `configs/parte1.toml`, passados como argumento em vez da variável global `DESCARTE`",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-04-01",
+   "programa": "PRG1-04",
+   "item": "dias com mais unidades",
+   "escolha": "`dias_da_semana_com_fator = [5, 6, 7]` (sexta a domingo, ctx:2322) no lugar da regra do código antigo \"fator quando o efeito sazonal do dia é positivo\" (sim:58)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-04-02",
+   "programa": "PRG1-04",
+   "item": "ponto inicial de φ",
+   "escolha": "`phi_inicial = 0.7` e `complemento_do_phi_inicial = 0.3`; o logit é calculado como `log(0.7 / 0.3)`",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-04-03",
+   "programa": "PRG1-04",
+   "item": "constantes da busca que só o código fixa",
+   "escolha": "teto da função objetivo 1e12 quando a verossimilhança não é finita (sim:156) e piso 1e-10 do desvio ao converter para a escala log σ² na checagem (sim:152), em `[otimizacao]`",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-04-04",
+   "programa": "PRG1-04",
+   "item": "resumo impresso",
+   "escolha": "`resumo_da_simulacao.txt`, com as linhas que o programa antigo imprime ao fim (sim:256-272, sim:290-302)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-01",
+   "programa": "PRG1-08",
+   "item": "φ \"no limite inferior do intervalo de busca\"",
+   "escolha": "`phi_M3 < 0,0185`, nas repetições 0 a 199 de cada cenário (`limiar_phi_no_limite_inferior`)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-02",
+   "programa": "PRG1-08",
+   "item": "viés das versões dinâmicas e médias dos modelos com τ constante",
+   "escolha": "viés = média de (estimativa − τ do dia 30) nas repetições 0 a 199; médias dos modelos com τ constante nas 2000 repetições",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-03",
+   "programa": "PRG1-08",
+   "item": "\"cerca de 35% acima\"",
+   "escolha": "REQM de M3 dividida pela do espaço de estados com τ constante, ambas nas repetições 0 a 199, em DC e EC",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-04",
+   "programa": "PRG1-08",
+   "item": "grupos e medidas da discussão do longo prazo",
+   "escolha": "grupo = repetições 0 a 199 com erro absoluto de τ̄ de M3 acima de 0,10; medianas de φ e do desvio-padrão informado dentro e fora do grupo; cobertura com 1,96",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-05",
+   "programa": "PRG1-08",
+   "item": "resumos da checagem da otimização",
+   "escolha": "maior `ll_dp48 − ll_dp16`; ajustes com diferença absoluta de τ acima de 0,005; proporção com `ll_dp16 − ll_log16 > 0,1`; sobre as 120 linhas",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-06",
+   "programa": "PRG1-08",
+   "item": "resumo da sensibilidade",
+   "escolha": "maior diferença absoluta, entre os seis cenários, da REQM e das coberturas de M3 entre 5 e 8 períodos fora",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-07",
+   "programa": "PRG1-08",
+   "item": "valores das figuras citados",
+   "escolha": "lidos do acompanhamento diário (dias e cenários citados em cada frase)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-08",
+   "programa": "PRG1-08",
+   "item": "regime estacionário do exemplo",
+   "escolha": "iterar predição (2.26) e correção (2.27) do modelo (2.30) até a variação de P ficar abaixo de 1e-12; teto de 1 000 000 de períodos, com erro se não convergir",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-09",
+   "programa": "PRG1-08",
+   "item": "erros-padrão de Monte Carlo",
+   "escolha": "raiz(p(1 − p)/200) no menor e no maior valor entre as coberturas das Tabelas 2.7 e 2.8; raiz(0,95 × 0,05/2000); raiz(2/(R − 1)) para a razão de variâncias",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-10",
+   "programa": "PRG1-08",
+   "item": "nome e formato da saída",
+   "escolha": "`<resultados>/parte1/numeros_do_texto.json` e `.md`; com `--docs`, também `docs/numeros_do_texto_parte1.md` (gravado só no perfil completo)",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-11",
+   "programa": "PRG1-08",
+   "item": "regras de conferência",
+   "escolha": "`igual`: o valor, arredondado meio para cima às casas impressas, é o impresso; `no_maximo`: o texto diz \"no máximo\" e o valor arredondado não passa do impresso; `faixa_contem`: o texto diz \"cerca de\" para uma grandeza que varia entre cenários ou dias, e o impresso fica entre o menor e o maior valor calculados",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-12",
+   "programa": "PRG1-08",
+   "item": "números do perfil rápido",
+   "escolha": "registrados com `confere` vazio (não comparados), salvo os que não dependem da simulação",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  },
+  {
+   "id": "E1-08-13",
+   "programa": "PRG1-08",
+   "item": "\"19% acima\" e erro-padrão \"5 pontos\" do cenário EN",
+   "escolha": "(média da estimativa − τ̄)/τ̄ e raiz(p(1 − p)/100) com a cobertura p calculada",
+   "registrada_em": "docs/escolhas_de_implementacao.md"
+  }
+ ],
+ "lacunas": [
+  {
+   "id": "L1-C-001",
+   "pergunta": "A lacuna L1-M-005 propõe tolerância de 1e-10 entre o filtro em NumPy e o kf.c. Medido nesta máquina, o próprio kf.c compilado com outras opções muda a log-verossimilhança em 1,7e-8 e o estado em 1,7e-10, e o filtro em NumPy difere do kf.c em cerca de 1e-8, 2e-10 e 1e-13 (log-verossimilhança, estado, covariância). Se a autora optar pelo filtro em NumPy, aceita as tolerâncias 1e-6, 1e-8 e 1e-10 e que as estimativas por máxima verossimilhança deixem de coincidir bit a bit com o código antigo?",
+   "onde": "fluxo/parte1/inventario.json:1581"
+  },
+  {
+   "id": "L1-C-002",
+   "pergunta": "Com --simular no perfil completo, as figuras, tabelas e números continuam saindo dos CSV guardados (proposta (a) de L1-M-002) e a simulação refeita só é comparada com eles. A autora confirma esse padrão, ou as saídas oficiais devem passar a vir da simulação refeita nesta máquina (--fonte simulacao)?",
+   "onde": "fluxo/parte1/inventario.json:1566"
+  }
+ ]
+}

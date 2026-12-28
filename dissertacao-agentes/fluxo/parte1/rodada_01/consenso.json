@@ -1,0 +1,152 @@
+{
+ "parte": "parte1",
+ "rodada": 1,
+ "consenso": false,
+ "estagnado": false,
+ "invalidos": {},
+ "motivos": [
+  "validador: veredito 'mudancas_necessarias'",
+  "matematico: veredito 'mudancas_necessarias'",
+  "revisor: veredito 'mudancas_necessarias'",
+  "pendência bloqueante aberta: P1-VAL-001 (validador)",
+  "pendência bloqueante aberta: P1-MAT-001 (matematico)",
+  "pendência melhoria aberta: P1-MAT-002 (matematico)",
+  "pendência bloqueante aberta: P1-REV-001 (revisor)",
+  "pendência bloqueante aberta: P1-REV-002 (revisor)",
+  "pendência bloqueante aberta: P1-REV-003 (revisor)",
+  "pendência bloqueante aberta: P1-REV-004 (revisor)",
+  "pendência bloqueante aberta: P1-REV-005 (revisor)",
+  "pendência melhoria aberta: P1-REV-006 (revisor)",
+  "pendência melhoria aberta: P1-REV-007 (revisor)",
+  "pendência melhoria aberta: P1-REV-008 (revisor)",
+  "pendência melhoria aberta: P1-REV-009 (revisor)",
+  "pendência melhoria aberta: P1-REV-010 (revisor)",
+  "validador: há verificação com resultado 'falhou'"
+ ],
+ "abertas": [
+  {
+   "id": "P1-VAL-001",
+   "severidade": "bloqueante",
+   "agente": "validador",
+   "descricao": "Quatro tolerâncias estão escritas no código da Parte 1 sem constar de configs/parte1.toml nem da lista de docs/escolhas_de_implementacao.md (roteiro, item 10): a folga de 1e-9 do arredondamento das tabelas e dos números; a tolerância de 1e-12 da validação de que o perfil semanal soma zero, cujo comentário diz estar em E1-G-08, mas E1-G-08 é a retomada da simulação (docs/escolhas_de_implementacao.md:123); o literal 1e-12 da validação de complemento_do_phi_inicial; e o fator 1e-6 da meia unidade usada nas regras de conferência de PRG1-08, que E1-08-11 (docs/escolhas_de_implementacao.md:174) descreve sem citar a folga. Nenhuma das quatro mudou resultado nas execuções desta rodada. Fora do critério, por não serem semente, tolerância nem valor inicial de busca, mas no mesmo grep: 0,25 repetido em src/abssm/figuras/parte1.py:206 (a configuração já tem efeito_longo_prazo) e 1e8 repetido em src/abssm/parte1/exemplo_filtro.py:19 (a configuração já tem variancia_inicial_com_periodos_anteriores)."
+  },
+  {
+   "id": "P1-MAT-001",
+   "severidade": "bloqueante",
+   "agente": "matematico",
+   "descricao": "A escolha E1-02-02 não corresponde ao código. Ela diz que, na conferência do período 2 em frações, 'as médias são convertidas com Fraction(...).limit_denominator(1000), como no código antigo (ek:237-238)'. No código, as médias são convertidas por Fraction(str(valor)), como no antigo (exemplo_kalman.py:143), e o que passa por limit_denominator, com 10**6 e não 1000, são as duas variâncias lidas da configuração (2,25/45 e 0,10), que o programa antigo escreve direto como frações, Fr(1, 20) e Fr(1, 10) (exemplo_kalman.py:131 e 135). As linhas 237-238 do programa antigo são o formatador do eixo da figura. A escolha de fato aplicada (converter variâncias em ponto flutuante para frações com denominador até 10**6) não está declarada em lugar nenhum. O resultado é o mesmo do antigo (1/20 e 1/10; o teste test_apendice_a5_em_fracoes_exatas confere (A.10)-(A.12)), mas a declaração está errada."
+  },
+  {
+   "id": "P1-MAT-002",
+   "severidade": "melhoria",
+   "agente": "matematico",
+   "descricao": "Remissões e linhas de origem que não conferem, em comentários do código e na lista de escolhas da Parte 1: (a) tabelas.py diz que o formato em LaTeX das Tabelas 2.2 e 2.3 é a escolha E1-G-05, mas E1-G-05 é a decisão de não reutilizar abssm.nucleo.kalman; a escolha do formato é E1-02-01; (b) E1-G-05 cita kf:23-27 para a forma de Joseph, que está em kf.c:25-28 (as linhas 23-24 são o ganho e o estado); (c) E1-04-02 cita sim:26 para a constante log(0.7 / 0.3), que está em sim_cap1.py:25 (a linha 26 são os limites); (d) E1-02-01 cita ek:263-289 para a impressão das tabelas, que está em exemplo_kalman.py:286-288 e 303-310 (263-271 é a legenda da figura); (e) E1-02-03 cita ek:108 para a condição do limite difuso exato, que está em exemplo_kalman.py:85 (a linha 108 é 'def mat'). A remissão errada de parametros.py:24 já está em P1-VAL-001 e não é repetida aqui. Nenhum item altera resultado."
+  },
+  {
+   "id": "P1-REV-001",
+   "severidade": "bloqueante",
+   "agente": "revisor",
+   "descricao": "As etapas figuras, tabelas e numeros gravam no manifesto, como observação, o caminho absoluto dos CSV guardados, e a tabela de máquina e tempo (docs/execucao.md, arquivo versionado) passa a trazer o caminho da pasta pessoal da autora, com o nome de usuário. O mesmo caminho absoluto vai para o campo 'entradas' de numeros_do_texto.json. A tabela deixa de sair do manifesto sem correção manual e depende da máquina; a convenção do repositório é caminho relativo, justamente para não gravar o nome do usuário."
+  },
+  {
+   "id": "P1-REV-002",
+   "severidade": "bloqueante",
+   "agente": "revisor",
+   "descricao": "Dois valores de planejamento estão escritos no código, repetindo valores que já existem em configs/parte1.toml: o efeito de longo prazo 0,25 da linha pontilhada das Figuras 2.4, 2.6 e 2.7, e a variância inicial 1e8 usada como valor padrão escondido no filtro do exemplo. Se a configuração mudar, a figura e o padrão ficam com o valor antigo sem aviso. O validador viu os dois no mesmo levantamento (P1-VAL-001) e os deixou fora do critério dele; pela régua do revisor é bloqueante."
+  },
+  {
+   "id": "P1-REV-003",
+   "severidade": "bloqueante",
+   "agente": "revisor",
+   "descricao": "O registro E1-02-02 não descreve o que o código faz. O registro diz que as médias são convertidas com Fraction(...).limit_denominator(1000), 'como no código antigo (ek:237-238)'. No código, as médias entram por Fraction(str(valor)), e limit_denominator é aplicado às duas variâncias, com 10**6; o código antigo não usa limit_denominator (fixa Fr(1, 20) e Fr(1, 10)) e as linhas 237-238 citadas são de desenho de figura. A escolha aplicada (converter as variâncias da configuração com denominador até 10**6) está, portanto, sem registro correto."
+  },
+  {
+   "id": "P1-REV-004",
+   "severidade": "bloqueante",
+   "agente": "revisor",
+   "descricao": "O manifesto da etapa simulacao não identifica o compilador que gerou o núcleo em C do filtro. Fica só a cópia da configuração, com o nome do comando ('gcc'), que nesta máquina (macOS) não é o GCC. O texto relata 'C (GCC 13.3)', o README do código antigo e o próprio construtor (E1-03-02) registram que M3 muda com compilador e opções, e a tabela de máquina deve sair do manifesto sem trabalho manual. Além disso, a biblioteca já compilada é reaproveitada pela soma de verificação da fonte e do comando, sem a versão do compilador: depois de uma troca de compilador, a execução usa o binário antigo e nada no registro mostra isso."
+  },
+  {
+   "id": "P1-REV-005",
+   "severidade": "bloqueante",
+   "agente": "revisor",
+   "descricao": "As quatro funções de figura migradas não têm teste de regressão. fig_series_do_exemplo e fig_efeito_e_variancias_do_exemplo (Figuras 2.2 e 2.3) não são chamadas por nenhum teste além da fumaça da CLI; fig_efeito_por_dia e fig_variancia_por_dia (Figuras 2.4 a 2.9) só têm o teste de que seis PDF são gravados. Nada verifica que o que é desenhado (séries, limites, faixas, rótulos) é o do código antigo. Na Parte 3 as figuras migradas são comparadas com as do legado elemento a elemento."
+  },
+  {
+   "id": "P1-REV-006",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "Estruturas com campos fixos circulam como dicionários soltos, alguns com chaves de uma letra: resultados_do_exemplo devolve dicionário com onze chaves, lido por r[\"...\"] em etapas.py; confere_periodo_2 devolve chaves 'P11', 'P21', 'PCt', 'F2', 'K2', 'P22', 'a11', 'v2', 'a22'; cada número do texto é um dicionário com doze campos montado por _registro; as medidas das tabelas são dicionários."
+  },
+  {
+   "id": "P1-REV-007",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "Constantes da Parte 1 definidas em mais de um módulo, sem que um derive do outro: a lista de cenários, a dimensão máxima do estado de kf.c, os nomes dos modelos e as listas de modelos."
+  },
+  {
+   "id": "P1-REV-008",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "Remissões erradas em docstrings e no mapa, que levam o leitor ao registro errado: tabelas.py cita E1-G-05 (que é 'o filtro não reutiliza nucleo.kalman') para o formato em LaTeX das Tabelas 2.2 e 2.3, cujo registro é E1-02-01; numeros.py diz 'E1-08-01 a E1-08-12' e existe E1-08-13; no mapa, a meia-vida aparece com entrada [gerador], mas a função lê [numeros_do_texto] persistencia_da_meia_vida, e as 'médias' de ctx:2435 estão atribuídas a numeros_do_custo_do_efeito_variavel, quando saem de numeros_do_vies. (A remissão errada de parametros.py:24 já está em P1-VAL-001.)"
+  },
+  {
+   "id": "P1-REV-009",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "A lógica de retomada existe duas vezes: src/abssm/infra/retomada.py é cópia das funções internas de src/abssm/parte3/etapas.py. O construtor registrou o motivo (E1-G-08: não mexer em código já aprovado); fica como melhoria para quando a Parte 3 puder ser tocada."
+  },
+  {
+   "id": "P1-REV-010",
+   "severidade": "melhoria",
+   "agente": "revisor",
+   "descricao": "A biblioteca compilada do filtro fica, por padrão, na pasta temporária do sistema, com nome previsível, e é carregada por ctypes se já existir. Em Linux essa pasta é compartilhada entre usuários (qualquer um pode deixar ali um arquivo com esse nome) e é apagada na reinicialização; a pasta fica fora do que o repositório controla."
+  }
+ ],
+ "nao_verificados": [
+  {
+   "descricao": "9b. Monte Carlo, simulação completa refeita pelo código novo (200 repetições por cenário, 2000 dos modelos com tau constante, checagem e sensibilidade) comparada com o texto e com os CSV guardados",
+   "motivo": "passa de 15 minutos: o texto registra cerca de 63 minutos em dois núcleos (ctx:2392) e a ajuda da CLI diz \"cerca de uma hora\"; não há registro do tempo com 8 processos. Fica para a autora. Fato observado no perfil rápido e não usado como veredito: refeito nesta máquina, o acompanhamento diário dá M3 no dia 30 do cenário DQ = 0,2347 (0,235), e o texto imprime 0,238 (ctx:2381); os demais números lidos do acompanhamento diário (N1-15 a N1-23) coincidem no arredondamento impresso (fluxo/parte1/rodada_01/logs/numeros_do_texto_duas_fontes.txt)."
+  },
+  {
+   "descricao": "11b. compilação do texto em LaTeX com as figuras e tabelas geradas",
+   "motivo": "contexto/ só tem dissertacao_AnaOvidio.txt (não há fonte .tex) e latexmk e pdflatex não estão instalados (which não os encontra)"
+  },
+  {
+   "descricao": "12b. sigilo: conteúdo de dados/reais/LEIAME.md (único arquivo rastreado sob dados/)",
+   "motivo": "o validador não lê dados/reais/; a autora confirma que o arquivo não contém valores. kb/50_requisitos_repositorio.md:132 diz que dados/ fica fora do controle de versão, e .gitignore:3 abre exceção para esse arquivo."
+  }
+ ],
+ "lacunas": [
+  {
+   "agente": "construtor",
+   "id": "L1-C-001",
+   "pergunta": "A lacuna L1-M-005 propõe tolerância de 1e-10 entre o filtro em NumPy e o kf.c. Medido nesta máquina, o próprio kf.c compilado com outras opções muda a log-verossimilhança em 1,7e-8 e o estado em 1,7e-10, e o filtro em NumPy difere do kf.c em cerca de 1e-8, 2e-10 e 1e-13 (log-verossimilhança, estado, covariância). Se a autora optar pelo filtro em NumPy, aceita as tolerâncias 1e-6, 1e-8 e 1e-10 e que as estimativas por máxima verossimilhança deixem de coincidir bit a bit com o código antigo?",
+   "onde": "fluxo/parte1/inventario.json:1581"
+  },
+  {
+   "agente": "construtor",
+   "id": "L1-C-002",
+   "pergunta": "Com --simular no perfil completo, as figuras, tabelas e números continuam saindo dos CSV guardados (proposta (a) de L1-M-002) e a simulação refeita só é comparada com eles. A autora confirma esse padrão, ou as saídas oficiais devem passar a vir da simulação refeita nesta máquina (--fonte simulacao)?",
+   "onde": "fluxo/parte1/inventario.json:1566"
+  },
+  {
+   "agente": "validador",
+   "id": "L1-V-001",
+   "pergunta": "Refeito nesta máquina (Apple M3, compilador do sistema), o acompanhamento diário difere dos resultados guardados nas colunas com máxima verossimilhança (tau_M3 até 0,042; phi_M3 até 0,15), e o número \"0,238\" de M3 no dia 30 do cenário DQ sai 0,235. As figuras e os números oficiais continuam vindo dos CSV guardados (L1-M-002, L1-C-002)? Se passarem a vir da simulação refeita, esse número do texto muda.",
+   "onde": "contexto/dissertacao_AnaOvidio.txt:2381"
+  },
+  {
+   "agente": "validador",
+   "id": "L1-V-002",
+   "pergunta": "dados/reais/LEIAME.md está no controle de versão por exceção do .gitignore, enquanto kb/50_requisitos_repositorio.md:132 diz que dados/ fica fora. A autora confirma que a exceção é desejada e que o arquivo não contém valores?",
+   "onde": "kb/50_requisitos_repositorio.md:132"
+  }
+ ],
+ "vereditos": {
+  "construtor": "aprovado",
+  "validador": "mudancas_necessarias",
+  "matematico": "mudancas_necessarias",
+  "revisor": "mudancas_necessarias"
+ }
+}

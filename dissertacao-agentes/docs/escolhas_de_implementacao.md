@@ -91,3 +91,86 @@ como no código antigo; não são escolhas novas.
 | E3-08-08 | quebra de linha dos textos | por largura em caracteres, sem dividir fórmulas | detalhe de desenho | — |
 | E3-08-09 | arquivos | `fig_3_1_procedimento.pdf` e `fig_3_5_algoritmo.pdf` | padrão `fig_3_*.pdf` do código antigo (fig:428) | — |
 | E3-08-10 | critério de conferência | teste automático: cada texto aparece uma vez, cores de a) a d) conforme a legenda, mesma figura em duas execuções; a semelhança com a figura impressa é conferida pela autora | não há imagem de referência | ctx:4296 |
+
+---
+
+# Parte 1 (Capítulo 2 e Apêndice A)
+
+Nesta parte, `ctx:N` é `contexto/dissertacao_AnaOvidio.txt:N`; `sim`, `kf`, `ek`, `en`, `fig`, `tab`, `gt` e
+`lm` são `sim_cap1.py`, `kf.c`, `exemplo_kalman.py`, `exemplos_numericos.py`, `figuras_cap1.py`,
+`tabelas_cap1.py`, `gerar_tudo.py` e `README.md` de `legado/parte1/`.
+
+Os programas PRG1-01 a PRG1-07 têm código antigo: foram migrados sem mudança de algoritmo, parametrização,
+ordem dos sorteios, sementes e valores de planejamento. Os testes de `tests/regressao/test_parte1_*.py`
+comparam cada função com a antiga (mesma entrada, mesma semente, mesma saída, bit a bit, inclusive nas
+estimativas por máxima verossimilhança quando as duas versões rodam na mesma máquina). As divergências entre o
+código antigo e o texto listadas na especificação (`fluxo/parte1/especificacao.md`, Seção 6) foram mantidas como
+no código antigo; não são escolhas novas. As lacunas L1-M-001 a L1-M-008 seguem sem resposta da autora
+(`fluxo/parte1/APROVACAO.md`); onde o código precisou de um valor, vale a proposta do inventário, indicada
+abaixo, e a troca é de uma linha de `configs/parte1.toml`.
+
+## Parte 1, geral (estrutura)
+
+| Id | Item | Escolha | Justificativa | Onde o texto não fixa |
+|---|---|---|---|---|
+| E1-G-01 | formato e lugar dos valores de planejamento | `configs/parte1.toml`, validado ao carregar (`src/abssm/parte1/parametros.py`); cada valor com a linha do texto e a do código antigo | mesma convenção da Parte 3 (E3-G-01); os valores são as constantes do código antigo (sim:14-34, ek:28-37, en:8-9) | ctx:2390 cita os programas, não como os valores são guardados |
+| E1-G-02 | perfil `rapido` | 2 repetições das versões dinâmicas, 4 dos modelos com τ constante, 2 do espaço de estados com τ constante na novidade, 1 de checagem por cenário, 2 de sensibilidade; os 30 dias do acompanhamento diário não são reduzidos | testa o encadeamento em cerca de um minuto em oito núcleos; os números não são os da dissertação, e a etapa `numeros` não os compara com o texto | ctx:2395 dá só as repetições do estudo completo |
+| E1-G-03 | pastas e nomes de saída | resultados em `<resultados>/parte1/`; figuras `fig_2_N_<nome antigo>.pdf`; tabelas `tab_2_N_<nome antigo>.tex`; CSV com os nomes antigos sem o sufixo `_cap1` (`monte_carlo.csv`, `estimativas_diarias.csv`, `checagem_inicios.csv`, `monte_carlo_descarte8.csv`); perfil rápido em `resultados/rapido/` | padrão de nomes com o número do texto (`kb/50_requisitos_repositorio.md`); as colunas dos CSV são as do código antigo, na mesma ordem (teste `test_colunas_iguais_as_dos_csv_guardados`) | ctx:2391 diz só que os arquivos de resultados acompanham o texto |
+| E1-G-04 | CSV sem pandas | leitura e gravação em `src/abssm/infra/tabular.py` (biblioteca padrão e NumPy); números gravados com `repr`, que volta sem perda; as medidas das tabelas reproduzem o tratamento de células vazias do pandas | pandas não está no ambiente registrado (`fluxo/ambiente.json`; lacuna L1-M-007) e o texto não o cita; as Tabelas 2.6 a 2.8 saem idênticas às do código antigo (`test_tabelas_dos_guardados_iguais_as_do_codigo_antigo`) | ctx:2389-2390 lista NumPy, SciPy e Matplotlib |
+| E1-G-05 | o filtro da Parte 1 não reutiliza `abssm.nucleo.kalman` | módulo próprio, `src/abssm/parte1/filtro.py` | o filtro antigo da Parte 1 difere do da Parte 3 em pontos que mudam os números: forma de Joseph (kf:23-27), períodos iniciais fora da verossimilhança (kf:29), devolução de −infinito com determinante não positivo (kf:21) e variância inicial κ I; migrar exige a mesma conta | — |
+| E1-G-06 | fonte dos resultados das etapas `figuras`, `tabelas` e `numeros` | opção `--fonte guardados|simulacao`; padrão por perfil em `configs/parte1.toml`: `guardados` (os quatro CSV de `legado/parte1`) no perfil completo e `simulacao` no rápido; `--fonte guardados` é recusado fora do perfil completo; `tudo` só refaz a simulação com `--simular` (ou quando a fonte é `simulacao`) | proposta (a) da lacuna L1-M-002: as tabelas oficiais saem dos resultados guardados, porque M3 não se reproduz bit a bit em outra máquina (lm:51); `gerar_tudo.py` também só simula com `--simular` (gt:13-15) | lacuna L1-M-002, sem resposta |
+| E1-G-07 | etapa `comparacao` | compara a simulação refeita com os CSV guardados: colunas dos estimadores sem otimização a 1e-9 nas linhas comuns; no perfil completo, também REQM de cada célula das Tabelas 2.6 a 2.8 igual na terceira casa e coberturas a no máximo 1,5 ponto percentual; diferença fora da regra vai para o log como aviso e para `comparacao_com_guardados.json` | é a regra proposta na lacuna L1-M-002 (especificação, Seção 5); os limites ficam em `[comparacao]` de `configs/parte1.toml` | lacuna L1-M-002, sem resposta |
+| E1-G-08 | retomada da simulação | `simulacao.parcial.json`, gravado a cada 96 tarefas concluídas (`tarefas_entre_gravacoes`), com a assinatura da configuração; `--do-zero` ignora; lógica em `src/abssm/infra/retomada.py`, cópia pública das funções internas da Parte 3 | cada tarefa (cenário, repetição) tem sementes próprias (5000 + r e 10000 + r; 30000 + d no diário), então retomar não muda resultado (teste `test_simulacao_retomada_da_o_mesmo_resultado`); o módulo da Parte 3 não foi alterado para não mexer em código já aprovado | o código antigo não retoma (sim:279-289) |
+| E1-G-09 | paralelismo | `--processos N`; lotes de `tarefas_por_lote = 4`, como `chunksize=4` do código antigo (sim:281-289) | a ordem das linhas dos CSV é a das tarefas, não a de conclusão; o número de processos não muda resultado | ctx:2392 cita "dois núcleos" como medida de tempo |
+| E1-G-10 | aparência das figuras | cores, marcadores e tamanhos do código antigo (ek:45-52, fig:15-21); cada figura é desenhada dentro de um contexto próprio do Matplotlib, sem alterar a configuração global; só PDF (o código antigo grava também PNG) | migração; a paleta única de `kb/50_requisitos_repositorio.md` não foi aplicada porque a lacuna L1-M-008 está sem resposta; PNG não é usado pelo texto | lacuna L1-M-008 |
+| E1-G-11 | textos dos títulos impressos pelos exemplos | "Exemplo da Seção 2.1.5" e "2.2.3" no lugar de "1.1" e "1.2" | o capítulo mudou de número; as 27 linhas de conteúdo são idênticas às do programa antigo (`test_texto_dos_exemplos_igual_ao_do_programa_antigo`) | — |
+| E1-G-12 | medida indefinida nas tabelas | célula `n/d` quando nenhuma repetição tem a estimativa | só ocorre com pouquíssimas repetições (perfil rápido); o código antigo escreveria `nan` | — |
+
+## PRG1-02 exemplo do filtro
+
+| Id | Item | Escolha | Justificativa | Onde o texto não fixa |
+|---|---|---|---|---|
+| E1-02-01 | corpo em LaTeX das Tabelas 2.2 e 2.3 | arquivos `tab_2_2_exemplo_filtro_dados.tex` e `tab_2_3_exemplo_filtro.tex`, com as células no arredondamento do texto e vírgula decimal | o código antigo só imprime as tabelas no terminal (ek:263-289); os valores vêm das mesmas funções | ctx:1818-1824 e ctx:1856-1862 dão as células, não um arquivo |
+| E1-02-02 | conferência do período 2 em frações | as médias são convertidas com `Fraction(...).limit_denominator(1000)`, como no código antigo (ek:237-238) | migração; as médias têm duas casas decimais | — |
+| E1-02-03 | variância inicial da demonstração com períodos anteriores | 1e8 (ek:334), em `configs/parte1.toml` | com períodos anteriores ao teste o limite difuso exato do código antigo não se aplica (ek:108) | ctx:1900-1904 descreve a demonstração em palavras |
+
+## PRG1-03 filtro de duas séries
+
+| Id | Item | Escolha | Justificativa | Onde o texto não fixa |
+|---|---|---|---|---|
+| E1-03-01 | núcleo do filtro | `nucleo = "c"` em `configs/parte1.toml`: `src/abssm/parte1/kf.c`, cópia byte a byte de `legado/parte1/kf.c`, compilada com o mesmo comando do código antigo (`gcc -O3 -march=native -shared -fPIC`, sim:7-10); alternativa `nucleo = "numpy"` (`filtra_duas_series`, a mesma recursão, sem compilador) | o texto afirma que o filtro foi implementado em C (ctx:2390) e a regressão bit a bit com o código antigo depende disso; a lacuna L1-M-005 está sem resposta, e a troca é de uma linha | lacuna L1-M-005 |
+| E1-03-02 | tolerância entre os dois núcleos | log-verossimilhança 1e-6, estado 1e-8, covariância 1e-10 (teste `test_filtro_em_numpy_faz_a_mesma_conta_de_kf_c`) | a tolerância de 1e-10 proposta na lacuna L1-M-005 não é atingível: com variância inicial 1e4 a conta é mal condicionada nos primeiros períodos, e o próprio `kf.c` compilado com outras opções (`-O0 -ffp-contract=off`) muda a log-verossimilhança em 1,7e-8 e o estado em 1,7e-10; NumPy e C diferem em cerca de 1e-8, 2e-10 e 1e-13 | — |
+| E1-03-03 | onde fica a biblioteca compilada | `$ABSSM_PASTA_DE_COMPILACAO` ou `<pasta temporária do sistema>/abssm_compilado/kf_<soma de verificação da fonte e do comando>.so`; gravação atômica; erro claro, que cita `nucleo = "numpy"`, se o compilador faltar | o código antigo grava `kf.so` ao lado do programa (sim:8), o que sujaria `src/`; o nome com a soma de verificação recompila quando a fonte ou as opções mudam | — |
+| E1-03-04 | períodos fora da verossimilhança e variância inicial | `periodos_fora_da_verossimilhanca = 5`, `periodos_fora_na_sensibilidade = 8`, `variancia_inicial = 1e4`, em `configs/parte1.toml`, passados como argumento em vez da variável global `DESCARTE` | mesmos valores (ctx:2363, ctx:2405; sim:21, sim:297) | — |
+
+## PRG1-04 simulação
+
+| Id | Item | Escolha | Justificativa | Onde o texto não fixa |
+|---|---|---|---|---|
+| E1-04-01 | dias com mais unidades | `dias_da_semana_com_fator = [5, 6, 7]` (sexta a domingo, ctx:2322) no lugar da regra do código antigo "fator quando o efeito sazonal do dia é positivo" (sim:58) | as duas regras dão os mesmos dias com o perfil semanal do texto (teste `test_calendario_do_gerador`), e a do texto não depende do perfil | — |
+| E1-04-02 | ponto inicial de φ | `phi_inicial = 0.7` e `complemento_do_phi_inicial = 0.3`; o logit é calculado como `log(0.7 / 0.3)` | reproduz bit a bit a constante do código antigo (sim:26); `log(0.7 / (1 - 0.7))` difere no último bit e mudaria as trajetórias do otimizador | ctx:2362 dá φ inicial 0,7 |
+| E1-04-03 | constantes da busca que só o código fixa | teto da função objetivo 1e12 quando a verossimilhança não é finita (sim:156) e piso 1e-10 do desvio ao converter para a escala log σ² na checagem (sim:152), em `[otimizacao]` | migração; valores fora do código | ctx:2360-2368 descreve a busca e não cita esses casos |
+| E1-04-04 | resumo impresso | `resumo_da_simulacao.txt`, com as linhas que o programa antigo imprime ao fim (sim:256-272, sim:290-302) | fica registrado em arquivo, com manifesto, em vez de só no terminal | — |
+
+## PRG1-08 números do texto corrido (inferido do texto)
+
+O texto dá os números, não as contas. As definições abaixo são as escolhas propostas no inventário
+(`fluxo/parte1/inventario.json`, PRG1-08, `nao_determinado_pelo_texto`), sem decisão contrária da autora; com
+elas os 58 números (N1-01 a N1-58) coincidem com o texto no arredondamento impresso
+(`docs/numeros_do_texto_parte1.md`).
+
+| Id | Item | Escolha | Justificativa | Onde o texto não fixa |
+|---|---|---|---|---|
+| E1-08-01 | φ "no limite inferior do intervalo de busca" | `phi_M3 < 0,0185`, nas repetições 0 a 199 de cada cenário (`limiar_phi_no_limite_inferior`) | reproduz 9%, 21% e 24,5%; com φ no limite exato saem 5,75%, 17,0% e 13,5% (teste `test_criterio_de_phi_no_limite_e_o_da_lacuna`) | ctx:2260, ctx:2631-2632; lacuna L1-M-001, sem resposta |
+| E1-08-02 | viés das versões dinâmicas e médias dos modelos com τ constante | viés = média de (estimativa − τ do dia 30) nas repetições 0 a 199; médias dos modelos com τ constante nas 2000 repetições | o texto diz só "o viés no último dia" | ctx:2578, ctx:2435 |
+| E1-08-03 | "cerca de 35% acima" | REQM de M3 dividida pela do espaço de estados com τ constante, ambas nas repetições 0 a 199, em DC e EC | dá 1,350 e 1,339 | ctx:2468 |
+| E1-08-04 | grupos e medidas da discussão do longo prazo | grupo = repetições 0 a 199 com erro absoluto de τ̄ de M3 acima de 0,10; medianas de φ e do desvio-padrão informado dentro e fora do grupo; cobertura com 1,96 | o texto cita os valores sem definir o grupo | ctx:2619-2624 |
+| E1-08-05 | resumos da checagem da otimização | maior `ll_dp48 − ll_dp16`; ajustes com diferença absoluta de τ acima de 0,005; proporção com `ll_dp16 − ll_log16 > 0,1`; sobre as 120 linhas | o código antigo grava as colunas e não resume (sim:245-253) | ctx:2371-2373 |
+| E1-08-06 | resumo da sensibilidade | maior diferença absoluta, entre os seis cenários, da REQM e das coberturas de M3 entre 5 e 8 períodos fora | o código antigo imprime as medidas de cada execução (sim:302), não a diferença | ctx:2405-2407 |
+| E1-08-07 | valores das figuras citados | lidos do acompanhamento diário (dias e cenários citados em cada frase) | o texto cita valores lidos das figuras | ctx:2380-2381, ctx:2413-2415, ctx:2479-2481 |
+| E1-08-08 | regime estacionário do exemplo | iterar predição (2.26) e correção (2.27) do modelo (2.30) até a variação de P ficar abaixo de 1e-12; teto de 1 000 000 de períodos, com erro se não convergir | o texto dá os limites 0,021 e 0,83, não como foram obtidos; a variação por período cai como 0,025/t², por isso o critério 1e-12 só é atingido perto do período 158 mil (cerca de 2 s) | ctx:1892-1896 |
+| E1-08-09 | erros-padrão de Monte Carlo | raiz(p(1 − p)/200) no menor e no maior valor entre as coberturas das Tabelas 2.7 e 2.8; raiz(0,95 × 0,05/2000); raiz(2/(R − 1)) para a razão de variâncias | dá 1,1, 3,2, 0,5 e 0,03 | ctx:2401-2404 |
+| E1-08-10 | nome e formato da saída | `<resultados>/parte1/numeros_do_texto.json` e `.md`; com `--docs`, também `docs/numeros_do_texto_parte1.md` (gravado só no perfil completo) | o texto não cita arquivo para esses números | — |
+| E1-08-11 | regras de conferência | `igual`: o valor, arredondado meio para cima às casas impressas, é o impresso; `no_maximo`: o texto diz "no máximo" e o valor arredondado não passa do impresso; `faixa_contem`: o texto diz "cerca de" para uma grandeza que varia entre cenários ou dias, e o impresso fica entre o menor e o maior valor calculados | três formas de frase no texto; a regra de cada número está no registro | — |
+| E1-08-12 | números do perfil rápido | registrados com `confere` vazio (não comparados), salvo os que não dependem da simulação | com poucas repetições os números não são os da dissertação | — |
+| E1-08-13 | "19% acima" e erro-padrão "5 pontos" do cenário EN | (média da estimativa − τ̄)/τ̄ e raiz(p(1 − p)/100) com a cobertura p calculada | o código antigo imprime a média, o efeito médio e a cobertura (sim:291-295), não esses dois números derivados | ctx:2635-2636 |

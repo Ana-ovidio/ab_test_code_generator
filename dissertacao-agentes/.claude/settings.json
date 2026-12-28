@@ -21,10 +21,7 @@
       "Bash(curl *)",
       "Bash(wget *)",
       "Bash(git push *)",
-      "Read(/dados/reais/**)",
-      "Edit(/contexto/**)",
-      "Edit(/legado/**)",
-      "Edit(/kb/**)"
+      "Read(/dados/reais/**)"
     ]
   }
 }

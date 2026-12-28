@@ -1,0 +1,95 @@
+{
+ "agente": "matematico",
+ "parte": "parte1",
+ "rodada": 1,
+ "veredito": "mudancas_necessarias",
+ "resumo": "Auditoria função por função de src/abssm/parte1 (gerador, estimadores, espaco_estados, filtro, estudo, exemplos, exemplo_filtro, tabelas, numeros, comparacao, etapas, parametros), de src/abssm/figuras/parte1.py, de configs/parte1.toml e dos testes da Parte 1, contra o Capítulo 2 e o Apêndice A.5 do texto e contra os programas de legado/parte1, lidos inteiros. Não encontrei diferença de conta. (1) Equações: as 33 equações do inventário são citadas pelo número em docstrings; índices de tempo conferidos (predição só a partir do segundo período com P_{1|0} = variancia_inicial I; mu_{t+1} = mu_t + nu_t + eta_t com a inclinação do dia anterior; phi^(dia - 1); soma de (2.28) a partir do índice igual ao número de períodos excluídos), assim como dimensões (9 e 10), a linha de -1 da sazonalidade, o bloco [[phi, 1 - phi], [0, 1]] de (2.52), H_t pelas variâncias amostrais com n - 1 e a parametrização (desvios-padrão e logit de phi). (2) Migração: comparação linha a linha com sim_cap1.py, kf.c, exemplo_kalman.py, exemplos_numericos.py, tabelas_cap1.py e figuras_cap1.py sem diferença de conta; kf.c é idêntico byte a byte; executei, com uma cópia do programa antigo fora do repositório, cinco repetições (EN 3, DC 1, DQ 150, DN 120, EC 250), uma checagem (EQ 2) e uma repetição da sensibilidade com 8 períodos excluídos (EN 5): diferença máxima 0,0 em todas as colunas, inclusive M3. A troca da regra 'gamma > 0' pelos dias 5, 6 e 7 (E1-04-01) dá o mesmo produto em ponto flutuante e está declarada. (3) Filtro em NumPy contra kf.c no ponto inicial, cenário EN: 1,0e-8 na log-verossimilhança, 3,3e-11 no estado, 5,1e-14 na covariância; isso confirma o fato relatado em L1-C-001 e sustenta as tolerâncias de E1-03-02. (4) Configuração: os valores de configs/parte1.toml são os do texto nas linhas citadas (conferidas no Capítulo 2) e os do código antigo. (5) Testes da Seção 7: os itens 1 a 24 têm teste, com a identidade certa; os valores de (A.10)-(A.12) usados no teste são os do Apêndice A.5. (6) PRG1-08: as dez escolhas do inventário estão declaradas (E1-08-01 a E1-08-10), mais três (E1-08-11 a 13); os 58 números de docs/numeros_do_texto_parte1.md saem iguais ao texto com essas definições. (7) Notação: no código em Python não há T para a matriz de transição nem kappa para a variância inicial (transicao, n_periodos, variancia_inicial); kf.c mantém T e kappa por ser cópia idêntica do antigo. Duas pendências, ambas de declaração e rastreabilidade, sem efeito em resultado: a escolha E1-02-02 descreve uma conta que o código não faz e cita linhas do código antigo que são de outra coisa (bloqueante, por ser escolha aplicada e não declarada); e há remissões e linhas de origem erradas em comentários e na lista de escolhas (melhoria). Não foi verificado por mim: a simulação completa refeita e a etapa comparacao no perfil completo. As lacunas L1-M-001 a L1-M-008 continuam sem resposta individual da autora (fluxo/parte1/APROVACAO.md); o código segue as propostas do inventário.",
+ "pendencias": [
+  {
+   "id": "P1-MAT-001",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "A escolha E1-02-02 não corresponde ao código. Ela diz que, na conferência do período 2 em frações, 'as médias são convertidas com Fraction(...).limit_denominator(1000), como no código antigo (ek:237-238)'. No código, as médias são convertidas por Fraction(str(valor)), como no antigo (exemplo_kalman.py:143), e o que passa por limit_denominator, com 10**6 e não 1000, são as duas variâncias lidas da configuração (2,25/45 e 0,10), que o programa antigo escreve direto como frações, Fr(1, 20) e Fr(1, 10) (exemplo_kalman.py:131 e 135). As linhas 237-238 do programa antigo são o formatador do eixo da figura. A escolha de fato aplicada (converter variâncias em ponto flutuante para frações com denominador até 10**6) não está declarada em lugar nenhum. O resultado é o mesmo do antigo (1/20 e 1/10; o teste test_apendice_a5_em_fracoes_exatas confere (A.10)-(A.12)), mas a declaração está errada.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 251,
+     "nota": "Fraction(cfg.variancia_da_media).limit_denominator(10 ** 6); na linha 252, o mesmo para variancia_choque_nivel"
+    },
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 149,
+     "nota": "as médias entram por Fraction(str(valor)), sem limit_denominator"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 134,
+     "nota": "E1-02-02: 'as médias são convertidas com Fraction(...).limit_denominator(1000), como no código antigo (ek:237-238)'"
+    },
+    {
+     "arquivo": "legado/parte1/exemplo_kalman.py",
+     "linha": 131,
+     "nota": "h = Fr(1, 20), escrito direto; linha 135: Fr(1, 10)"
+    },
+    {
+     "arquivo": "legado/parte1/exemplo_kalman.py",
+     "linha": 237,
+     "nota": "ax1.yaxis.set_major_formatter(fmt): não é conversão em frações"
+    }
+   ],
+   "fonte": "contexto/dissertacao_AnaOvidio.txt:1810 (H = diag(0,05; 0,05) e variância do choque 0,10, os valores que viram 1/20 e 1/10 nas contas de contexto/dissertacao_AnaOvidio.txt:6142-6210); kb/60_contratos.md:200-201 e 236-237 (toda escolha aplicada é declarada)",
+   "acao_sugerida": "reescrever E1-02-02 em docs/escolhas_de_implementacao.md e em construtor.json com o que o código faz: médias por Fraction(str(valor)) (ek:143); variâncias da configuração convertidas por Fraction(...).limit_denominator(10 ** 6), no lugar das frações escritas em ek:131 e ek:135, com a justificativa do limite 10**6. Não alterar a conta."
+  },
+  {
+   "id": "P1-MAT-002",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "Remissões e linhas de origem que não conferem, em comentários do código e na lista de escolhas da Parte 1: (a) tabelas.py diz que o formato em LaTeX das Tabelas 2.2 e 2.3 é a escolha E1-G-05, mas E1-G-05 é a decisão de não reutilizar abssm.nucleo.kalman; a escolha do formato é E1-02-01; (b) E1-G-05 cita kf:23-27 para a forma de Joseph, que está em kf.c:25-28 (as linhas 23-24 são o ganho e o estado); (c) E1-04-02 cita sim:26 para a constante log(0.7 / 0.3), que está em sim_cap1.py:25 (a linha 26 são os limites); (d) E1-02-01 cita ek:263-289 para a impressão das tabelas, que está em exemplo_kalman.py:286-288 e 303-310 (263-271 é a legenda da figura); (e) E1-02-03 cita ek:108 para a condição do limite difuso exato, que está em exemplo_kalman.py:85 (a linha 108 é 'def mat'). A remissão errada de parametros.py:24 já está em P1-VAL-001 e não é repetida aqui. Nenhum item altera resultado.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 223,
+     "nota": "'escolha (docs/escolhas_de_implementacao.md, E1-G-05)'; o mesmo na linha 238"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 120,
+     "nota": "E1-G-05: 'forma de Joseph (kf:23-27)'"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 151,
+     "nota": "E1-04-02: 'constante do código antigo (sim:26)'"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 133,
+     "nota": "E1-02-01: 'ek:263-289'"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 135,
+     "nota": "E1-02-03: 'ek:108'"
+    },
+    {
+     "arquivo": "legado/parte1/kf.c",
+     "linha": 25,
+     "nota": "início da forma de Joseph (linhas 25-28)"
+    },
+    {
+     "arquivo": "legado/parte1/sim_cap1.py",
+     "linha": 25,
+     "nota": "P0 com np.log(0.7 / 0.3)"
+    },
+    {
+     "arquivo": "legado/parte1/exemplo_kalman.py",
+     "linha": 85,
+     "nota": "condição do limite difuso exato"
+    }
+   ],
+   "fonte": "kb/60_contratos.md:28-29 (toda afirmação cita arquivo:linha verificável); contexto/dissertacao_AnaOvidio.txt:1701 (correção da covariância em (2.27), à qual a forma de Joseph de kf.c:25-28 equivale)",
+   "acao_sugerida": "corrigir as cinco remissões; nenhuma mudança de código numérico"
+  }
+ ],
+ "lacunas": []
+}

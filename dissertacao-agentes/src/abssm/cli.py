@@ -1,6 +1,9 @@
 """Ponto de entrada: python -m abssm <parte> <etapa> [--perfil rapido|completo].
 
 Exemplos:
+    python -m abssm parte1 tudo --perfil completo                 (figuras e tabelas dos resultados guardados)
+    python -m abssm parte1 tudo --perfil completo --simular       (refaz antes a simulação; cerca de uma hora)
+    python -m abssm parte1 tudo --perfil rapido
     python -m abssm parte3 tudo --perfil rapido
     python -m abssm parte3 simulacao --perfil completo --processos 8
     python -m abssm parte3 sugere --delta 0.10 --sigma 1.5 --efeito variavel --phi 0.7 --sig-xi 0.04 --custo-dia 200
@@ -29,6 +32,68 @@ def _pastas_padrao(perfil):
         return Path("resultados"), Path("figuras"), Path("tabelas")
     base = Path("resultados") / "rapido"
     return base, base / "figuras", base / "tabelas"
+
+
+def _argumentos_parte1(subcomandos):
+    from abssm.parte1.etapas import ETAPAS
+    from abssm.parte1.parametros import FONTES, PERFIS
+
+    parte1 = subcomandos.add_parser("parte1", help="Capítulo 2: testes A/B sem interferência")
+    etapas = parte1.add_subparsers(dest="etapa", required=True)
+    comuns = argparse.ArgumentParser(add_help=False)
+    comuns.add_argument("--perfil", choices=PERFIS, default="rapido",
+                        help="rapido: poucas repetições, só testa o encadeamento; completo: repetições do capítulo")
+    comuns.add_argument("--config", default=None, help="arquivo de configuração (padrão: configs/parte1.toml)")
+    comuns.add_argument("--resultados", default=None, help="pasta dos resultados (padrão depende do perfil)")
+    comuns.add_argument("--figuras", default=None, help="pasta das figuras (padrão depende do perfil)")
+    comuns.add_argument("--tabelas", default=None, help="pasta das tabelas (padrão depende do perfil)")
+    comuns.add_argument("--docs", default=None,
+                        help="numeros: pasta onde gravar também a tabela dos números do texto (padrão: docs/ no "
+                             "perfil completo; nenhuma no rápido)")
+    comuns.add_argument("--fonte", choices=FONTES, default=None,
+                        help="figuras, tabelas e numeros: guardados lê os CSV de legado/parte1; simulacao lê os da "
+                             "etapa simulacao (padrão: o do perfil em configs/parte1.toml)")
+    comuns.add_argument("--simular", action="store_true",
+                        help="tudo: refaz também a simulação e a compara com os resultados guardados")
+    comuns.add_argument("--processos", type=int, default=os.cpu_count() or 1,
+                        help="simulacao: processos em paralelo; não altera os resultados")
+    comuns.add_argument("--do-zero", action="store_true", help="ignora resultados parciais de execução interrompida")
+    for etapa in ETAPAS:
+        etapas.add_parser(etapa.nome, parents=[comuns], help=f"{etapa.programa}: {etapa.resumo}")
+    etapas.add_parser("tudo", parents=[comuns], help="PRG1-07: as etapas, na ordem (simulacao só com --simular ou "
+                                                     "--fonte simulacao)")
+    fluxo = etapas.add_parser("fluxograma", help="grava docs/fluxogramas/parte1.md a partir da lista de etapas")
+    fluxo.add_argument("--saida", default="docs/fluxogramas/parte1.md")
+
+
+def _roda_parte1(args):
+    from abssm.parte1 import etapas
+    from abssm.parte1.parametros import carrega_parametros
+
+    if args.etapa == "fluxograma":
+        texto = ("# Fluxograma dos programas da Parte 1\n\nGerado por `python -m abssm parte1 fluxograma` a partir "
+                 "da lista de etapas (`src/abssm/parte1/etapas.py`).\n`python -m abssm parte1 tudo` roda as etapas "
+                 "na ordem em que aparecem; a simulação e a comparação com os resultados guardados só rodam com "
+                 "`--simular` ou `--fonte simulacao`.\n\n```mermaid\n" + etapas.fluxograma_mermaid() + "```\n")
+        print("gravado:", grava_texto(args.saida, texto))
+        return
+    parametros = carrega_parametros(args.perfil, args.config)
+    resultados, figuras, tabelas = _pastas_padrao(args.perfil)
+    docs = Path(args.docs) if args.docs else (Path("docs") if args.perfil == "completo" else None)
+    contexto = etapas.Contexto(
+        parametros=parametros, pasta_resultados=Path(args.resultados) if args.resultados else resultados,
+        pasta_figuras=Path(args.figuras) if args.figuras else figuras,
+        pasta_tabelas=Path(args.tabelas) if args.tabelas else tabelas, n_processos=args.processos,
+        do_zero=args.do_zero, fonte=args.fonte or parametros.repeticoes.fonte_dos_resultados, simular=args.simular,
+        pasta_docs=docs,
+        argumentos=dict(etapa=args.etapa, perfil=args.perfil, config=args.config, resultados=args.resultados,
+                        figuras=args.figuras, tabelas=args.tabelas, docs=args.docs, fonte=args.fonte,
+                        simular=args.simular, processos=args.processos, do_zero=args.do_zero),
+        linha_de_comando=tuple(args.linha_de_comando))
+    if args.etapa == "tudo":
+        etapas.roda_tudo(contexto)
+    else:
+        etapas.etapa_por_nome(args.etapa).funcao(contexto)
 
 
 def _argumentos_parte3(subcomandos):
@@ -135,6 +200,7 @@ def principal(argumentos=None):
     analisador = argparse.ArgumentParser(prog="python -m abssm", description=__doc__,
                                          formatter_class=argparse.RawDescriptionHelpFormatter)
     subcomandos = analisador.add_subparsers(dest="parte", required=True)
+    _argumentos_parte1(subcomandos)
     _argumentos_parte3(subcomandos)
     execucao = subcomandos.add_parser("execucao", help="grava docs/execucao.md a partir dos manifestos")
     execucao.add_argument("--resultados", nargs="*", default=["resultados", "resultados/rapido"],
@@ -144,7 +210,9 @@ def principal(argumentos=None):
     args.linha_de_comando = list(sys.argv[1:] if argumentos is None else argumentos)      # vai para o manifesto
     configura_console()
     try:
-        if args.parte == "parte3":
+        if args.parte == "parte1":
+            _roda_parte1(args)
+        elif args.parte == "parte3":
             _roda_parte3(args)
         elif args.parte == "execucao":
             print("gravado:", grava_texto(args.saida, tabela_de_execucao(manifestos(args.resultados))))

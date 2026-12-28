@@ -1,0 +1,345 @@
+{
+ "agente": "revisor",
+ "parte": "parte1",
+ "rodada": 1,
+ "veredito": "mudancas_necessarias",
+ "resumo": "Primeira rodada: não há pendências anteriores. Li inteiros os módulos de src/abssm/parte1, src/abssm/figuras/parte1.py, src/abssm/infra/retomada.py e tabular.py, src/abssm/cli.py, configs/parte1.toml, docs/escolhas_de_implementacao.md e docs/mapa_figuras.md; dos testes li a lista de funções, as fixtures de tests/conftest.py e os testes de figuras, não cada teste por inteiro. Conferido e sem pendência: toda aleatoriedade vem de numpy.random.default_rng com semente da configuração; toda etapa grava manifesto e log; cada tarefa da simulação cria o próprio gerador, e a ordem das linhas é a das tarefas; todos os artefatos com cálculo do inventário (A1-002 a A1-009, A1-012, A1-013, A1-016 a A1-018, A1-020 a A1-038) têm entrada no mapa; não há print de dados, lambda atribuído, sys.path.insert nem except genérico no código da Parte 1. Cinco bloqueantes (P1-REV-001 a 005): caminho absoluto com o nome de usuário no manifesto e em docs/execucao.md; dois valores de planejamento no código (0,25 nas figuras e 1e8 como padrão do filtro do exemplo); registro E1-02-02 que não corresponde ao código; manifesto da simulação sem a identificação do compilador do núcleo em C; funções de figura migradas sem teste de regressão. P1-REV-004 aplica a régua por extensão (o compilador não está na lista literal de campos do manifesto): o construtor pode contestar. Cinco melhorias (P1-REV-006 a 010). Não repeti as quatro tolerâncias sem registro, que já são P1-VAL-001 do validador. Fora da minha alçada: (1) as figuras da Parte 1 usam paleta própria e não o módulo de estilo único exigido em kb/50 (requisito 6); está declarado em E1-G-10 e depende da resposta da autora à lacuna L1-M-008, por isso não abri pendência. (2) Os cabeçalhos de docs/escolhas_de_implementacao.md:4 e docs/mapa_figuras.md:4 e pyproject.toml:9 e 13 ainda citam contexto/dissertacao_AnaOvidio.md, arquivo que não existe mais em contexto/ (só há o .txt); são trechos da Parte 3, que esta rodada não alterou: cabe ao coordenador decidir quando corrigir. (3) Nada do que li pede troca de algoritmo, semente ou tolerância; não tenho ponto a encaminhar ao matemático.",
+ "pendencias": [
+  {
+   "id": "P1-REV-001",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "As etapas figuras, tabelas e numeros gravam no manifesto, como observação, o caminho absoluto dos CSV guardados, e a tabela de máquina e tempo (docs/execucao.md, arquivo versionado) passa a trazer o caminho da pasta pessoal da autora, com o nome de usuário. O mesmo caminho absoluto vai para o campo 'entradas' de numeros_do_texto.json. A tabela deixa de sair do manifesto sem correção manual e depende da máquina; a convenção do repositório é caminho relativo, justamente para não gravar o nome do usuário.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 101,
+     "nota": "str(c) do caminho montado com raiz_do_repositorio() (linha 79): absoluto"
+    },
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 267,
+     "nota": "entradas = str(caminho), gravado em numeros_do_texto.json"
+    },
+    {
+     "arquivo": "docs/execucao.md",
+     "linha": 25,
+     "nota": "coluna Observações com o caminho absoluto da pasta do usuário; idem nas linhas 26 e 27"
+    },
+    {
+     "arquivo": "src/abssm/infra/registro.py",
+     "linha": 84,
+     "nota": "_caminho_relativo existe para isso ('o manifesto não grava o nome do usuário') e não é usado nas observações"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 20,
+     "nota": "E3-G-04: caminhos relativos à pasta de trabalho"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Requisitos declarados pela autora, item 3; Registro de execução); docs/escolhas_de_implementacao.md:20 (E3-G-04)",
+   "acao_sugerida": "gravar na observação e em 'entradas' o caminho relativo à raiz do repositório (por exemplo legado/parte1/estimativas_diarias_cap1.csv), ou só a pasta e os nomes; regerar docs/execucao.md com python -m abssm execucao. Nenhum número muda."
+  },
+  {
+   "id": "P1-REV-002",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "Dois valores de planejamento estão escritos no código, repetindo valores que já existem em configs/parte1.toml: o efeito de longo prazo 0,25 da linha pontilhada das Figuras 2.4, 2.6 e 2.7, e a variância inicial 1e8 usada como valor padrão escondido no filtro do exemplo. Se a configuração mudar, a figura e o padrão ficam com o valor antigo sem aviso. O validador viu os dois no mesmo levantamento (P1-VAL-001) e os deixou fora do critério dele; pela régua do revisor é bloqueante.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 206,
+     "nota": "EFEITO_DE_LONGO_PRAZO_NAS_FIGURAS = 0.25, usado na linha 253; a configuração tem [gerador] efeito_longo_prazo e [medidas] efeito_longo_prazo"
+    },
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 19,
+     "nota": "VARIANCIA_INICIAL_SEM_LIMITE_EXATO = 1e8, aplicado na linha 88 por 'variancia_inicial or ...'; a configuração tem variancia_inicial_com_periodos_anteriores = 1e8"
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 208,
+     "nota": "PRIMEIRAS_SEXTAS = (5, 12, 19, 26) repete, para 30 dias, o que [gerador] dias_da_semana_com_fator e n_dias já dizem (evidência secundária: pode ser derivado ou ficar como aparência, a critério do construtor)"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 28,
+     "nota": "precedente E3-G-12: valores das figuras lidos da configuração em vez de literais"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 23,
+     "nota": "precedente E3-G-07: nada de escolha escondida em valor padrão"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: 'Os valores de planejamento saem do código e vão para arquivos de configuração'; Funções e módulos)",
+   "acao_sugerida": "figuras_da_simulacao e fig_efeito_por_dia recebem o efeito de longo prazo como argumento (etapa_figuras passa par.medidas.efeito_longo_prazo ou par.gerador.efeito_longo_prazo); filtra_modelo_reduzido deixa de ter o padrão 1e8: com períodos anteriores, variancia_inicial é obrigatória (erro claro se faltar) e os chamadores, que já a informam, não mudam. O teste de regressão do exemplo passa a informar 1e8 explicitamente onde hoje usa o padrão. Mesmos valores, mesmos resultados."
+  },
+  {
+   "id": "P1-REV-003",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "O registro E1-02-02 não descreve o que o código faz. O registro diz que as médias são convertidas com Fraction(...).limit_denominator(1000), 'como no código antigo (ek:237-238)'. No código, as médias entram por Fraction(str(valor)), e limit_denominator é aplicado às duas variâncias, com 10**6; o código antigo não usa limit_denominator (fixa Fr(1, 20) e Fr(1, 10)) e as linhas 237-238 citadas são de desenho de figura. A escolha aplicada (converter as variâncias da configuração com denominador até 10**6) está, portanto, sem registro correto.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 251,
+     "nota": "Fraction(cfg.variancia_da_media).limit_denominator(10 ** 6); idem na linha 252 para a variância do choque"
+    },
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 149,
+     "nota": "médias: Fraction(str(valor)), sem limit_denominator"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 134,
+     "nota": "E1-02-02: limit_denominator(1000) nas médias, ek:237-238"
+    },
+    {
+     "arquivo": "legado/parte1/exemplo_kalman.py",
+     "linha": 131,
+     "nota": "h = Fr(1, 20) fixo; linha 135: Fr(1, 10) fixo"
+    },
+    {
+     "arquivo": "legado/parte1/exemplo_kalman.py",
+     "linha": 237,
+     "nota": "linha de rótulo de figura, não de frações"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: cada escolha registrada em docs/escolhas_de_implementacao.md); kb/60_contratos.md (escolhas do construtor)",
+   "acao_sugerida": "reescrever E1-02-02 (e o item correspondente de 'escolhas' no parecer) com o que o código faz e as linhas certas do código antigo (ek:131, ek:135, ek:143), levando o limite do denominador para configs/parte1.toml ou declarando-o como constante nomeada citada no registro. Não alterar a conta."
+  },
+  {
+   "id": "P1-REV-004",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "O manifesto da etapa simulacao não identifica o compilador que gerou o núcleo em C do filtro. Fica só a cópia da configuração, com o nome do comando ('gcc'), que nesta máquina (macOS) não é o GCC. O texto relata 'C (GCC 13.3)', o README do código antigo e o próprio construtor (E1-03-02) registram que M3 muda com compilador e opções, e a tabela de máquina deve sair do manifesto sem trabalho manual. Além disso, a biblioteca já compilada é reaproveitada pela soma de verificação da fonte e do comando, sem a versão do compilador: depois de uma troca de compilador, a execução usa o binário antigo e nada no registro mostra isso.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 198,
+     "nota": "registra só 'núcleo do filtro: c'"
+    },
+    {
+     "arquivo": "src/abssm/parte1/filtro.py",
+     "linha": 95,
+     "nota": "chave do arquivo compilado: fonte + comando; linha 99: se existe, não recompila"
+    },
+    {
+     "arquivo": "src/abssm/infra/registro.py",
+     "linha": 19,
+     "nota": "PACOTES_REGISTRADOS só tem pacotes Python"
+    },
+    {
+     "arquivo": "contexto/dissertacao_AnaOvidio.txt",
+     "linha": 2390,
+     "nota": "'em C (GCC 13.3)' (frase iniciada na linha 2389)"
+    },
+    {
+     "arquivo": "legado/parte1/README.md",
+     "linha": 51,
+     "nota": "M3 pode parar em ponto diferente conforme o processador"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 142,
+     "nota": "E1-03-02: o mesmo kf.c com outras opções muda a log-verossimilhança em 1,7e-8"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Requisitos declarados pela autora, item 3; Registro de execução: máquina e versões no manifesto; Reprodutibilidade)",
+   "acao_sugerida": "na etapa simulacao, quando nucleo = 'c', registrar no manifesto (observação ou campo próprio) a primeira linha de '<compilador> --version', o comando de compilação e a soma de verificação da biblioteca carregada; se a consulta falhar, registrar que não foi possível. Opcional: incluir a versão do compilador na chave do arquivo compilado. Não muda a conta nem as opções de compilação. Se o construtor entender que isto excede a lista de campos do manifesto em kb/50, pode contestar."
+  },
+  {
+   "id": "P1-REV-005",
+   "severidade": "bloqueante",
+   "estado": "aberta",
+   "descricao": "As quatro funções de figura migradas não têm teste de regressão. fig_series_do_exemplo e fig_efeito_e_variancias_do_exemplo (Figuras 2.2 e 2.3) não são chamadas por nenhum teste além da fumaça da CLI; fig_efeito_por_dia e fig_variancia_por_dia (Figuras 2.4 a 2.9) só têm o teste de que seis PDF são gravados. Nada verifica que o que é desenhado (séries, limites, faixas, rótulos) é o do código antigo. Na Parte 3 as figuras migradas são comparadas com as do legado elemento a elemento.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 72,
+     "nota": "fig_series_do_exemplo, migrada de exemplo_kalman.py:173-208; linha 115: fig_efeito_e_variancias_do_exemplo"
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 241,
+     "nota": "fig_efeito_por_dia; linha 274: fig_variancia_por_dia"
+    },
+    {
+     "arquivo": "tests/unitarios/test_parte1_figuras_e_infra.py",
+     "linha": 23,
+     "nota": "único teste das Figuras 2.4 a 2.9: nomes e tamanho dos PDF"
+    },
+    {
+     "arquivo": "tests/regressao/test_figuras_e_tabelas.py",
+     "linha": 96,
+     "nota": "Parte 3: _par_de_figuras compara a figura nova com a do legado"
+    },
+    {
+     "arquivo": "legado/parte1/exemplo_kalman.py",
+     "linha": 173,
+     "nota": "fig_series(mu, Y, res, saida) é chamável com caminho temporário; linha 211: fig_tau_variancias"
+    },
+    {
+     "arquivo": "legado/parte1/figuras_cap1.py",
+     "linha": 3,
+     "nota": "importa pandas e desenha ao ser importado (linhas 70-76): não é importável no ambiente atual"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: 'A prova é um teste de regressão'; Testes: regressão contra legado/, onde existir)",
+   "acao_sugerida": "Figuras 2.2 e 2.3: chamar as funções antigas (fixture legado_kalman, saída em pasta temporária) e as novas com os mesmos dados e comparar os elementos desenhados (dados das linhas e dos pontos, limites, rótulos, cores), como _par_de_figuras da Parte 3; para isso as funções novas podem devolver a figura antes de gravar, ou ter a montagem separada da gravação. Figuras 2.4 a 2.9: como figuras_cap1.py não é importável sem pandas, comparar os elementos desenhados com as colunas do CSV guardado e com as constantes de figuras_cap1.py (limites, faixas de sexta a domingo, estilos), e declarar em docs/escolhas_de_implementacao.md que a regressão é contra os dados e não contra a função antiga. Não alterar aparência."
+  },
+  {
+   "id": "P1-REV-006",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "Estruturas com campos fixos circulam como dicionários soltos, alguns com chaves de uma letra: resultados_do_exemplo devolve dicionário com onze chaves, lido por r[\"...\"] em etapas.py; confere_periodo_2 devolve chaves 'P11', 'P21', 'PCt', 'F2', 'K2', 'P22', 'a11', 'v2', 'a22'; cada número do texto é um dicionário com doze campos montado por _registro; as medidas das tabelas são dicionários.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 268,
+     "nota": "dict de resultados_do_exemplo"
+    },
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 153,
+     "nota": "dict(P11=..., K2=..., a22=...)"
+    },
+    {
+     "arquivo": "src/abssm/parte1/numeros.py",
+     "linha": 65,
+     "nota": "registro de um número do texto como dict"
+    },
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 151,
+     "nota": "r = ...; r[\"trajetoria\"], r[\"nivel\"] até a linha 171"
+    },
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 100,
+     "nota": "medidas como dict; idem linhas 109 e 120"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Padrões de engenharia, Funções e módulos: estruturas com campos fixos viram dataclass; Nomes)",
+   "acao_sugerida": "dataclass ResultadosDoExemplo, Periodo2Exato (campos cov_filtrada_1, cov_predita_2, ganho_2, ...; os nomes antigos ficam só na gravação do JSON, se for preciso manter as chaves), NumeroDoTexto e as medidas; os testes existentes garantem que os números não mudam"
+  },
+  {
+   "id": "P1-REV-007",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "Constantes da Parte 1 definidas em mais de um módulo, sem que um derive do outro: a lista de cenários, a dimensão máxima do estado de kf.c, os nomes dos modelos e as listas de modelos.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 14,
+     "nota": "CENARIOS_DE_EFEITO_CONSTANTE e CENARIOS (linha 15) repetem parametros.CENARIOS (parametros.py:20); a linha 184 ainda testa cenario[1] == 'C'"
+    },
+    {
+     "arquivo": "src/abssm/parte1/parametros.py",
+     "linha": 27,
+     "nota": "DIMENSAO_MAXIMA_DO_ESTADO = 12, também em filtro.py:30"
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 201,
+     "nota": "NOMES_DOS_CONSTANTES igual a tabelas.NOMES_DOS_MODELOS_CONSTANTES (tabelas.py:16)"
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 305,
+     "nota": "DINAMICOS e CONSTANTES repetem tabelas.MODELOS_DINAMICOS (tabelas.py:18)"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Padrões de engenharia, Funções e módulos)",
+   "acao_sugerida": "um só lugar (parametros.py ou um modulo cenarios/modelos da parte1) e importação nos demais; listas derivadas de CENARIOS pela segunda letra"
+  },
+  {
+   "id": "P1-REV-008",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "Remissões erradas em docstrings e no mapa, que levam o leitor ao registro errado: tabelas.py cita E1-G-05 (que é 'o filtro não reutiliza nucleo.kalman') para o formato em LaTeX das Tabelas 2.2 e 2.3, cujo registro é E1-02-01; numeros.py diz 'E1-08-01 a E1-08-12' e existe E1-08-13; no mapa, a meia-vida aparece com entrada [gerador], mas a função lê [numeros_do_texto] persistencia_da_meia_vida, e as 'médias' de ctx:2435 estão atribuídas a numeros_do_custo_do_efeito_variavel, quando saem de numeros_do_vies. (A remissão errada de parametros.py:24 já está em P1-VAL-001.)",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 223,
+     "nota": "E1-G-05; idem linha 238"
+    },
+    {
+     "arquivo": "src/abssm/parte1/numeros.py",
+     "linha": 6,
+     "nota": "E1-08-01 a E1-08-12"
+    },
+    {
+     "arquivo": "docs/mapa_figuras.md",
+     "linha": 150,
+     "nota": "meia-vida: entrada [gerador]"
+    },
+    {
+     "arquivo": "docs/mapa_figuras.md",
+     "linha": 155,
+     "nota": "médias e 'cerca de 35% acima' na mesma função"
+    },
+    {
+     "arquivo": "src/abssm/parte1/numeros.py",
+     "linha": 238,
+     "nota": "as médias de ctx:2435 são calculadas em numeros_do_vies"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Requisitos declarados pela autora, itens 4 e 5; docstring cita a origem); CLAUDE.md, regra 2",
+   "acao_sugerida": "corrigir as quatro remissões; nenhum código muda"
+  },
+  {
+   "id": "P1-REV-009",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "A lógica de retomada existe duas vezes: src/abssm/infra/retomada.py é cópia das funções internas de src/abssm/parte3/etapas.py. O construtor registrou o motivo (E1-G-08: não mexer em código já aprovado); fica como melhoria para quando a Parte 3 puder ser tocada.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/infra/retomada.py",
+     "linha": 20,
+     "nota": "assinatura, le_parcial, grava_parcial, retoma, atualiza_tempo_do_parcial"
+    },
+    {
+     "arquivo": "src/abssm/parte3/etapas.py",
+     "linha": 56,
+     "nota": "_assinatura, _le_parcial, _normaliza, _retoma, _atualiza_tempo_do_parcial (até a linha 97)"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 123,
+     "nota": "E1-G-08"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Arquitetura-alvo: infra/ é o que as partes compartilham)",
+   "acao_sugerida": "a Parte 3 passa a importar abssm.infra.retomada e remove as cópias internas; a regressão de ponta a ponta e o teste de retomada da Parte 3 garantem o mesmo comportamento"
+  },
+  {
+   "id": "P1-REV-010",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "A biblioteca compilada do filtro fica, por padrão, na pasta temporária do sistema, com nome previsível, e é carregada por ctypes se já existir. Em Linux essa pasta é compartilhada entre usuários (qualquer um pode deixar ali um arquivo com esse nome) e é apagada na reinicialização; a pasta fica fora do que o repositório controla.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/filtro.py",
+     "linha": 82,
+     "nota": "tempfile.gettempdir() / 'abssm_compilado'"
+    },
+    {
+     "arquivo": "src/abssm/parte1/filtro.py",
+     "linha": 99,
+     "nota": "se o arquivo existe, é carregado sem conferência (linha 112)"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 143,
+     "nota": "E1-03-03"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Reprodutibilidade; Erros e validação)",
+   "acao_sugerida": "padrão em pasta do próprio usuário ou do repositório fora do controle de versão (por exemplo resultados/.compilado/ ou a pasta de cache do usuário), mantendo a variável ABSSM_PASTA_DE_COMPILACAO; atualizar E1-03-03. O binário e os números não mudam."
+  }
+ ],
+ "lacunas": []
+}

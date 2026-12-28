@@ -26,10 +26,17 @@ abssm = "abssm.cli:principal"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+# O núcleo em C do filtro da Parte 1 é compilado na primeira execução a partir desta fonte (cópia de
+# legado/parte1/kf.c); ela precisa acompanhar o pacote instalado.
+[tool.setuptools.package-data]
+abssm = ["parte1/kf.c"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 # O código antigo é importado pelos testes de regressão sem ser alterado; os módulos de legado/parte3 se
 # importam pelo nome, por isso a pasta entra no caminho de importação dos testes (e só dos testes).
+# Os programas de legado/parte1 são importados pelo caminho do arquivo (tests/conftest.py): sim_cap1.py grava
+# kf.so ao lado de si mesmo quando é importado, por isso os testes importam uma cópia feita em pasta temporária.
 pythonpath = ["legado/parte3"]
 markers = [
     "lento: regressão de ponta a ponta contra o código antigo, com otimizações (dezenas de segundos)",
