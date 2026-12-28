@@ -73,8 +73,8 @@ def exemplo(par1):
 
 def test_tabela_2_2(exemplo):
     for t, (nivel, controle, tratamento, contraste) in enumerate(TABELA_2_2):
-        assert (exemplo["nivel"][t], exemplo["medias"][t, 0], exemplo["medias"][t, 1]) == (nivel, controle, tratamento)
-        assert round(exemplo["contrastes"][t], 2) == contraste
+        assert (exemplo.nivel[t], exemplo.medias[t, 0], exemplo.medias[t, 1]) == (nivel, controle, tratamento)
+        assert round(exemplo.contrastes[t], 2) == contraste
 
 
 # ----------------------------------------------------------------------------- Tabela 2.3 (ctx:1856-1862)
@@ -92,7 +92,7 @@ TABELA_2_3 = [
 @pytest.mark.parametrize("t", range(6))
 def test_tabela_2_3(exemplo, t):
     v0, v1, linha_nivel, linha_efeito, nivel, efeito, predita, filtrada, variancia_efeito = TABELA_2_3[t]
-    f = exemplo["trajetoria"]
+    f = exemplo.trajetoria
     if v0 is not None:
         assert (round(f.inovacao[t, 0], 3), round(f.inovacao[t, 1], 3)) == (v0, v1)
     assert tuple(np.round(f.ganho[t, 0], 3)) == linha_nivel
@@ -104,9 +104,9 @@ def test_tabela_2_3(exemplo, t):
 
 def test_tabelas_2_2_e_2_3_em_latex(exemplo):
     """As linhas gravadas trazem as células do texto, com vírgula decimal."""
-    dados = tabelas.tabela_dados_do_exemplo(exemplo["nivel"], exemplo["medias"])
+    dados = tabelas.tabela_dados_do_exemplo(exemplo.nivel, exemplo.medias)
     assert dados[0] == "1 & $10{,}00$ & $10{,}11$ & $10{,}54$ & $0{,}43$ \\\\"
-    filtro = tabelas.tabela_filtro_do_exemplo(exemplo["trajetoria"])
+    filtro = tabelas.tabela_filtro_do_exemplo(exemplo.trajetoria)
     assert filtro[0].startswith("1 & --- & --- & ($1{,}000$; $0{,}000$) & ($-1{,}000$; $1{,}000$) & $10{,}110$")
     assert "$\\infty$ / $0{,}0500$ & $0{,}1000$" in filtro[0]
     assert filtro[5] == ("6 & $-0{,}415$ & $-0{,}287$ & ($0{,}498$; $0{,}331$) & ($-0{,}167$; $0{,}167$) & $9{,}483$ & "
@@ -115,33 +115,33 @@ def test_tabelas_2_2_e_2_3_em_latex(exemplo):
 
 def test_equacao_2_32_periodo_1(exemplo):
     """a_{1|1} = (10,11; 0,43) e P_{1|1} = [[0,05, -0,05], [-0,05, 0,10]] (ctx:1835-1844)."""
-    f = exemplo["trajetoria"]
+    f = exemplo.trajetoria
     assert np.round(f.estado_filtrado[0], 2).tolist() == [10.11, 0.43]
     assert np.round(f.cov_filtrada[0], 2).tolist() == [[0.05, -0.05], [-0.05, 0.10]]
 
 
 def test_apendice_a5_em_fracoes_exatas(exemplo):
     """(A.10)-(A.12): P_{2|1}, F_2^{-1}, K_2 e P_{2|2} (ctx:6142-6210; especificação, Seção 2)."""
-    exato = exemplo["periodo_2_exato"]
+    exato = exemplo.periodo_2_exato
     F = Fraction
-    assert exato["P21"] == [[F(3, 20), F(-1, 20)], [F(-1, 20), F(1, 10)]]
-    assert exato["Finv"] == [[F(20, 3), F(-10, 3)], [F(-10, 3), F(20, 3)]]          # (10/3) [[2, -1], [-1, 2]]
-    assert exato["K2"] == [[F(2, 3), F(1, 6)], [F(-1, 2), F(1, 2)]]
-    assert exato["P22"] == [[F(1, 30), F(-1, 40)], [F(-1, 40), F(1, 20)]]
+    assert exato.cov_predita_2 == [[F(3, 20), F(-1, 20)], [F(-1, 20), F(1, 10)]]
+    assert exato.inversa_da_inovacao_2 == [[F(20, 3), F(-10, 3)], [F(-10, 3), F(20, 3)]]          # (10/3) [[2, -1], [-1, 2]]
+    assert exato.ganho_2 == [[F(2, 3), F(1, 6)], [F(-1, 2), F(1, 2)]]
+    assert exato.cov_filtrada_2 == [[F(1, 30), F(-1, 40)], [F(-1, 40), F(1, 20)]]
     # ctx:1850: mu = 10,258, tau = 0,35, P_tautau = 0,05
-    assert (round(float(exato["a22"][0]), 3), float(exato["a22"][1]), float(exato["P22"][1][1])) == (10.258, 0.35, 0.05)
+    assert (round(float(exato.estado_filtrado_2[0]), 3), float(exato.estado_filtrado_2[1]), float(exato.cov_filtrada_2[1][1])) == (10.258, 0.35, 0.05)
 
 
 def test_ganho_do_periodo_1_com_variancia_inicial_finita(exemplo):
     """Com kappa = 1e4, as entradas de K_1 diferem de C^{-1} em menos de 2e-5 (ctx:1833)."""
-    diferenca = np.abs(exemplo["ganho_do_periodo_1_com_variancia_finita"] - np.array([[1.0, 0.0], [-1.0, 1.0]]))
+    diferenca = np.abs(exemplo.ganho_do_periodo_1_com_variancia_finita - np.array([[1.0, 0.0], [-1.0, 1.0]]))
     assert diferenca.max() < 2e-5
 
 
 def test_intervalo_do_ultimo_periodo(exemplo):
     """tau_{6|6} = 0,2433 e intervalo 0,243 +- 0,253 (ctx:1887)."""
-    assert round(exemplo["efeito_final"], 4) == 0.2433
-    assert (round(exemplo["efeito_final"], 3), round(exemplo["meia_largura_do_intervalo"], 3)) == (0.243, 0.253)
+    assert round(exemplo.efeito_final, 4) == 0.2433
+    assert (round(exemplo.efeito_final, 3), round(exemplo.meia_largura_do_intervalo, 3)) == (0.243, 0.253)
 
 
 def test_regime_estacionario(par1):
@@ -213,8 +213,8 @@ def _celulas(linha):
 @pytest.mark.parametrize("cenario, modelo", list(TABELA_2_6))
 def test_tabela_2_6(par1, guardados_parte1, cenario, modelo):
     m = tabelas.medidas_tau_constante(guardados_parte1["repeticoes"], cenario, modelo, par1.medidas.quantil_do_intervalo)
-    obtido = (tabelas.com_virgula(m["reqm"], 3), tabelas.com_virgula(m["razao_de_variancias"], 2),
-              tabelas.com_virgula(m["cobertura"], 1))
+    obtido = (tabelas.com_virgula(m.reqm, 3), tabelas.com_virgula(m.razao_de_variancias, 2),
+              tabelas.com_virgula(m.cobertura, 1))
     assert obtido == TABELA_2_6[cenario, modelo]
 
 
@@ -246,8 +246,8 @@ def registros(par1, guardados_parte1):
 
 def test_todos_os_numeros_do_texto_conferem(registros):
     assert len(registros) == 58
-    assert [r["id"] for r in registros] == [f"N1-{i:02d}" for i in range(1, 59)]
-    assert [r["id"] for r in registros if r["confere"] is not True] == []
+    assert [r.id for r in registros] == [f"N1-{i:02d}" for i in range(1, 59)]
+    assert [r.id for r in registros if r.confere is not True] == []
 
 
 @pytest.mark.parametrize("identificador, impresso", [
@@ -258,16 +258,16 @@ def test_todos_os_numeros_do_texto_conferem(registros):
     ("N1-53", "24,5"), ("N1-54", "0,297"), ("N1-55", "0,300"), ("N1-56", "54")])
 def test_numero_do_texto(registros, identificador, impresso):
     """O valor calculado, arredondado meio para cima às casas impressas, é o do texto (conferência direta)."""
-    registro = next(r for r in registros if r["id"] == identificador)
-    assert registro["impresso"] == impresso
-    assert tabelas.com_virgula(registro["valor"], registro["casas"]) == impresso
+    registro = next(r for r in registros if r.id == identificador)
+    assert registro.impresso == impresso
+    assert tabelas.com_virgula(registro.valor, registro.casas) == impresso
 
 
 def test_numeros_do_perfil_rapido_nao_sao_comparados(registros, par1, guardados_parte1):
     g = guardados_parte1
     rapidos = numeros.numeros_do_texto(par1, g["repeticoes"], g["sensibilidade"], g["checagem"], g["diario"], False)
-    assert all(r["confere"] is None for r in rapidos if r["depende_da_simulacao"])
-    assert all(r["confere"] is True for r in rapidos if not r["depende_da_simulacao"])
+    assert all(r.confere is None for r in rapidos if r.depende_da_simulacao)
+    assert all(r.confere is True for r in rapidos if not r.depende_da_simulacao)
 
 
 def test_criterio_de_phi_no_limite_e_o_da_lacuna(par1, guardados_parte1):

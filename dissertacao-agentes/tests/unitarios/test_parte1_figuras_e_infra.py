@@ -20,19 +20,35 @@ def test_nomes_das_figuras_trazem_o_numero_do_texto():
         assert nome.startswith(f"fig_{numero.replace('.', '_')}_") and nome.endswith(".pdf")
 
 
-def test_figuras_da_simulacao_gravam_seis_pdf(guardados_parte1, tmp_path):
-    gravados = figuras.figuras_da_simulacao(guardados_parte1["diario"], tmp_path)
+def _grava_figuras_da_simulacao(diario, pasta, par):
+    return figuras.figuras_da_simulacao(diario, pasta, par.gerador.efeito_longo_prazo,
+                                        par.gerador.dias_da_semana_com_fator, par.estimacao.periodo_sazonal)
+
+
+def test_figuras_da_simulacao_gravam_seis_pdf(guardados_parte1, tmp_path, par1):
+    gravados = _grava_figuras_da_simulacao(guardados_parte1["diario"], tmp_path, par1)
     assert [caminho.name for caminho in gravados] == list(figuras.ARQUIVOS_DA_SIMULACAO.values())
     for caminho in gravados:
         assert caminho.read_bytes().startswith(b"%PDF") and caminho.stat().st_size > 5000
 
 
-def test_figura_nao_altera_a_configuracao_global_do_matplotlib(guardados_parte1, tmp_path):
+def test_figura_nao_altera_a_configuracao_global_do_matplotlib(guardados_parte1, tmp_path, par1):
     import matplotlib
+    import matplotlib.pyplot as plt
 
-    antes = dict(matplotlib.rcParams)
-    figuras.figuras_da_simulacao(guardados_parte1["diario"], tmp_path)
+    antes, abertas = dict(matplotlib.rcParams), plt.get_fignums()
+    _grava_figuras_da_simulacao(guardados_parte1["diario"], tmp_path, par1)
     assert dict(matplotlib.rcParams) == antes
+    assert plt.get_fignums() == abertas                      # as figuras gravadas são fechadas
+
+
+@pytest.mark.parametrize("n_dias, dias, periodo, esperado", [
+    (30, (5, 6, 7), 7, [(4.5, 7.5), (11.5, 14.5), (18.5, 21.5), (25.5, 28.5)]),     # figuras_cap1.py:60
+    (14, (6, 7), 7, [(5.5, 7.5), (12.5, 14.5)]),
+    (9, (7, 1), 7, [(0.5, 1.5), (6.5, 8.5)]),                                       # domingo e segunda: faixa emendada
+    (5, (), 7, [])])
+def test_faixas_dos_dias_com_fator(n_dias, dias, periodo, esperado):
+    assert figuras.faixas_dos_dias_com_fator(n_dias, dias, periodo) == esperado
 
 
 # ----------------------------------------------------------------------------- tabelas e arredondamento
@@ -152,6 +168,66 @@ def test_compilador_ausente_da_erro_claro(par1, tmp_path, raiz, monkeypatch):
         filtro.cria_filtro(par.filtro)
 
 
-def test_biblioteca_compilada_fica_fora_do_repositorio(filtro_c, raiz):
+def test_biblioteca_compilada_fica_fora_do_codigo_versionado(filtro_c, raiz):
     """kf.so não é gravado em src/ nem em legado/ (o código antigo o grava ao lado de sim_cap1.py)."""
     assert not list((raiz / "src").rglob("*.so")) and not list((raiz / "legado" / "parte1").glob("*.so"))
+
+
+def test_pasta_padrao_da_biblioteca_compilada(raiz, monkeypatch, tmp_path):
+    """Padrão: resultados/.compilado no repositório (fora do controle de versão), não a pasta temporária do
+    sistema; a variável de ambiente continua valendo (E1-03-03)."""
+    monkeypatch.delenv(filtro.VARIAVEL_DA_PASTA_DE_COMPILACAO, raising=False)
+    assert filtro._pasta_de_compilacao() == raiz / "resultados" / ".compilado"
+    ignorados = (raiz / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert "resultados/" in ignorados
+    monkeypatch.setenv(filtro.VARIAVEL_DA_PASTA_DE_COMPILACAO, str(tmp_path))
+    assert filtro._pasta_de_compilacao() == tmp_path
+
+
+def test_identificacao_do_nucleo_compilado(filtro_c, par1):
+    """Versão do compilador, comando sem caminhos e soma de verificação da biblioteca carregada."""
+    from abssm.infra.es import soma_de_verificacao
+
+    nucleo = filtro.identifica_nucleo_compilado(par1.filtro)
+    assert nucleo.versao_do_compilador and nucleo.versao_do_compilador != filtro.VERSAO_DESCONHECIDA
+    assert nucleo.comando == f"gcc -O3 -march=native -shared -fPIC kf.c -o {nucleo.arquivo} -lm"       # sim:9-10
+    assert nucleo.sha256 == soma_de_verificacao(filtro._pasta_de_compilacao() / nucleo.arquivo)
+
+
+def test_versao_do_compilador_entra_no_nome_da_biblioteca(par1, monkeypatch):
+    """Trocar de compilador com o mesmo nome de comando gera outra biblioteca, em vez de reaproveitar a antiga."""
+    cfg = par1.filtro
+    argumentos = (cfg.compilador, cfg.opcoes_de_compilacao, cfg.bibliotecas)
+    monkeypatch.setitem(filtro._versoes_consultadas, cfg.compilador, "compilador A 1.0")
+    com_a = filtro._arquivo_da_biblioteca(*argumentos)
+    monkeypatch.setitem(filtro._versoes_consultadas, cfg.compilador, "compilador B 2.0")
+    assert filtro._arquivo_da_biblioteca(*argumentos) != com_a
+
+
+def test_compilador_sem_versao_fica_registrado_como_desconhecido():
+    assert filtro.versao_do_compilador("compilador_que_nao_existe") == filtro.VERSAO_DESCONHECIDA
+
+
+def test_tolerancias_fora_da_configuracao_estao_na_lista_de_escolhas(raiz):
+    """As constantes de tolerância escritas no código citam um registro que existe e trata delas (P1-VAL-001)."""
+    from abssm.parte1 import numeros, parametros
+
+    escolhas = (raiz / "docs" / "escolhas_de_implementacao.md").read_text(encoding="utf-8")
+    linhas = {linha.split("|")[1].strip(): linha for linha in escolhas.splitlines() if linha.startswith("| E1-")}
+    assert parametros.TOLERANCIA_DE_VALIDACAO_DA_CONFIGURACAO == 1e-12 and "1e-12" in linhas["E1-G-13"]
+    assert tabelas.FOLGA_DO_ARREDONDAMENTO == 1e-9 and "1e-9" in linhas["E1-G-14"] and "tab:20" in linhas["E1-G-14"]
+    assert numeros.FOLGA_RELATIVA_DA_COMPARACAO == 1e-6 and "1e-6" in linhas["E1-08-11"]
+    assert "10⁶" in linhas["E1-02-02"] or "1 000 000" in linhas["E1-02-02"] or "1000000" in linhas["E1-02-02"]
+
+
+def test_constantes_dos_cenarios_e_dos_modelos_tem_uma_so_definicao():
+    """tabelas e figuras usam os objetos de abssm.parte1.parametros (P1-REV-007)."""
+    from abssm.parte1 import parametros
+
+    assert tabelas.CENARIOS is parametros.NOMES_DOS_CENARIOS == ("DC", "DN", "DQ", "EC", "EN", "EQ")
+    assert tabelas.CENARIOS_DE_EFEITO_CONSTANTE is parametros.CENARIOS_DE_EFEITO_CONSTANTE == ("DC", "EC")
+    assert tabelas.MODELOS_DINAMICOS is figuras.MODELOS_DINAMICOS is parametros.MODELOS_DINAMICOS
+    assert tabelas.NOMES_DOS_MODELOS_CONSTANTES is figuras.NOMES_DOS_MODELOS_CONSTANTES
+    assert filtro.DIMENSAO_MAXIMA_DO_ESTADO is parametros.DIMENSAO_MAXIMA_DO_ESTADO
+    assert (parametros.CENARIOS_DA_BASE_DETERMINISTICA, parametros.CENARIOS_DA_BASE_ESTOCASTICA) == (
+        ("DC", "DN", "DQ"), ("EC", "EN", "EQ"))

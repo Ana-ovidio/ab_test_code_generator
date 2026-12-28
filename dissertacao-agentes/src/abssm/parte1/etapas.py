@@ -10,7 +10,7 @@ simulacao na pasta de resultados.
 """
 import logging
 import math
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from fractions import Fraction
 from pathlib import Path
 
@@ -23,7 +23,7 @@ from abssm.infra.es import grava_json, grava_texto
 from abssm.infra.paralelo import Mapeador
 from abssm.infra.registro import Execucao
 from abssm.infra.tabular import le_csv, texto_csv
-from abssm.parte1 import comparacao, estudo, exemplo_filtro, exemplos, numeros, tabelas
+from abssm.parte1 import comparacao, estudo, exemplo_filtro, exemplos, filtro, numeros, tabelas
 from abssm.parte1.parametros import raiz_do_repositorio
 
 _registro = logging.getLogger(__name__)
@@ -97,8 +97,23 @@ def _comparavel(ctx):
     return ctx.fonte == "guardados" or ctx.parametros.perfil == "completo"
 
 
+def caminho_para_registro(caminho):
+    """Caminho como vai para o manifesto, o log e os arquivos de saída: sem a pasta pessoal de quem roda.
+
+    Relativo à raiz do repositório quando o arquivo está nela (por exemplo, legado/parte1/monte_carlo_cap1.csv);
+    senão, relativo à pasta de trabalho; senão, só o nome do arquivo. Mesma convenção dos arquivos gravados
+    (abssm.infra.registro; docs/escolhas_de_implementacao.md, E3-G-04).
+    """
+    absoluto = Path(caminho).resolve()
+    for base in (raiz_do_repositorio(), Path.cwd().resolve()):
+        if absoluto.is_relative_to(base):
+            return absoluto.relative_to(base).as_posix()
+    return absoluto.name
+
+
 def _registra_fonte(ex, ctx, caminhos):
-    ex.registra_observacao(f"fonte dos resultados: {ctx.fonte} ({', '.join(str(c) for c in caminhos)})")
+    ex.registra_observacao(
+        f"fonte dos resultados: {ctx.fonte} ({', '.join(caminho_para_registro(c) for c in caminhos)})")
     if not _comparavel(ctx):
         ex.registra_observacao("perfil rápido: os números não são os da dissertação e não se comparam com o texto")
 
@@ -149,25 +164,27 @@ def etapa_exemplo_filtro(ctx):
                              periodos_anteriores=cfg.semente + cfg.incremento_da_semente_dos_periodos_anteriores)
         ex.registra_replicas(realizacoes=1)
         r = exemplo_filtro.resultados_do_exemplo(cfg)
-        trajetoria = r["trajetoria"]
+        trajetoria = r.trajetoria
         dados = dict(
-            nivel=r["nivel"].tolist(), medias=r["medias"].tolist(), contrastes=r["contrastes"].tolist(),
+            nivel=r.nivel.tolist(), medias=r.medias.tolist(), contrastes=r.contrastes.tolist(),
             filtro={nome: [_matriz(valor) if np.ndim(valor) == 2 else np.asarray(valor).tolist()
                            for valor in getattr(trajetoria, nome)] for nome in trajetoria.__dataclass_fields__},
-            ganho_do_periodo_1_com_variancia_finita=_matriz(r["ganho_do_periodo_1_com_variancia_finita"]),
-            estado_do_periodo_1_com_variancia_finita=r["estado_do_periodo_1_com_variancia_finita"].tolist(),
-            periodo_2_em_fracoes={nome: _fracoes_em_texto(valor) for nome, valor in r["periodo_2_exato"].items()},
-            efeito_final=float(r["efeito_final"]), meia_largura_do_intervalo=float(r["meia_largura_do_intervalo"]),
-            tamanhos_variando=r["tamanhos_variando"], periodos_anteriores=r["periodos_anteriores"])
+            ganho_do_periodo_1_com_variancia_finita=_matriz(r.ganho_do_periodo_1_com_variancia_finita),
+            estado_do_periodo_1_com_variancia_finita=r.estado_do_periodo_1_com_variancia_finita.tolist(),
+            # chaves do programa antigo (P11, K2, ...), para o arquivo gravado não mudar de formato
+            periodo_2_em_fracoes={nome: _fracoes_em_texto(valor)
+                                  for nome, valor in r.periodo_2_exato.com_as_chaves_do_programa_antigo().items()},
+            efeito_final=float(r.efeito_final), meia_largura_do_intervalo=float(r.meia_largura_do_intervalo),
+            tamanhos_variando=asdict(r.tamanhos_variando), periodos_anteriores=asdict(r.periodos_anteriores))
         ex.registra_arquivo(grava_json(ctx.pasta / ARQ_EXEMPLO_FILTRO, dados))
         ex.registra_arquivo(grava_texto(ctx.pasta_tabelas / TABELAS_DO_EXEMPLO["2.2"],
-                                        "\n".join(tabelas.tabela_dados_do_exemplo(r["nivel"], r["medias"])) + "\n"))
+                                        "\n".join(tabelas.tabela_dados_do_exemplo(r.nivel, r.medias)) + "\n"))
         ex.registra_arquivo(grava_texto(ctx.pasta_tabelas / TABELAS_DO_EXEMPLO["2.3"],
                                         "\n".join(tabelas.tabela_filtro_do_exemplo(trajetoria)) + "\n"))
         ex.registra_arquivo(figuras_parte1.fig_series_do_exemplo(
-            r["nivel"], r["medias"], trajetoria, cfg.efeito, ctx.pasta_figuras / figuras_parte1.ARQUIVOS_DO_EXEMPLO["2.2"]))
+            r.nivel, r.medias, trajetoria, cfg.efeito, ctx.pasta_figuras / figuras_parte1.ARQUIVOS_DO_EXEMPLO["2.2"]))
         ex.registra_arquivo(figuras_parte1.fig_efeito_e_variancias_do_exemplo(
-            r["medias"], trajetoria, cfg.efeito, cfg.quantil_do_intervalo,
+            r.medias, trajetoria, cfg.efeito, cfg.quantil_do_intervalo,
             ctx.pasta_figuras / figuras_parte1.ARQUIVOS_DO_EXEMPLO["2.3"]))
 
 
@@ -176,11 +193,27 @@ def _texto_do_resumo(par, monte_carlo, descarte8):
     rep, medidas = par.repeticoes, par.medidas
     ee = tabelas.resumo_ee_na_novidade(monte_carlo, medidas, "EN", rep.repeticoes_ee_novidade)
     linhas = tabelas.linhas_do_resumo(monte_carlo, medidas, rep.repeticoes_dinamicas)
-    linhas.append(f"EN ee constante: media={ee['media_da_estimativa']:.4f} efeito medio={ee['efeito_medio_acumulado']:.4f} "
-                  f"cob tau_bar={ee['cobertura_de_tau_bar']:.1f}")
+    linhas.append(f"EN ee constante: media={ee.media_da_estimativa:.4f} efeito medio={ee.efeito_medio_acumulado:.4f} "
+                  f"cob tau_bar={ee.cobertura_de_tau_bar:.1f}")
     linhas.append(f"descarte {par.filtro.periodos_fora_na_sensibilidade}")
     linhas += tabelas.linhas_do_resumo(descarte8, medidas, rep.repeticoes_dinamicas)
     return "\n".join(linhas) + "\n"
+
+
+def _registra_nucleo_do_filtro(ex, cfg):
+    """Registra no manifesto qual núcleo do filtro a simulação usa e, no núcleo em C, o que o compilou.
+
+    As estimativas por máxima verossimilhança mudam com o compilador e as opções (legado/parte1/README.md:51);
+    o texto relata "C (GCC 13.3)" (contexto/dissertacao_AnaOvidio.txt:2390) e o nome do comando da configuração
+    não basta para saber o que rodou (no macOS, "gcc" é o Clang da Apple).
+    """
+    ex.registra_observacao(f"núcleo do filtro: {cfg.nucleo}")
+    if cfg.nucleo != "c":
+        return
+    nucleo = filtro.identifica_nucleo_compilado(cfg)
+    ex.registra_observacao(f"compilador do filtro em C: {nucleo.versao_do_compilador}")
+    ex.registra_observacao(f"comando de compilação: {nucleo.comando}")
+    ex.registra_observacao(f"biblioteca carregada: {nucleo.arquivo}, sha256 {nucleo.sha256}")
 
 
 def etapa_simulacao(ctx):
@@ -195,7 +228,7 @@ def etapa_simulacao(ctx):
         ex.registra_replicas(versoes_dinamicas=rep.repeticoes_dinamicas, tau_constante=rep.repeticoes_constantes,
                              ee_na_novidade=rep.repeticoes_ee_novidade, checagem_por_cenario=rep.repeticoes_da_checagem,
                              sensibilidade=rep.repeticoes_da_sensibilidade)
-        ex.registra_observacao(f"núcleo do filtro: {par.filtro.nucleo}")
+        _registra_nucleo_do_filtro(ex, par.filtro)
         parcial = retomada.le_parcial(arq_parcial, assinatura, ctx.do_zero)
         prontas = dict(parcial["resultados"]) if parcial else {}
         if parcial:
@@ -230,7 +263,10 @@ def etapa_figuras(ctx):
     with ctx.execucao("figuras") as ex:
         caminho = caminhos_dos_resultados(ctx)["diario"]
         _registra_fonte(ex, ctx, [caminho])
-        for arquivo in figuras_parte1.figuras_da_simulacao(le_csv(caminho), ctx.pasta_figuras):
+        gerador, estimacao = ctx.parametros.gerador, ctx.parametros.estimacao
+        for arquivo in figuras_parte1.figuras_da_simulacao(
+                le_csv(caminho), ctx.pasta_figuras, gerador.efeito_longo_prazo, gerador.dias_da_semana_com_fator,
+                estimacao.periodo_sazonal):
             ex.registra_arquivo(arquivo)
 
 
@@ -259,14 +295,15 @@ def etapa_numeros(ctx):
         lidos = {bloco: le_csv(caminho) for bloco, caminho in caminhos.items()}
         registros = numeros.numeros_do_texto(par, lidos["repeticoes"], lidos["sensibilidade"], lidos["checagem"],
                                              lidos["diario"], _comparavel(ctx))
-        divergentes = [registro["id"] for registro in registros if registro["confere"] is False]
+        divergentes = [registro.id for registro in registros if registro.confere is False]
         if divergentes:
             _registro.warning("números que NÃO coincidem com o texto: %s", divergentes)
         _registro.info("números do texto: %d itens, %d comparados, %d divergentes", len(registros),
-                       sum(registro["confere"] is not None for registro in registros), len(divergentes))
-        entradas = {bloco: str(caminho) for bloco, caminho in caminhos.items()}
+                       sum(registro.confere is not None for registro in registros), len(divergentes))
+        entradas = {bloco: caminho_para_registro(caminho) for bloco, caminho in caminhos.items()}
         ex.registra_arquivo(grava_json(ctx.pasta / ARQ_NUMEROS_JSON, _sem_nan(
-            dict(perfil=par.perfil, fonte=ctx.fonte, entradas=entradas, divergentes=divergentes, numeros=registros))))
+            dict(perfil=par.perfil, fonte=ctx.fonte, entradas=entradas, divergentes=divergentes,
+                 numeros=[registro.para_json() for registro in registros]))))
         texto = numeros.tabela_em_markdown(registros, f"`{ctx.fonte}`, perfil `{par.perfil}`")
         ex.registra_arquivo(grava_texto(ctx.pasta / ARQ_NUMEROS_MD, texto))
         if ctx.pasta_docs is not None:

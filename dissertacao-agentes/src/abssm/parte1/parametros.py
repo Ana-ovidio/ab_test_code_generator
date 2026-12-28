@@ -20,10 +20,26 @@ NUCLEOS_DO_FILTRO = ("c", "numpy")
 CENARIOS = {"DC": ("D", "C"), "DN": ("D", "N"), "DQ": ("D", "Q"),
             "EC": ("E", "C"), "EN": ("E", "N"), "EQ": ("E", "Q")}
 
-# Validação de que o perfil semanal soma zero (ctx:2321): tolerância de arredondamento da soma de sete valores
-# em ponto flutuante. Não entra em nenhuma conta (docs/escolhas_de_implementacao.md, E1-G-08).
-TOLERANCIA_DA_SOMA_DO_PERFIL_SEMANAL = 1e-12
-# Dimensão máxima do estado aceita por kf.c (legado/parte1/kf.c:3, MX = 12).
+# Listas derivadas de CENARIOS e nomes dos modelos, definidos uma só vez (tabelas, figuras, números e estudo
+# importam daqui).
+NOMES_DOS_CENARIOS = tuple(CENARIOS)
+CENARIOS_DE_EFEITO_CONSTANTE = tuple(cenario for cenario, (_, efeito) in CENARIOS.items() if efeito == "C")
+CENARIOS_DA_BASE_DETERMINISTICA = tuple(cenario for cenario, (base, _) in CENARIOS.items() if base == "D")
+CENARIOS_DA_BASE_ESTOCASTICA = tuple(cenario for cenario, (base, _) in CENARIOS.items() if base == "E")
+# Versões dinâmicas (ctx:2355-2356; legado/parte1/tabelas_cap1.py:47) e as que têm estimativa do efeito de
+# longo prazo (legado/parte1/tabelas_cap1.py:59). O texto é o sufixo das colunas dos CSV.
+MODELOS_DINAMICOS = ("M1", "M2", "M2c", "M3")
+MODELOS_COM_LONGO_PRAZO = ("M2", "M2c", "M3")
+# Modelos com tau constante: sufixo da coluna -> nome nas tabelas e figuras (legado/parte1/tabelas_cap1.py:15).
+NOMES_DOS_MODELOS_CONSTANTES = {"simples": "Linear simples", "det": "Tendência e sazonalidade determinísticas",
+                                "ee": "Espaço de estados"}
+
+# Tolerância das duas validações de coerência da configuração feitas em ponto flutuante: o perfil semanal soma
+# zero (ctx:2321) e complemento_do_phi_inicial = 1 - phi_inicial. Só decide se a configuração é aceita; não
+# entra em nenhuma conta (escolha: docs/escolhas_de_implementacao.md, E1-G-13).
+TOLERANCIA_DE_VALIDACAO_DA_CONFIGURACAO = 1e-12
+# Dimensão máxima do estado aceita por kf.c (legado/parte1/kf.c:3, MX = 12). Único lugar em que o valor é
+# escrito em Python; abssm.parte1.filtro importa daqui.
 DIMENSAO_MAXIMA_DO_ESTADO = 12
 
 
@@ -80,6 +96,7 @@ class ExemploFiltro:
     variancia_inicial_com_periodos_anteriores: float
     deslocamentos_do_tratamento_antes: tuple
     incremento_da_semente_dos_periodos_anteriores: int
+    denominador_maximo_das_fracoes: int
     tolerancia_do_regime_estacionario: float
     maximo_de_periodos_do_regime: int
 
@@ -312,11 +329,15 @@ def _valida(par, origem):
           f"{origem} [exemplos_lineares]: as atribuições devem conter só 0 e 1")
     exige(exf.n_periodos >= 2 and exf.unidades_por_grupo > 0 and exf.variancia_erro > 0,
           f"{origem} [exemplo_filtro]: exige n_periodos >= 2, unidades_por_grupo > 0 e variancia_erro > 0")
+    exige(isinstance(exf.denominador_maximo_das_fracoes, int) and exf.denominador_maximo_das_fracoes >= 1,
+          f"{origem} [exemplo_filtro]: denominador_maximo_das_fracoes deve ser inteiro >= 1")
+    exige(exf.variancia_inicial_com_periodos_anteriores > 0 and exf.variancia_inicial_da_conferencia > 0,
+          f"{origem} [exemplo_filtro]: as duas variâncias iniciais devem ser positivas")
     exige(len(exf.deslocamentos_do_tratamento_antes) == exf.periodos_anteriores,
           f"{origem} [exemplo_filtro]: deslocamentos_do_tratamento_antes deve ter periodos_anteriores valores")
     exige(len(ger.perfil_semanal) == est.periodo_sazonal,
           f"{origem} [gerador]: perfil_semanal deve ter [estimacao] periodo_sazonal = {est.periodo_sazonal} valores")
-    exige(abs(sum(ger.perfil_semanal)) < TOLERANCIA_DA_SOMA_DO_PERFIL_SEMANAL,
+    exige(abs(sum(ger.perfil_semanal)) < TOLERANCIA_DE_VALIDACAO_DA_CONFIGURACAO,
           f"{origem} [gerador]: perfil_semanal deve somar zero")
     exige(all(1 <= dia <= est.periodo_sazonal for dia in ger.dias_da_semana_com_fator),
           f"{origem} [gerador]: dias_da_semana_com_fator usa 1 = segunda-feira ... {est.periodo_sazonal} = domingo")
@@ -337,7 +358,7 @@ def _valida(par, origem):
               f"{origem} [filtro]: {nome} deve ser inteiro entre 0 e n_dias - 2")
     exige(len(oti.variancias_iniciais) == 4 and all(v > 0 for v in oti.variancias_iniciais),
           f"{origem} [otimizacao]: variancias_iniciais deve ter quatro valores positivos (eta, zeta, omega, xi)")
-    exige(abs(oti.phi_inicial + oti.complemento_do_phi_inicial - 1) < 1e-12,
+    exige(abs(oti.phi_inicial + oti.complemento_do_phi_inicial - 1) < TOLERANCIA_DE_VALIDACAO_DA_CONFIGURACAO,
           f"{origem} [otimizacao]: complemento_do_phi_inicial deve ser 1 - phi_inicial")
     for nome in ("limites_logit_phi", "faixa_do_log_variancia_sorteado", "faixa_do_logit_sorteado",
                  "limites_log_variancia_da_checagem"):

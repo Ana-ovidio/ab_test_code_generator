@@ -106,14 +106,14 @@ sensibilidade (guardados: `estimativas_diarias_cap1.csv`, `monte_carlo_cap1.csv`
 | Item do texto | Linha | Comando | Função | Entradas | Saída |
 |---|---|---|---|---|---|
 | Figura 2.1 (fluxograma dos modelos) | ctx:1168 | não é recriada (`sem_calculo`; lacuna L1-M-006) | — | — | — |
-| Figura 2.2 | ctx:1882 | `python -m abssm parte1 exemplo-filtro` | `abssm.figuras.parte1.fig_series_do_exemplo` | `configs/parte1.toml` `[exemplo_filtro]` (semente 53) | `figuras/fig_2_2_kalman_exemplo_series.pdf` |
-| Figura 2.3 | ctx:1943 | `python -m abssm parte1 exemplo-filtro` | `abssm.figuras.parte1.fig_efeito_e_variancias_do_exemplo` | idem | `figuras/fig_2_3_kalman_exemplo_tau_variancias.pdf` |
-| Figura 2.4 | ctx:2433 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.fig_efeito_por_dia` (chamada por `figuras_da_simulacao`) | acompanhamento diário (CSV do estudo), cenários DC e EC | `figuras/fig_2_4_sim_constantes_efeito.pdf` |
-| Figura 2.5 | ctx:2455 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.fig_variancia_por_dia` | idem | `figuras/fig_2_5_sim_constantes_variancia.pdf` |
-| Figura 2.6 | ctx:2505 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.fig_efeito_por_dia` | acompanhamento diário, cenários DC, DN, DQ | `figuras/fig_2_6_sim_det_efeito.pdf` |
-| Figura 2.7 | ctx:2529 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.fig_efeito_por_dia` | acompanhamento diário, cenários EC, EN, EQ | `figuras/fig_2_7_sim_est_efeito.pdf` |
-| Figura 2.8 | ctx:2553 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.fig_variancia_por_dia` | acompanhamento diário, cenários DC, DN, DQ | `figuras/fig_2_8_sim_det_variancia.pdf` |
-| Figura 2.9 | ctx:2574 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.fig_variancia_por_dia` | acompanhamento diário, cenários EC, EN, EQ | `figuras/fig_2_9_sim_est_variancia.pdf` |
+| Figura 2.2 | ctx:1882 | `python -m abssm parte1 exemplo-filtro` | `abssm.figuras.parte1.fig_series_do_exemplo` (desenho em `monta_series_do_exemplo`) | `configs/parte1.toml` `[exemplo_filtro]` (semente 53) | `figuras/fig_2_2_kalman_exemplo_series.pdf` |
+| Figura 2.3 | ctx:1943 | `python -m abssm parte1 exemplo-filtro` | `abssm.figuras.parte1.fig_efeito_e_variancias_do_exemplo` (desenho em `monta_efeito_e_variancias_do_exemplo`) | idem | `figuras/fig_2_3_kalman_exemplo_tau_variancias.pdf` |
+| Figura 2.4 | ctx:2433 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.monta_efeito_por_dia` (chamada por `figuras_da_simulacao`, que grava) | acompanhamento diário (CSV do estudo), cenários DC e EC; `[gerador] efeito_longo_prazo` | `figuras/fig_2_4_sim_constantes_efeito.pdf` |
+| Figura 2.5 | ctx:2455 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.monta_variancia_por_dia` (idem) | acompanhamento diário, cenários DC e EC; `[gerador] dias_da_semana_com_fator` e `[estimacao] periodo_sazonal` (faixas de sexta a domingo) | `figuras/fig_2_5_sim_constantes_variancia.pdf` |
+| Figura 2.6 | ctx:2505 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.monta_efeito_por_dia` (idem) | acompanhamento diário, cenários DC, DN, DQ | `figuras/fig_2_6_sim_det_efeito.pdf` |
+| Figura 2.7 | ctx:2529 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.monta_efeito_por_dia` (idem) | acompanhamento diário, cenários EC, EN, EQ | `figuras/fig_2_7_sim_est_efeito.pdf` |
+| Figura 2.8 | ctx:2553 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.monta_variancia_por_dia` (idem) | acompanhamento diário, cenários DC, DN, DQ | `figuras/fig_2_8_sim_det_variancia.pdf` |
+| Figura 2.9 | ctx:2574 | `python -m abssm parte1 figuras` | `abssm.figuras.parte1.monta_variancia_por_dia` (idem) | acompanhamento diário, cenários EC, EN, EQ | `figuras/fig_2_9_sim_est_variancia.pdf` |
 | Figura A.1 (esquema da projeção) | ctx:6128 | não é recriada (`sem_calculo`; lacuna L1-M-006) | — | — | — |
 
 ### Tabelas
@@ -147,19 +147,24 @@ sensibilidade (guardados: `estimativas_diarias_cap1.csv`, `monte_carlo_cap1.csv`
 | exemplo da Seção 2.2.3 (tabela sem número, resíduos e contas) | ctx:1493-1522 | `python -m abssm parte1 exemplos` | `abssm.parte1.exemplos.exemplo_frisch_waugh_lovell` | `[exemplos_lineares]` | idem |
 | ganho do período 1 com κ = 1e4; período 2 em frações (Apêndice A.5); intervalo 0,243 ± 0,253; duas demonstrações | ctx:1833, ctx:1850, ctx:1887, ctx:1900-1904, ctx:6142-6210 | `python -m abssm parte1 exemplo-filtro` | `abssm.parte1.exemplo_filtro.resultados_do_exemplo` (`confere_periodo_2`, `intervalo_do_ultimo_periodo`) | `[exemplo_filtro]` | `resultados/parte1/exemplo_filtro.json` |
 | regime estacionário: 0,021 e 0,83 (N1-01, N1-02) | ctx:1893-1895 | `python -m abssm parte1 numeros` | `abssm.parte1.exemplo_filtro.regime_estacionario` | `[exemplo_filtro]` | `resultados/parte1/numeros_do_texto.json` e `.md`; `docs/numeros_do_texto_parte1.md` |
-| meia-vida 3,1 (N1-03, N1-04) | ctx:2005, ctx:2329 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_da_meia_vida` | `[gerador]` | idem |
+| meia-vida 3,1 (N1-03, N1-04) | ctx:2005, ctx:2329 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_da_meia_vida` | `[numeros_do_texto] persistencia_da_meia_vida` | idem |
 | checagem da otimização: 0,07; 4; 22% (N1-05 a N1-07) | ctx:2371-2373 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_da_checagem` | checagem (CSV do estudo) | idem |
 | erros-padrão de Monte Carlo: 1,1 a 3,2; 0,5; 0,03 | ctx:2401-2404 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_do_erro_de_monte_carlo` | repetições | idem |
 | sensibilidade a 8 períodos fora da verossimilhança | ctx:2405-2407 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_da_sensibilidade` | repetições e sensibilidade | idem |
 | valores lidos das figuras | ctx:2380-2381, ctx:2413-2415, ctx:2479-2481 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_das_figuras` | acompanhamento diário | idem |
-| médias e "cerca de 35% acima" | ctx:2435, ctx:2468 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_do_custo_do_efeito_variavel` | repetições | idem |
-| viés no último dia | ctx:2578 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_do_vies` | repetições | idem |
+| "cerca de 35% acima" e coberturas de M3 com efeito constante (N1-36 a N1-38) | ctx:2468-2469 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_do_custo_do_efeito_variavel` | repetições | idem |
+| médias dos modelos com τ constante (N1-26, N1-27) e viés no último dia (N1-28 a N1-35) | ctx:2435, ctx:2578-2579, ctx:2603 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_do_vies` | repetições | idem |
 | longo prazo: medianas de φ e do desvio-padrão, 5 de 67 | ctx:2619-2624 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_do_longo_prazo` | repetições | idem |
 | φ no limite inferior: 9%, 21%, 24,5% | ctx:2260, ctx:2631-2632 | `python -m abssm parte1 numeros` | `abssm.parte1.numeros.numeros_do_phi_no_limite` | repetições | idem |
 | espaço de estados com τ constante na novidade: 0,297; 0,300; 54%; 19%; 5 | ctx:2634-2636 | `python -m abssm parte1 numeros` (também em `resumo_da_simulacao.txt`) | `abssm.parte1.numeros.numeros_do_ee_na_novidade`; `abssm.parte1.tabelas.resumo_ee_na_novidade` | repetições | idem |
 
 A lista completa, número a número (N1-01 a N1-58), com a linha do texto, o valor impresso, o valor calculado e
 a regra de conferência, está em `docs/numeros_do_texto_parte1.md`.
+
+A regressão das figuras contra o código antigo está em `tests/regressao/test_parte1_figuras.py` (Figuras 2.2 e
+2.3 contra as funções antigas; 2.4 a 2.9 contra o CSV guardado e as constantes de `figuras_cap1.py`; E1-G-15).
+O manifesto da etapa `simulacao` identifica o compilador do núcleo em C (E1-G-17), e os caminhos de entrada
+registrados são relativos à raiz do repositório (E1-G-16).
 
 ### Utilitários
 

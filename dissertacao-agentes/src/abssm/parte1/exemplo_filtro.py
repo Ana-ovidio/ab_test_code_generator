@@ -14,9 +14,6 @@ import numpy as np
 OBSERVACAO = np.array([[1.0, 0.0], [1.0, 1.0]])
 TRANSICAO = np.eye(2)
 DIRECAO_DO_CHOQUE = np.array([[1.0], [0.0]])
-# Variância inicial usada pelo programa antigo quando há períodos anteriores ao teste e nenhuma é informada
-# (legado/parte1/exemplo_kalman.py:92); o exemplo sempre a informa pela configuração.
-VARIANCIA_INICIAL_SEM_LIMITE_EXATO = 1e8
 
 
 @dataclass(frozen=True)
@@ -31,6 +28,71 @@ class TrajetoriaDoFiltro:
     estado_filtrado: np.ndarray
     cov_filtrada: np.ndarray
     observacao: np.ndarray
+
+
+@dataclass(frozen=True)
+class Periodo2Exato:
+    """Contas do período 2 em frações exatas (Apêndice A.5). Matrizes como listas de listas de Fraction."""
+
+    cov_filtrada_1: list             # P_{1|1}, limite difuso (2.32)
+    cov_predita_2: list              # P_{2|1}, equação (A.10)
+    cov_estado_observacao_2: list    # P_{2|1} C'
+    cov_inovacao_2: list             # F_2
+    determinante_da_inovacao_2: Fraction
+    inversa_da_inovacao_2: list      # F_2^{-1}, equação (A.11)
+    ganho_2: list                    # K_2, equação (A.11)
+    cov_filtrada_2: list             # P_{2|2}, equação (A.12)
+    estado_filtrado_1: list          # a_{1|1}
+    inovacao_2: list                 # v_2
+    estado_filtrado_2: list          # a_{2|2}
+
+    def com_as_chaves_do_programa_antigo(self):
+        """Dicionário com as chaves de conferir_periodo_2 (legado/parte1/exemplo_kalman.py:147-148).
+
+        Usado na gravação de exemplo_filtro.json e na regressão contra o programa antigo.
+        """
+        return dict(P11=self.cov_filtrada_1, P21=self.cov_predita_2, PCt=self.cov_estado_observacao_2,
+                    F2=self.cov_inovacao_2, detF=self.determinante_da_inovacao_2, Finv=self.inversa_da_inovacao_2,
+                    K2=self.ganho_2, P22=self.cov_filtrada_2, a11=self.estado_filtrado_1, v2=self.inovacao_2,
+                    a22=self.estado_filtrado_2)
+
+
+@dataclass(frozen=True)
+class TamanhosVariando:
+    """Demonstração com o número de unidades variando entre os períodos (ctx:1900-1902)."""
+
+    tamanhos: list
+    efeito_filtrado: float
+    media_simples_dos_contrastes: float
+    media_ponderada_dos_contrastes: float
+
+
+@dataclass(frozen=True)
+class PeriodosAnteriores:
+    """Demonstração com períodos anteriores ao teste (ctx:1902-1904)."""
+
+    efeito_filtrado: float
+    media_dos_contrastes_no_experimento: float
+    variancia_do_filtro: float
+    variancia_sem_periodos_anteriores: float
+    linhas_do_ganho_do_efeito_antes: list
+
+
+@dataclass(frozen=True)
+class ResultadosDoExemplo:
+    """Tudo o que a etapa exemplo-filtro grava (Tabelas 2.2 e 2.3, Figuras 2.2 e 2.3, Apêndice A.5)."""
+
+    nivel: np.ndarray
+    medias: np.ndarray
+    contrastes: np.ndarray
+    trajetoria: TrajetoriaDoFiltro
+    ganho_do_periodo_1_com_variancia_finita: np.ndarray
+    estado_do_periodo_1_com_variancia_finita: np.ndarray
+    periodo_2_exato: Periodo2Exato
+    efeito_final: float
+    meia_largura_do_intervalo: float
+    tamanhos_variando: TamanhosVariando
+    periodos_anteriores: PeriodosAnteriores
 
 
 def cov_do_choque(variancia_choque_nivel):
@@ -65,9 +127,15 @@ def filtra_modelo_reduzido(medias, variancias_das_medias, variancia_choque_nivel
     infinitas. Com variancia_inicial dada, P_{1|0} = variancia_inicial * I.
     periodos_anteriores: períodos iniciais sem tratamento (I{t >= t0} = 0 na matriz de observação).
     variancias_das_medias: (n_periodos, 2), diagonal de H_t.
-    Migrada de filtro (legado/parte1/exemplo_kalman.py:70-102), inclusive a variância inicial usada
-    quando há períodos anteriores e nenhuma é informada (VARIANCIA_INICIAL_SEM_LIMITE_EXATO).
+    Migrada de filtro (legado/parte1/exemplo_kalman.py:70-102). Uma diferença de interface, sem efeito nos
+    números: com períodos anteriores o limite difuso exato não se aplica (exemplo_kalman.py:85) e o programa
+    antigo usa 1e8 quando nenhuma variância inicial é informada (exemplo_kalman.py:92); aqui ela é
+    obrigatória nesse caso, e o valor vem de configs/parte1.toml
+    ([exemplo_filtro] variancia_inicial_com_periodos_anteriores).
     """
+    if periodos_anteriores > 0 and variancia_inicial is None:
+        raise ValueError("com períodos anteriores ao teste o limite difuso exato não se aplica: informe "
+                         "variancia_inicial ([exemplo_filtro] variancia_inicial_com_periodos_anteriores)")
     cov_choques = cov_do_choque(variancia_choque_nivel)
     guardados = {nome: [] for nome in TrajetoriaDoFiltro.__dataclass_fields__}
     estado, cov_estado = np.zeros(2), None
@@ -85,7 +153,7 @@ def filtra_modelo_reduzido(medias, variancias_das_medias, variancia_choque_nivel
             cov_estado = inversa_da_observacao @ cov_observacao @ inversa_da_observacao.T
         else:
             if t == 0:
-                estado_predito, cov_predita = np.zeros(2), (variancia_inicial or VARIANCIA_INICIAL_SEM_LIMITE_EXATO) * np.eye(2)
+                estado_predito, cov_predita = np.zeros(2), variancia_inicial * np.eye(2)
             else:
                 estado_predito = TRANSICAO @ estado                                   # equação (2.26)
                 cov_predita = TRANSICAO @ cov_estado @ TRANSICAO.T + cov_choques
@@ -130,7 +198,7 @@ def confere_periodo_2(medias, variancia_da_media, variancia_choque_nivel):
 
     Reproduz as equações (A.10) (P_{2|1}), (A.11) (F_2^{-1} e K_2) e (A.12) (P_{2|2}), a partir do limite
     difuso (2.32) do período 1. As médias entram como frações decimais exatas (Fraction(str(valor))).
-    variancia_da_media e variancia_choque_nivel: frações (no exemplo, 1/20 e 1/10).
+    variancia_da_media e variancia_choque_nivel: frações (no exemplo, 1/20 e 1/10; ver variancias_em_fracoes).
     Migrada de conferir_periodo_2 (legado/parte1/exemplo_kalman.py:130-148).
     """
     observacao = _fracoes([[1, 0], [1, 1]])
@@ -150,9 +218,11 @@ def confere_periodo_2(medias, variancia_da_media, variancia_choque_nivel):
     estado_1 = [exatas[0][0], exatas[0][1] - exatas[0][0]]
     inovacao_2 = [exatas[1][0] - estado_1[0], exatas[1][1] - (estado_1[0] + estado_1[1])]
     estado_2 = [estado_1[i] + ganho_2[i][0] * inovacao_2[0] + ganho_2[i][1] * inovacao_2[1] for i in range(2)]
-    return dict(P11=cov_filtrada_1, P21=cov_predita_2, PCt=cov_estado_observacao, F2=cov_inovacao_2,
-                detF=determinante, Finv=inversa_da_inovacao, K2=ganho_2, P22=cov_filtrada_2, a11=estado_1,
-                v2=inovacao_2, a22=estado_2)
+    return Periodo2Exato(
+        cov_filtrada_1=cov_filtrada_1, cov_predita_2=cov_predita_2, cov_estado_observacao_2=cov_estado_observacao,
+        cov_inovacao_2=cov_inovacao_2, determinante_da_inovacao_2=determinante,
+        inversa_da_inovacao_2=inversa_da_inovacao, ganho_2=ganho_2, cov_filtrada_2=cov_filtrada_2,
+        estado_filtrado_1=estado_1, inovacao_2=inovacao_2, estado_filtrado_2=estado_2)
 
 
 def variancias_constantes(cfg):
@@ -181,9 +251,9 @@ def demonstracao_dos_tamanhos_variando(medias, cfg):
     trajetoria = filtra_modelo_reduzido(medias, variancias, cfg.variancia_choque_nivel)
     contrastes = medias[:, 1] - medias[:, 0]
     pesos = 1 / variancias.sum(axis=1)
-    return dict(tamanhos=tamanhos.tolist(), efeito_filtrado=float(trajetoria.estado_filtrado[-1, 1]),
-                media_simples_dos_contrastes=float(contrastes.mean()),
-                media_ponderada_dos_contrastes=float((pesos * contrastes).sum() / pesos.sum()))
+    return TamanhosVariando(tamanhos=tamanhos.tolist(), efeito_filtrado=float(trajetoria.estado_filtrado[-1, 1]),
+                            media_simples_dos_contrastes=float(contrastes.mean()),
+                            media_ponderada_dos_contrastes=float((pesos * contrastes).sum() / pesos.sum()))
 
 
 def demonstracao_dos_periodos_anteriores(medias, cfg):
@@ -202,11 +272,12 @@ def demonstracao_dos_periodos_anteriores(medias, cfg):
                                         variancia_inicial=cfg.variancia_inicial_com_periodos_anteriores,
                                         periodos_anteriores=antes)
     contrastes = medias[:, 1] - medias[:, 0]
-    return dict(efeito_filtrado=float(trajetoria.estado_filtrado[-1, 1]),
-                media_dos_contrastes_no_experimento=float(contrastes.mean()),
-                variancia_do_filtro=float(trajetoria.cov_filtrada[-1, 1, 1]),
-                variancia_sem_periodos_anteriores=float(2 * cfg.variancia_da_media / cfg.n_periodos),
-                linhas_do_ganho_do_efeito_antes=trajetoria.ganho[:antes, 1].tolist())
+    return PeriodosAnteriores(
+        efeito_filtrado=float(trajetoria.estado_filtrado[-1, 1]),
+        media_dos_contrastes_no_experimento=float(contrastes.mean()),
+        variancia_do_filtro=float(trajetoria.cov_filtrada[-1, 1, 1]),
+        variancia_sem_periodos_anteriores=float(2 * cfg.variancia_da_media / cfg.n_periodos),
+        linhas_do_ganho_do_efeito_antes=trajetoria.ganho[:antes, 1].tolist())
 
 
 def regime_estacionario(variancia_da_media, variancia_choque_nivel, tolerancia, maximo_de_periodos):
@@ -236,6 +307,19 @@ def regime_estacionario(variancia_da_media, variancia_choque_nivel, tolerancia, 
                        f"{tolerancia}; aumente [exemplo_filtro] maximo_de_periodos_do_regime")
 
 
+def variancias_em_fracoes(cfg):
+    """As duas variâncias do exemplo como frações exatas: (variância da média, variância do choque do nível).
+
+    O programa antigo escreve as frações direto, Fr(1, 20) e Fr(1, 10) (legado/parte1/exemplo_kalman.py:131 e
+    135). Aqui os valores vêm da configuração em ponto flutuante (2,25/45 e 0,10; ctx:1810) e são convertidos
+    para a fração mais próxima com denominador até cfg.denominador_maximo_das_fracoes, o que dá 1/20 e 1/10
+    (escolha: docs/escolhas_de_implementacao.md, E1-02-02).
+    """
+    limite = cfg.denominador_maximo_das_fracoes
+    return (Fraction(cfg.variancia_da_media).limit_denominator(limite),
+            Fraction(cfg.variancia_choque_nivel).limit_denominator(limite))
+
+
 def resultados_do_exemplo(cfg):
     """Todas as grandezas do exemplo, para gravar e para as Tabelas 2.2 e 2.3 e as Figuras 2.2 e 2.3.
 
@@ -248,15 +332,14 @@ def resultados_do_exemplo(cfg):
     trajetoria = filtra_modelo_reduzido(medias, variancias, cfg.variancia_choque_nivel)
     com_variancia_finita = filtra_modelo_reduzido(medias, variancias, cfg.variancia_choque_nivel,
                                                   variancia_inicial=cfg.variancia_inicial_da_conferencia)
-    exato = confere_periodo_2(medias, Fraction(cfg.variancia_da_media).limit_denominator(10 ** 6),
-                              Fraction(cfg.variancia_choque_nivel).limit_denominator(10 ** 6))
+    exato = confere_periodo_2(medias, *variancias_em_fracoes(cfg))
     contrastes = medias[:, 1] - medias[:, 0]
     periodos = np.arange(1, cfg.n_periodos + 1)
     efeito_filtrado = trajetoria.estado_filtrado[:, 1]
     identidades = dict(
-        periodo_2_ganho=np.allclose(np.array(exato["K2"], float), trajetoria.ganho[1]),
-        periodo_2_covariancia=np.allclose(np.array(exato["P22"], float), trajetoria.cov_filtrada[1]),
-        periodo_2_estado=np.allclose(np.array(exato["a22"], float), trajetoria.estado_filtrado[1]),
+        periodo_2_ganho=np.allclose(np.array(exato.ganho_2, float), trajetoria.ganho[1]),
+        periodo_2_covariancia=np.allclose(np.array(exato.cov_filtrada_2, float), trajetoria.cov_filtrada[1]),
+        periodo_2_estado=np.allclose(np.array(exato.estado_filtrado_2, float), trajetoria.estado_filtrado[1]),
         media_dos_contrastes=np.allclose(efeito_filtrado, np.cumsum(contrastes) / periodos),
         variancia_do_efeito=np.allclose(trajetoria.cov_filtrada[:, 1, 1], 2 * cfg.variancia_da_media / periodos),
         ganho_do_tratamento=np.allclose(trajetoria.ganho[1:, 1, 1], 1 / periodos[1:]),
@@ -265,9 +348,10 @@ def resultados_do_exemplo(cfg):
     if falhas:
         raise AssertionError(f"identidades do exemplo do filtro que não valem: {falhas}")
     efeito_final, meia_largura = intervalo_do_ultimo_periodo(trajetoria, cfg.quantil_do_intervalo)
-    return dict(nivel=nivel, medias=medias, contrastes=contrastes, trajetoria=trajetoria,
-                ganho_do_periodo_1_com_variancia_finita=com_variancia_finita.ganho[0],
-                estado_do_periodo_1_com_variancia_finita=com_variancia_finita.estado_filtrado[0],
-                periodo_2_exato=exato, efeito_final=efeito_final, meia_largura_do_intervalo=meia_largura,
-                tamanhos_variando=demonstracao_dos_tamanhos_variando(medias, cfg),
-                periodos_anteriores=demonstracao_dos_periodos_anteriores(medias, cfg))
+    return ResultadosDoExemplo(
+        nivel=nivel, medias=medias, contrastes=contrastes, trajetoria=trajetoria,
+        ganho_do_periodo_1_com_variancia_finita=com_variancia_finita.ganho[0],
+        estado_do_periodo_1_com_variancia_finita=com_variancia_finita.estado_filtrado[0],
+        periodo_2_exato=exato, efeito_final=efeito_final, meia_largura_do_intervalo=meia_largura,
+        tamanhos_variando=demonstracao_dos_tamanhos_variando(medias, cfg),
+        periodos_anteriores=demonstracao_dos_periodos_anteriores(medias, cfg))

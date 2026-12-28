@@ -3,13 +3,14 @@
 Programa inferido do texto (fluxo/parte1/inventario.json, PRG1-08). Cada função cita a linha do texto que
 relata o número (`ctx:N` é contexto/dissertacao_AnaOvidio.txt:N). O texto dá o número, não a conta: as
 definições usadas são as escolhas registradas no inventário (nao_determinado_pelo_texto) e em
-docs/escolhas_de_implementacao.md (E1-08-01 a E1-08-12). Os números de ctx:2633-2636 (cenário EN) têm código
+docs/escolhas_de_implementacao.md (E1-08-01 a E1-08-13). Os números de ctx:2633-2636 (cenário EN) têm código
 antigo (legado/parte1/sim_cap1.py:291-295) e entram aqui só para ficarem no mesmo registro.
 
 Entradas: os quatro CSV do estudo (guardados em legado/parte1 ou gravados pela etapa simulacao) e o modelo do
 exemplo do filtro. Saída: um registro por número, com a linha do texto, o valor impresso e o valor calculado.
 """
 import math
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -18,6 +19,32 @@ from abssm.parte1 import tabelas
 from abssm.parte1.exemplo_filtro import regime_estacionario
 
 REGRAS = ("igual", "no_maximo", "faixa_contem")
+# Folga das regras "no_maximo" e "faixa_contem", como fração de meia unidade da última casa impressa: as duas
+# regras comparam números já arredondados (múltiplos de 10^-casas), e a folga só absorve o erro de
+# representação em ponto flutuante dessa comparação (docs/escolhas_de_implementacao.md, E1-08-11).
+FOLGA_RELATIVA_DA_COMPARACAO = 1e-6
+
+
+@dataclass(frozen=True)
+class NumeroDoTexto:
+    """Um número do texto: o que é, onde está, como está impresso e quanto foi calculado."""
+
+    id: str                        # N1-nn
+    artefato: str                  # id do artefato no inventário (A1-nnn)
+    programa: str
+    linha: str                     # ctx:N
+    descricao: str
+    impresso: str                  # como está no texto, com vírgula decimal
+    valor: float | None
+    valor_maximo: float | None     # só na regra "faixa_contem"
+    casas: int                     # casas decimais impressas
+    regra: str                     # uma de REGRAS
+    depende_da_simulacao: bool
+    confere: bool | None = None    # None: não comparado
+
+    def para_json(self):
+        """Dicionário gravado em numeros_do_texto.json, com os campos na ordem da classe."""
+        return {campo: getattr(self, campo) for campo in self.__dataclass_fields__}
 
 
 def meia_vida(persistencia):
@@ -55,32 +82,35 @@ def _texto_arredondado(valor, casas):
 
 def _registro(identificador, artefato, linha, descricao, impresso, valor, casas, depende_da_simulacao,
               regra="igual", valor_maximo=None, programa="PRG1-08"):
-    """Um número do texto: o que é, onde está, como está impresso e quanto foi calculado.
+    """Monta o registro de um número do texto (NumeroDoTexto), ainda sem o campo `confere`.
 
     regra: "igual" (o valor, arredondado meio para cima às casas impressas, é o impresso); "no_maximo" (o
     texto diz "no máximo": o valor arredondado não passa do impresso); "faixa_contem" (o texto diz "cerca de"
     para uma grandeza que varia entre cenários ou dias: o impresso fica entre o menor valor, `valor`, e o
     maior, `valor_maximo`, arredondados).
     """
-    return dict(id=identificador, artefato=artefato, programa=programa, linha=linha, descricao=descricao,
-                impresso=impresso, valor=valor, valor_maximo=valor_maximo, casas=casas, regra=regra,
-                depende_da_simulacao=depende_da_simulacao)
+    if regra not in REGRAS:
+        raise ValueError(f"regra desconhecida em {identificador}: {regra!r}; use uma de {REGRAS}")
+    return NumeroDoTexto(id=identificador, artefato=artefato, programa=programa, linha=linha, descricao=descricao,
+                         impresso=impresso, valor=None if valor is None else float(valor),
+                         valor_maximo=None if valor_maximo is None else float(valor_maximo), casas=casas,
+                         regra=regra, depende_da_simulacao=depende_da_simulacao)
 
 
 def _confere(registro):
     """True se o valor calculado reproduz o impresso segundo a regra do registro; None se não há valor."""
-    valor, casas, impresso = registro["valor"], registro["casas"], registro["impresso"]
+    valor, casas, impresso = registro.valor, registro.casas, registro.impresso
     if valor is None or math.isnan(valor):
         return None
     numero_impresso = float(impresso.replace(",", "."))
-    meia_unidade = 0.5 * 10 ** -casas * 1e-6
+    folga = 0.5 * 10 ** -casas * FOLGA_RELATIVA_DA_COMPARACAO
     arredondado = tabelas.arredonda_meio_para_cima(valor, casas)
-    if registro["regra"] == "igual":
+    if registro.regra == "igual":
         return _texto_arredondado(valor, casas) == impresso
-    if registro["regra"] == "no_maximo":
-        return arredondado <= numero_impresso + meia_unidade
-    maximo = tabelas.arredonda_meio_para_cima(registro["valor_maximo"], casas)
-    return arredondado - meia_unidade <= numero_impresso <= maximo + meia_unidade
+    if registro.regra == "no_maximo":
+        return arredondado <= numero_impresso + folga
+    maximo = tabelas.arredonda_meio_para_cima(registro.valor_maximo, casas)
+    return arredondado - folga <= numero_impresso <= maximo + folga
 
 
 def _do_dia(diario, cenario, dia, coluna):
@@ -135,10 +165,10 @@ def _coberturas_das_tabelas(monte_carlo, medidas, repeticoes):
     for cenario in tabelas.CENARIOS:
         for modelo in tabelas.MODELOS_DINAMICOS:
             coberturas.append(tabelas.medidas_ultimo_dia(monte_carlo, cenario, modelo, medidas.quantil_do_intervalo,
-                                                         repeticoes)["cobertura"] / 100)
+                                                         repeticoes).cobertura / 100)
         for modelo in tabelas.MODELOS_COM_LONGO_PRAZO:
             coberturas.append(tabelas.medidas_longo_prazo(monte_carlo, cenario, modelo, medidas,
-                                                          repeticoes)["cobertura"] / 100)
+                                                          repeticoes).cobertura / 100)
     return coberturas
 
 
@@ -178,9 +208,9 @@ def numeros_da_sensibilidade(monte_carlo, descarte8, par):
         estudo, sensibilidade = (tabelas.medidas_ultimo_dia(tabela, *argumentos) for tabela in (monte_carlo, descarte8))
         longo_estudo, longo_sensibilidade = (tabelas.medidas_longo_prazo(tabela, cenario, "M3", par.medidas, repeticoes)
                                              for tabela in (monte_carlo, descarte8))
-        diferencas_reqm.append(abs(estudo["reqm"] - sensibilidade["reqm"]))
-        diferencas_cobertura += [abs(estudo["cobertura"] - sensibilidade["cobertura"]),
-                                 abs(longo_estudo["cobertura"] - longo_sensibilidade["cobertura"])]
+        diferencas_reqm.append(abs(estudo.reqm - sensibilidade.reqm))
+        diferencas_cobertura += [abs(estudo.cobertura - sensibilidade.cobertura),
+                                 abs(longo_estudo.cobertura - longo_sensibilidade.cobertura)]
     return [
         _registro("N1-12", "A1-030", "ctx:2406", "maior mudança da REQM de M3 com a exclusão de oito períodos", "0,003",
                   _maximo(diferencas_reqm), 3, True, regra="no_maximo"),
@@ -235,9 +265,9 @@ def numeros_do_vies(monte_carlo, par):
     primeiras repetições (as das versões dinâmicas), menor e maior valor entre os seis cenários.
     """
     quantil, repeticoes = par.medidas.quantil_do_intervalo, par.repeticoes.repeticoes_dinamicas
-    medias = [tabelas.medidas_tau_constante(monte_carlo, cenario, modelo, quantil)["media"]
+    medias = [tabelas.medidas_tau_constante(monte_carlo, cenario, modelo, quantil).media
               for cenario in tabelas.CENARIOS_DE_EFEITO_CONSTANTE for modelo in tabelas.NOMES_DOS_MODELOS_CONSTANTES]
-    vies = {modelo: {cenario: tabelas.medidas_ultimo_dia(monte_carlo, cenario, modelo, quantil, repeticoes)["vies"]
+    vies = {modelo: {cenario: tabelas.medidas_ultimo_dia(monte_carlo, cenario, modelo, quantil, repeticoes).vies
                      for cenario in tabelas.CENARIOS} for modelo in tabelas.MODELOS_DINAMICOS}
     decaimento = list(vies["M2"].values()) + list(vies["M2c"].values())
     return [
@@ -272,8 +302,8 @@ def numeros_do_custo_do_efeito_variavel(monte_carlo, par):
     for cenario in tabelas.CENARIOS_DE_EFEITO_CONSTANTE:
         dinamico = tabelas.medidas_ultimo_dia(monte_carlo, cenario, "M3", quantil, repeticoes)
         constante = tabelas.medidas_ultimo_dia(monte_carlo, cenario, "ee", quantil, repeticoes)
-        excessos.append(100 * (dinamico["reqm"] / constante["reqm"] - 1))
-        coberturas.append(dinamico["cobertura"])
+        excessos.append(100 * (dinamico.reqm / constante.reqm - 1))
+        coberturas.append(dinamico.cobertura)
     return [
         _registro("N1-36", "A1-037", "ctx:2468", "quanto a REQM de M3 fica acima (%) da do espaço de estados com tau "
                   "constante nas mesmas repetições, em DC e EC (cerca de 35%): menor e maior valor", "35",
@@ -363,14 +393,14 @@ def numeros_do_ee_na_novidade(monte_carlo, par):
     """
     repeticoes = par.repeticoes.repeticoes_ee_novidade
     resumo = tabelas.resumo_ee_na_novidade(monte_carlo, par.medidas, "EN", repeticoes)
-    cobertura = resumo["cobertura_de_tau_bar"]
-    acima = 100 * (resumo["media_da_estimativa"] / par.medidas.efeito_longo_prazo - 1)
+    cobertura = resumo.cobertura_de_tau_bar
+    acima = 100 * (resumo.media_da_estimativa / par.medidas.efeito_longo_prazo - 1)
     erro_padrao = (100 * erro_padrao_de_proporcao(cobertura / 100, repeticoes) if not math.isnan(cobertura) else math.nan)
     return [
         _registro("N1-54", "A1-031", "ctx:2634", "média do espaço de estados com tau constante no último dia, cenário "
-                  "EN", "0,297", resumo["media_da_estimativa"], 3, True, programa="PRG1-04"),
+                  "EN", "0,297", resumo.media_da_estimativa, 3, True, programa="PRG1-04"),
         _registro("N1-55", "A1-031", "ctx:2635", "média do efeito acumulada até o último dia, cenário EN", "0,300",
-                  resumo["efeito_medio_acumulado"], 3, True, programa="PRG1-04"),
+                  resumo.efeito_medio_acumulado, 3, True, programa="PRG1-04"),
         _registro("N1-56", "A1-031", "ctx:2636", "cobertura (%) de tau_bar pelo intervalo do espaço de estados com tau "
                   "constante, cenário EN", "54", cobertura, 0, True, programa="PRG1-04"),
         _registro("N1-57", "A1-031", "ctx:2635", "quanto essa média fica acima de tau_bar (%)", "19", acima, 0, True),
@@ -391,13 +421,8 @@ def numeros_do_texto(par, monte_carlo, descarte8, checagem, diario, comparavel):
                  + numeros_das_figuras(diario, monte_carlo, par.numeros_do_texto) + numeros_do_vies(monte_carlo, par)
                  + numeros_do_custo_do_efeito_variavel(monte_carlo, par) + numeros_do_longo_prazo(monte_carlo, par)
                  + numeros_do_phi_no_limite(monte_carlo, par) + numeros_do_ee_na_novidade(monte_carlo, par))
-    for registro in registros:
-        for campo in ("valor", "valor_maximo"):
-            if registro[campo] is not None:
-                registro[campo] = float(registro[campo])
-        comparar = comparavel or not registro["depende_da_simulacao"]
-        registro["confere"] = _confere(registro) if comparar else None
-    return registros
+    return [replace(registro, confere=_confere(registro) if comparavel or not registro.depende_da_simulacao else None)
+            for registro in registros]
 
 
 def tabela_em_markdown(registros, origem):
@@ -409,10 +434,9 @@ def tabela_em_markdown(registros, origem):
               "\"cerca de\" e o impresso fica entre o menor e o maior valor calculados.", "",
               "| Id | Linha | O que é | Impresso | Calculado | Regra | Confere |", "|---|---|---|---|---|---|---|"]
     for r in registros:
-        calculado = "n/d" if r["valor"] is None or math.isnan(r["valor"]) else f"{r['valor']:.6g}".replace(".", ",")
-        if r["valor_maximo"] is not None and not math.isnan(r["valor_maximo"]):
-            calculado += f" a {r['valor_maximo']:.6g}".replace(".", ",")
-        confere = {True: "sim", False: "NÃO", None: "não comparado"}[r["confere"]]
-        linhas.append(f"| {r['id']} | {r['linha']} | {r['descricao']} | {r['impresso']} | {calculado} | {r['regra']} | "
-                      f"{confere} |")
+        calculado = "n/d" if r.valor is None or math.isnan(r.valor) else f"{r.valor:.6g}".replace(".", ",")
+        if r.valor_maximo is not None and not math.isnan(r.valor_maximo):
+            calculado += f" a {r.valor_maximo:.6g}".replace(".", ",")
+        confere = {True: "sim", False: "NÃO", None: "não comparado"}[r.confere]
+        linhas.append(f"| {r.id} | {r.linha} | {r.descricao} | {r.impresso} | {calculado} | {r.regra} | {confere} |")
     return "\n".join(linhas) + "\n"

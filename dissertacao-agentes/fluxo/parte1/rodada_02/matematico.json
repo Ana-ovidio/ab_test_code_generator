@@ -1,0 +1,110 @@
+{
+ "agente": "matematico",
+ "parte": "parte1",
+ "rodada": 2,
+ "veredito": "mudancas_necessarias",
+ "resumo": "Auditoria das alterações da rodada 2 pelo diff contra o registro da rodada 1 (commit 045136f): exemplo_filtro, parametros, tabelas, numeros, comparacao, filtro, etapas, figuras/parte1 e configs/parte1.toml. (1) Nenhuma conta mudou. gerador, estimadores, espaco_estados, estudo e exemplos não foram tocados; kf.c segue idêntico byte a byte ao de legado/parte1; em filtro.py só mudou a compilação e a identificação da biblioteca (filtra_duas_series e FiltroEmC inalterados); em tabelas, numeros, comparacao e etapas os dicionários viraram dataclasses, com as mesmas expressões; a regra 'cenario[1] == \"C\"' virou pertinência a (DC, EC), o mesmo conjunto. (2) Exemplo do filtro, conferido por execução contra uma cópia de exemplo_kalman.py fora do repositório: dados iguais; trajetória do filtro com diferença máxima 0,0; período 2 em frações igual chave a chave (P_{2|1} = [[3/20, -1/20], [-1/20, 1/10]], K_2 = [[2/3, 1/6], [-1/2, 1/2]], P_{2|2} = [[1/30, -1/40], [-1/40, 1/20]], como em (A.10)-(A.12)); demonstração com períodos anteriores com diferença 0,0, com 1e8 vindo da configuração; sem a variância inicial e com períodos anteriores a função agora recusa a chamada, caminho que o exemplo não usa. (3) Figuras: as faixas calculadas da configuração são [k - 0,5; k + 2,5] para k = 5, 12, 19, 26 e a linha do efeito de longo prazo é 0,25, os valores de figuras_cap1.py:60 e :43. (4) Configuração: a única mudança é denominador_maximo_das_fracoes = 1000000, declarada em E1-02-02; os demais valores são os conferidos na rodada 1. (5) Escolhas novas (E1-G-13 a E1-G-18) e reescritas (E1-02-02, E1-02-03, E1-03-03, E1-08-11) correspondem ao código; as linhas do código antigo e do texto citadas nelas foram abertas e conferem. (6) Executei os seis arquivos de teste da Parte 1 (unitários e de regressão): 225 passaram; os testes das identidades da Seção 7 não foram alterados. P1-MAT-001 e P1-MAT-002 estão resolvidas. Uma pendência nova, de melhoria e sem efeito em resultado: a justificativa de E1-G-13 afirma um fato sobre ponto flutuante que não vale para os valores da configuração. Sobre a pendência P1-VAL-002 do validador (numpy.allclose com tolerâncias padrão nas identidades do exemplo): confirmo que o trecho é o mesmo do código antigo (exemplo_kalman.py:299-301 e 312-315) e não entra em nenhum número; não a repito aqui. Não verificado por mim: a simulação completa refeita e a etapa comparacao no perfil completo; a regressão das Figuras 2.4 a 2.9 é contra o CSV guardado e as constantes do código antigo, não contra a função antiga (E1-G-15). As lacunas L1-M-001 a L1-M-008, L1-C-001 e L1-C-002 seguem sem resposta da autora.",
+ "pendencias": [
+  {
+   "id": "P1-MAT-001",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "A escolha E1-02-02 não correspondia ao código. Conferido: o registro agora descreve o que o código faz (médias por Fraction(str(valor)); variâncias da configuração convertidas por limit_denominator com o limite lido de configs/parte1.toml), cita as linhas certas do código antigo (exemplo_kalman.py:131, 135 e 143) e a conta não mudou: as variâncias dão 1/20 e 1/10 e o período 2 em frações sai igual ao do programa antigo, chave a chave (execução própria). Os denominadores binários citados na justificativa (2^56 e 2^55) também conferem.",
+   "evidencias": [
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 140,
+     "nota": "E1-02-02 reescrita"
+    },
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 310,
+     "nota": "variancias_em_fracoes: limite vindo de cfg.denominador_maximo_das_fracoes"
+    },
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 217,
+     "nota": "médias por Fraction(str(valor))"
+    },
+    {
+     "arquivo": "configs/parte1.toml",
+     "linha": 56,
+     "nota": "denominador_maximo_das_fracoes = 1000000"
+    },
+    {
+     "arquivo": "legado/parte1/exemplo_kalman.py",
+     "linha": 131,
+     "nota": "h = Fr(1, 20); linha 135: Fr(1, 10); linha 143: Fr(str(x))"
+    }
+   ],
+   "fonte": "contexto/dissertacao_AnaOvidio.txt:1810 (H = diag(0,05; 0,05) e variância do choque 0,10); contexto/dissertacao_AnaOvidio.txt:6142-6210 (contas do período 2, (A.10)-(A.12))",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-MAT-002",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Remissões e linhas de origem que não conferiam. Conferidas as cinco correções, abrindo cada linha citada: (a) tabelas.py cita E1-02-01 para o formato em LaTeX das Tabelas 2.2 e 2.3; (b) E1-G-05 cita kf:25-28, onde está a forma de Joseph; (c) E1-04-02 cita sim:25, onde está log(0.7 / 0.3); (d) E1-02-01 cita ek:286-288 e ek:303-310, onde o programa antigo imprime as tabelas; (e) E1-02-03 cita ek:85, a condição do limite difuso exato.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 266,
+     "nota": "E1-02-01; o mesmo na linha 281"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 120,
+     "nota": "E1-G-05: kf:25-28"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 157,
+     "nota": "E1-04-02: sim:25"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 139,
+     "nota": "E1-02-01: ek:286-288 e ek:303-310"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 141,
+     "nota": "E1-02-03: ek:85"
+    }
+   ],
+   "fonte": "kb/60_contratos.md:28-29; contexto/dissertacao_AnaOvidio.txt:1701",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-MAT-003",
+   "severidade": "melhoria",
+   "estado": "aberta",
+   "descricao": "A justificativa da escolha E1-G-13 (tolerância 1e-12 das duas validações da configuração) afirma que 'a soma de sete valores decimais e 0,7 + 0,3 − 1 não são exatamente zero em binário'. Para os valores da configuração isso não vale: executado com .venv/bin/python, sum(perfil_semanal) = 0.0 e phi_inicial + complemento_do_phi_inicial − 1 = 0.0, exatamente. A tolerância continua inofensiva (só decide se a configuração é aceita e não entra em conta), mas a razão escrita é um fato que o código desmente. Nenhum resultado muda.",
+   "evidencias": [
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 128,
+     "nota": "E1-G-13, coluna Justificativa: 'não são exatamente zero em binário'"
+    },
+    {
+     "arquivo": "configs/parte1.toml",
+     "linha": 72,
+     "nota": "perfil_semanal = [-1.0, -1.2, -0.9, -0.4, 0.7, 1.7, 1.1]: a soma em ponto flutuante é 0.0"
+    },
+    {
+     "arquivo": "configs/parte1.toml",
+     "linha": 103,
+     "nota": "phi_inicial = 0.7; linha 104: complemento 0.3; 0.7 + 0.3 − 1 é 0.0 em ponto flutuante"
+    },
+    {
+     "arquivo": "src/abssm/parte1/parametros.py",
+     "linha": 340,
+     "nota": "validação da soma do perfil; linha 361: validação do complemento"
+    }
+   ],
+   "fonte": "contexto/dissertacao_AnaOvidio.txt:2321 (perfil semanal fixo, com soma nula); contexto/dissertacao_AnaOvidio.txt:2362 (valor inicial de ϕ = 0,7)",
+   "acao_sugerida": "reescrever só a justificativa de E1-G-13, por exemplo: 'com os valores atuais as duas contas dão exatamente zero em ponto flutuante; a tolerância existe para que outra configuração válida, cuja soma em binário não seja exata, não seja recusada; não entra em nenhuma conta'. Não alterar o valor nem o código."
+  }
+ ],
+ "lacunas": []
+}

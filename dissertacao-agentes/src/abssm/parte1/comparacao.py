@@ -78,17 +78,17 @@ def compara_medidas(simulado, guardado, par):
 
     for cenario in tabelas.CENARIOS:
         argumentos = (cenario, "M3", medidas.quantil_do_intervalo, rep.repeticoes_dinamicas)
-        s, g = (tabelas.medidas_ultimo_dia(tabela, *argumentos) for tabela in (simulado, guardado))
-        acrescenta(cenario, "M3", "reqm", s["reqm"], g["reqm"])
-        acrescenta(cenario, "M3", "cobertura", s["cobertura"], g["cobertura"])
-        s, g = (tabelas.medidas_longo_prazo(tabela, cenario, "M3", medidas, rep.repeticoes_dinamicas)
+        simulada, guardada = (tabelas.medidas_ultimo_dia(tabela, *argumentos) for tabela in (simulado, guardado))
+        acrescenta(cenario, "M3", "reqm", simulada.reqm, guardada.reqm)
+        acrescenta(cenario, "M3", "cobertura", simulada.cobertura, guardada.cobertura)
+        simulada, guardada = (tabelas.medidas_longo_prazo(tabela, cenario, "M3", medidas, rep.repeticoes_dinamicas)
                 for tabela in (simulado, guardado))
-        acrescenta(cenario, "M3", "cobertura_longo_prazo", s["cobertura"], g["cobertura"])
+        acrescenta(cenario, "M3", "cobertura_longo_prazo", simulada.cobertura, guardada.cobertura)
     for cenario in tabelas.CENARIOS_DE_EFEITO_CONSTANTE:
-        s, g = (tabelas.medidas_tau_constante(tabela, cenario, "ee", medidas.quantil_do_intervalo)
+        simulada, guardada = (tabelas.medidas_tau_constante(tabela, cenario, "ee", medidas.quantil_do_intervalo)
                 for tabela in (simulado, guardado))
-        acrescenta(cenario, "ee", "reqm", s["reqm"], g["reqm"])
-        acrescenta(cenario, "ee", "cobertura", s["cobertura"], g["cobertura"])
+        acrescenta(cenario, "ee", "reqm", simulada.reqm, guardada.reqm)
+        acrescenta(cenario, "ee", "cobertura", simulada.cobertura, guardada.cobertura)
     return comparacoes
 
 

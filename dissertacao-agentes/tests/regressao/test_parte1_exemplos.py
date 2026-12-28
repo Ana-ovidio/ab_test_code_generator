@@ -3,7 +3,7 @@
 Mesma entrada e mesma semente, mesma saída. Os módulos antigos são importados sem alterar a pasta
 (tests/conftest.py); main() de exemplo_kalman.py não é chamada porque grava figuras em legado/.
 """
-from dataclasses import replace
+from dataclasses import asdict, replace
 from fractions import Fraction
 
 import numpy as np
@@ -70,22 +70,30 @@ def test_filtro_do_exemplo_igual_ao_do_programa_antigo(par1, legado_kalman, vari
 def test_periodo_2_em_fracoes_igual_ao_do_programa_antigo(par1, legado_kalman):
     cfg = par1.exemplo_filtro
     _, medias = exemplo_filtro.gera_dados(cfg)
-    assert exemplo_filtro.confere_periodo_2(medias, Fraction(1, 20), Fraction(1, 10)) == legado_kalman.conferir_periodo_2(medias)
-    assert exemplo_filtro.resultados_do_exemplo(cfg)["periodo_2_exato"] == legado_kalman.conferir_periodo_2(medias)
+    antigo = legado_kalman.conferir_periodo_2(medias)
+    novo = exemplo_filtro.confere_periodo_2(medias, Fraction(1, 20), Fraction(1, 10))
+    assert novo.com_as_chaves_do_programa_antigo() == antigo
+    assert exemplo_filtro.resultados_do_exemplo(cfg).periodo_2_exato == novo
+
+
+def test_variancias_da_configuracao_viram_as_fracoes_do_programa_antigo(par1):
+    """2,25/45 e 0,10 em ponto flutuante dão 1/20 e 1/10, que o programa antigo escreve direto
+    (legado/parte1/exemplo_kalman.py:131 e 135); escolha E1-02-02."""
+    assert exemplo_filtro.variancias_em_fracoes(par1.exemplo_filtro) == (Fraction(1, 20), Fraction(1, 10))
 
 
 def test_contas_de_main_iguais_as_do_programa_antigo(par1, legado_kalman):
     """Ganho com kappa = 1e4, intervalo do último período e as duas demonstrações (exemplo_kalman.py:290-338)."""
     cfg, k = par1.exemplo_filtro, legado_kalman
     r = exemplo_filtro.resultados_do_exemplo(cfg)
-    medias = r["medias"]
+    medias = r.medias
     variancias = [[k.H_GRUPO, k.H_GRUPO]] * k.T_PER
     antiga = k.filtro(medias, variancias)
     com_kappa = k.filtro(medias, variancias, kappa=1e4)
-    assert np.array_equal(r["ganho_do_periodo_1_com_variancia_finita"], com_kappa["K"][0])
-    assert np.array_equal(r["estado_do_periodo_1_com_variancia_finita"], com_kappa["a_filt"][0])
-    assert r["efeito_final"] == antiga["a_filt"][-1, 1]
-    assert r["meia_largura_do_intervalo"] == 1.96 * np.sqrt(antiga["P_filt"][-1, 1, 1])
+    assert np.array_equal(r.ganho_do_periodo_1_com_variancia_finita, com_kappa["K"][0])
+    assert np.array_equal(r.estado_do_periodo_1_com_variancia_finita, com_kappa["a_filt"][0])
+    assert r.efeito_final == antiga["a_filt"][-1, 1]
+    assert r.meia_largura_do_intervalo == 1.96 * np.sqrt(antiga["P_filt"][-1, 1, 1])
     contrastes = medias[:, 1] - medias[:, 0]
     # tamanhos de grupo variando (exemplo_kalman.py:322-330)
     gerador = np.random.default_rng(7)
@@ -93,7 +101,7 @@ def test_contas_de_main_iguais_as_do_programa_antigo(par1, legado_kalman):
     variancias_variando = k.S2_EPS / tamanhos
     filtro_variando = k.filtro(medias, variancias_variando)
     pesos = 1 / variancias_variando.sum(axis=1)
-    assert r["tamanhos_variando"] == dict(
+    assert asdict(r.tamanhos_variando) == dict(
         tamanhos=tamanhos.tolist(), efeito_filtrado=filtro_variando["a_filt"][-1, 1],
         media_simples_dos_contrastes=contrastes.mean(),
         media_ponderada_dos_contrastes=(pesos * contrastes).sum() / pesos.sum())
@@ -101,7 +109,7 @@ def test_contas_de_main_iguais_as_do_programa_antigo(par1, legado_kalman):
     _, medias_de_outra = k.gerar_dados(k.SEMENTE + 1)
     com_antes = np.vstack([medias_de_outra[:2, [0, 0]] + np.array([[0, 0.03], [0, -0.02]]), medias])
     filtro_com_antes = k.filtro(com_antes, [[k.H_GRUPO, k.H_GRUPO]] * (k.T_PER + 2), kappa=1e8, pre=2)
-    assert r["periodos_anteriores"] == dict(
+    assert asdict(r.periodos_anteriores) == dict(
         efeito_filtrado=filtro_com_antes["a_filt"][-1, 1], media_dos_contrastes_no_experimento=contrastes.mean(),
         variancia_do_filtro=filtro_com_antes["P_filt"][-1, 1, 1],
         variancia_sem_periodos_anteriores=2 * k.H_GRUPO / k.T_PER,
@@ -112,8 +120,20 @@ def test_filtro_com_periodos_anteriores_igual_ao_do_programa_antigo(par1, legado
     cfg = replace(par1.exemplo_filtro, n_periodos=8)
     _, medias = exemplo_filtro.gera_dados(cfg, 11)
     variancias = np.full((8, 2), cfg.variancia_da_media)
-    for variancia_inicial in (None, 1e6):
-        antiga = legado_kalman.filtro(medias, variancias.tolist(), kappa=variancia_inicial, pre=3)
+    # None: o programa antigo usa 1e8 (exemplo_kalman.py:92); no código novo o valor é informado, e é o da
+    # configuração (variancia_inicial_com_periodos_anteriores)
+    assert cfg.variancia_inicial_com_periodos_anteriores == 1e8
+    for kappa_antigo, variancia_inicial in ((None, cfg.variancia_inicial_com_periodos_anteriores), (1e6, 1e6)):
+        antiga = legado_kalman.filtro(medias, variancias.tolist(), kappa=kappa_antigo, pre=3)
         nova = exemplo_filtro.filtra_modelo_reduzido(medias, variancias, cfg.variancia_choque_nivel,
                                                      variancia_inicial=variancia_inicial, periodos_anteriores=3)
         _compara_trajetorias(nova, antiga)
+
+
+def test_filtro_com_periodos_anteriores_exige_a_variancia_inicial(par1):
+    """Sem padrão escondido: com períodos anteriores, a variância inicial vem de quem chama (configuração)."""
+    cfg = par1.exemplo_filtro
+    _, medias = exemplo_filtro.gera_dados(cfg)
+    with pytest.raises(ValueError, match="variancia_inicial"):
+        exemplo_filtro.filtra_modelo_reduzido(medias, exemplo_filtro.variancias_constantes(cfg),
+                                              cfg.variancia_choque_nivel, periodos_anteriores=2)

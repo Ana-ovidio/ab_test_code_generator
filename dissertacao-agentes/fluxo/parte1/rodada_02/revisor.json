@@ -1,0 +1,346 @@
+{
+ "agente": "revisor",
+ "parte": "parte1",
+ "rodada": 2,
+ "veredito": "aprovado",
+ "resumo": "Rodada 2: nenhuma pendência nova; das dez da rodada 1, nove resolvidas (P1-REV-001 a 008 e 010) e uma encerrada (P1-REV-009, recusada pelo construtor com justificativa aceita, registrada em fluxo/parte1/BACKLOG.md). Li inteiros: src/abssm/parte1/etapas.py, filtro.py, exemplo_filtro.py, parametros.py, tabelas.py, numeros.py e comparacao.py; src/abssm/figuras/parte1.py; configs/parte1.toml; tests/regressao/test_parte1_figuras.py e test_parte1_exemplos.py; tests/unitarios/test_parte1_figuras_e_infra.py; tests/fumaca/test_cli_parte1.py; docs/execucao.md; de docs/escolhas_de_implementacao.md, as seções da Parte 1 (linhas 108 a 182); de docs/mapa_figuras.md, as linhas 100 a 174. Não li tests/unitarios/test_parte1_numeros_do_texto.py (alteração declarada: acesso por atributo) nem abri os oito PDF. Não executei a suíte nem a CLI (é do validador); usei o log do construtor (506 testes passaram) e conferi por conta própria: python -m compileall sem erro; git status não lista tabelas/ nem docs/numeros_do_texto_parte1.md; busca sem ocorrências de numpy.random.seed, gerador global, sys.path.insert, lambda atribuído, except genérico e print no código da Parte 1; nenhum manifesto da Parte 1 com caminho da pasta pessoal. Não há verificador estático instalado (ruff, pyflakes) e não instalei. Nenhuma sugestão desta rodada altera número. Observações sem pendência: (1) src/abssm/parte1/etapas.py:105 cita E3-G-04 onde o registro da Parte 1 é E1-G-16, e SEGUNDOS_PARA_CONSULTAR_A_VERSAO = 20 (src/abssm/parte1/filtro.py:37) é um limite operacional sem registro em escolhas; não entra em conta e a falha fica registrada no manifesto, por isso não abri pendência. (2) A tolerância padrão de numpy.allclose nas identidades do exemplo (src/abssm/parte1/exemplo_filtro.py:340) já é P1-VAL-002 do validador; não repeti. (3) Fora da minha alçada, como na rodada 1: a paleta própria das figuras da Parte 1 depende da lacuna L1-M-008 (E1-G-10); os cabeçalhos de docs/escolhas_de_implementacao.md:4 e docs/mapa_figuras.md:4 e pyproject.toml:9 e 13 ainda citam contexto/dissertacao_AnaOvidio.md, que não existe mais (só o .txt): cabe ao coordenador. (4) Para a autora: nesta máquina o comando gcc é o Apple clang 21.0.0, e o texto relata GCC 13.3 (ctx:2390); o manifesto agora mostra isso. (5) Nada a encaminhar ao matemático.",
+ "pendencias": [
+  {
+   "id": "P1-REV-001",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Caminho absoluto, com o nome de usuário, no manifesto, em numeros_do_texto.json e em docs/execucao.md. Conferido: a observação e o campo 'entradas' passam por caminho_para_registro (relativo à raiz do repositório); docs/execucao.md foi regerado e traz legado/parte1/...; nenhum manifesto da Parte 1 em resultados/ nem arquivo de docs/, src/, configs/, tests/ contém a pasta pessoal (busca por '/Users/'); a fumaça confere o manifesto e o JSON; escolha registrada em E1-G-16.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 100,
+     "nota": "caminho_para_registro"
+    },
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 116
+    },
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 303
+    },
+    {
+     "arquivo": "docs/execucao.md",
+     "linha": 25
+    },
+    {
+     "arquivo": "tests/fumaca/test_cli_parte1.py",
+     "linha": 103
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 131,
+     "nota": "E1-G-16"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Requisitos declarados pela autora, item 3; Registro de execução)",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-REV-002",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Valores de planejamento no código (0,25 nas figuras; 1e8 como padrão do filtro do exemplo; dias 5, 12, 19, 26). Conferido: o efeito de longo prazo é argumento vindo de [gerador] efeito_longo_prazo; as faixas são calculadas por faixas_dos_dias_com_fator a partir da configuração; filtra_modelo_reduzido não tem mais padrão e dá erro claro sem variância inicial quando há períodos anteriores; a regressão informa o 1e8 da configuração; escolhas E1-G-18 e E1-02-03.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 298
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 246
+    },
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 268
+    },
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 136
+    },
+    {
+     "arquivo": "tests/regressao/test_parte1_exemplos.py",
+     "linha": 125
+    },
+    {
+     "arquivo": "tests/regressao/test_parte1_figuras.py",
+     "linha": 410
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 133,
+     "nota": "E1-G-18"
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 141,
+     "nota": "E1-02-03"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: valores de planejamento na configuração)",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-REV-003",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Registro E1-02-02 não descrevia o código. Conferido: o registro agora diz Fraction(str(valor)) nas médias e limit_denominator nas duas variâncias, cita ek:131, ek:135 e ek:143, e o limite do denominador está em configs/parte1.toml, validado ao carregar; a conversão ficou em variancias_em_fracoes; um teste confere 1/20 e 1/10.",
+   "evidencias": [
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 140
+    },
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 310
+    },
+    {
+     "arquivo": "configs/parte1.toml",
+     "linha": 56
+    },
+    {
+     "arquivo": "src/abssm/parte1/parametros.py",
+     "linha": 332
+    },
+    {
+     "arquivo": "tests/regressao/test_parte1_exemplos.py",
+     "linha": 79
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: cada escolha registrada)",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-REV-004",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Manifesto da simulação sem a identificação do compilador do núcleo em C. Conferido: a etapa registra a primeira linha de '<compilador> --version', o comando sem caminhos e o nome e a soma de verificação da biblioteca carregada; a versão do compilador entra no resumo do nome do arquivo compilado; a falha da consulta fica registrada como texto e não escondida; docs/execucao.md mostra 'Apple clang version 21.0.0' na linha parte1/simulacao (rapido); escolha E1-G-17. Observação para a autora, não pendência: nesta máquina o comando 'gcc' é o Clang da Apple, e o texto relata GCC 13.3 (ctx:2390).",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 203
+    },
+    {
+     "arquivo": "src/abssm/parte1/filtro.py",
+     "linha": 102
+    },
+    {
+     "arquivo": "src/abssm/parte1/filtro.py",
+     "linha": 125
+    },
+    {
+     "arquivo": "src/abssm/parte1/filtro.py",
+     "linha": 168
+    },
+    {
+     "arquivo": "docs/execucao.md",
+     "linha": 30
+    },
+    {
+     "arquivo": "tests/fumaca/test_cli_parte1.py",
+     "linha": 124
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 132,
+     "nota": "E1-G-17"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Requisitos declarados pela autora, item 3; Registro de execução; Reprodutibilidade)",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-REV-005",
+   "severidade": "bloqueante",
+   "estado": "resolvida",
+   "descricao": "Funções de figura migradas sem teste de regressão. Conferido: tests/regressao/test_parte1_figuras.py chama fig_series e fig_tau_variancias do código antigo (saída em pasta temporária) e compara elemento a elemento com monta_*; as Figuras 2.4 a 2.9 são comparadas com as colunas do CSV guardado, com as constantes de módulo e os argumentos das seis chamadas lidos de figuras_cap1.py, e com os literais internos das funções antigas transcritos no teste com a linha de origem. Conferi esses literais contra legado/parte1/figuras_cap1.py:30, 32, 33, 43, 44, 60, 62 e 47-66: coincidem. O limite (regressão contra dados e constantes, não contra a função antiga, que importa pandas e grava em legado/ ao ser importada) está declarado em E1-G-15.",
+   "evidencias": [
+    {
+     "arquivo": "tests/regressao/test_parte1_figuras.py",
+     "linha": 168
+    },
+    {
+     "arquivo": "tests/regressao/test_parte1_figuras.py",
+     "linha": 183
+    },
+    {
+     "arquivo": "tests/regressao/test_parte1_figuras.py",
+     "linha": 233,
+     "nota": "literais das funções antigas, com a linha de origem"
+    },
+    {
+     "arquivo": "tests/regressao/test_parte1_figuras.py",
+     "linha": 320
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 89
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 362
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 130,
+     "nota": "E1-G-15"
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Princípio central: a prova é um teste de regressão; Testes)",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-REV-006",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Dicionários soltos com campos fixos. Conferido: ResultadosDoExemplo, Periodo2Exato (nomes por extenso; chaves antigas só em com_as_chaves_do_programa_antigo), TamanhosVariando, PeriodosAnteriores, NumeroDoTexto e as quatro classes de medidas das tabelas; etapas, números e comparação leem por atributo.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 34
+    },
+    {
+     "arquivo": "src/abssm/parte1/exemplo_filtro.py",
+     "linha": 82
+    },
+    {
+     "arquivo": "src/abssm/parte1/numeros.py",
+     "linha": 29
+    },
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 29
+    },
+    {
+     "arquivo": "src/abssm/parte1/etapas.py",
+     "linha": 166
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Padrões de engenharia, Funções e módulos)",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-REV-007",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Constantes definidas em mais de um módulo. Conferido: cenários, listas derivadas, modelos, nomes e a dimensão máxima do estado só em abssm.parte1.parametros; tabelas, figuras e filtro importam de lá; um teste confere que são os mesmos objetos.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/parametros.py",
+     "linha": 25
+    },
+    {
+     "arquivo": "src/abssm/parte1/parametros.py",
+     "linha": 43
+    },
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 14
+    },
+    {
+     "arquivo": "src/abssm/figuras/parte1.py",
+     "linha": 25
+    },
+    {
+     "arquivo": "src/abssm/parte1/filtro.py",
+     "linha": 27
+    },
+    {
+     "arquivo": "tests/unitarios/test_parte1_figuras_e_infra.py",
+     "linha": 223
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Padrões de engenharia, Funções e módulos)",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-REV-008",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Remissões erradas. Conferido: tabelas.py cita E1-02-01 nas duas docstrings; numeros.py cita E1-08-01 a E1-08-13; no mapa, a meia-vida tem entrada [numeros_do_texto] persistencia_da_meia_vida e as médias de ctx:2435 estão na linha de numeros_do_vies.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 266
+    },
+    {
+     "arquivo": "src/abssm/parte1/tabelas.py",
+     "linha": 281
+    },
+    {
+     "arquivo": "src/abssm/parte1/numeros.py",
+     "linha": 6
+    },
+    {
+     "arquivo": "docs/mapa_figuras.md",
+     "linha": 150
+    },
+    {
+     "arquivo": "docs/mapa_figuras.md",
+     "linha": 156
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Requisitos declarados pela autora, itens 4 e 5)",
+   "acao_sugerida": "nenhuma"
+  },
+  {
+   "id": "P1-REV-009",
+   "severidade": "melhoria",
+   "estado": "encerrada",
+   "descricao": "Lógica de retomada duplicada entre src/abssm/infra/retomada.py e as funções internas da Parte 3. O construtor recusou: exige alterar código da Parte 3, já aprovado e fora do escopo desta parte. Aceito; não tenho evidência de que seja bloqueante (as duas cópias têm teste próprio e a escolha está registrada em E1-G-08). Movida para fluxo/parte1/BACKLOG.md.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/infra/retomada.py",
+     "linha": 20
+    },
+    {
+     "arquivo": "src/abssm/parte3/etapas.py",
+     "linha": 56
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 123,
+     "nota": "E1-G-08"
+    },
+    {
+     "arquivo": "fluxo/parte1/BACKLOG.md",
+     "linha": 8
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Arquitetura-alvo: infra/ é o que as partes compartilham)",
+   "acao_sugerida": "quando a Parte 3 for reaberta: importar abssm.infra.retomada e remover as cópias internas"
+  },
+  {
+   "id": "P1-REV-010",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "Biblioteca compilada na pasta temporária do sistema. Conferido: o padrão é resultados/.compilado/ na raiz do repositório (resultados/ está no .gitignore), a variável ABSSM_PASTA_DE_COMPILACAO continua valendo, E1-03-03 foi atualizada e há teste.",
+   "evidencias": [
+    {
+     "arquivo": "src/abssm/parte1/filtro.py",
+     "linha": 35
+    },
+    {
+     "arquivo": "src/abssm/parte1/filtro.py",
+     "linha": 96
+    },
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 149
+    },
+    {
+     "arquivo": "tests/unitarios/test_parte1_figuras_e_infra.py",
+     "linha": 176
+    }
+   ],
+   "fonte": "kb/50_requisitos_repositorio.md (Reprodutibilidade; Erros e validação)",
+   "acao_sugerida": "nenhuma"
+  }
+ ],
+ "lacunas": []
+}

@@ -17,19 +17,36 @@ import logging
 import math
 import os
 import subprocess
-import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
 from abssm.infra.configuracao import ErroDeConfiguracao
+from abssm.infra.es import soma_de_verificacao
+from abssm.parte1.parametros import DIMENSAO_MAXIMA_DO_ESTADO, raiz_do_repositorio
 
 _registro = logging.getLogger(__name__)
 
 FONTE_EM_C = Path(__file__).with_name("kf.c")
-DIMENSAO_MAXIMA_DO_ESTADO = 12                    # MX de kf.c (legado/parte1/kf.c:3)
 VARIAVEL_DA_PASTA_DE_COMPILACAO = "ABSSM_PASTA_DE_COMPILACAO"
+# Pasta padrão da biblioteca compilada, relativa à raiz do repositório: dentro de resultados/, que fica fora do
+# controle de versão (docs/escolhas_de_implementacao.md, E1-03-03).
+PASTA_PADRAO_DE_COMPILACAO = ("resultados", ".compilado")
+VERSAO_DESCONHECIDA = "não foi possível consultar a versão do compilador"
+SEGUNDOS_PARA_CONSULTAR_A_VERSAO = 20             # limite da chamada "<compilador> --version"; não entra em conta
 _bibliotecas_carregadas = {}                      # uma biblioteca carregada por processo e por configuração
+_versoes_consultadas = {}                         # uma consulta de versão por processo e por compilador
+
+
+@dataclass(frozen=True)
+class NucleoCompilado:
+    """Identificação da biblioteca do filtro em C usada por uma execução (vai para o manifesto)."""
+
+    versao_do_compilador: str      # primeira linha de "<compilador> --version"
+    comando: str                   # comando de compilação, com os caminhos reduzidos ao nome do arquivo
+    arquivo: str                   # nome do arquivo da biblioteca carregada
+    sha256: str                    # soma de verificação da biblioteca carregada
 
 
 def filtra_duas_series(medias, variancias_das_medias, transicao, cov_choques, observacao, variancia_inicial,
@@ -77,28 +94,58 @@ def filtra_duas_series(medias, variancias_das_medias, transicao, cov_choques, ob
 
 
 def _pasta_de_compilacao():
-    """Pasta onde fica a biblioteca compilada: a da variável de ambiente ou a pasta temporária do sistema."""
+    """Pasta onde fica a biblioteca compilada: a da variável de ambiente ou resultados/.compilado no repositório."""
     pasta = os.environ.get(VARIAVEL_DA_PASTA_DE_COMPILACAO)
-    return Path(pasta) if pasta else Path(tempfile.gettempdir()) / "abssm_compilado"
+    return Path(pasta) if pasta else raiz_do_repositorio().joinpath(*PASTA_PADRAO_DE_COMPILACAO)
+
+
+def versao_do_compilador(compilador):
+    """Primeira linha de "<compilador> --version"; VERSAO_DESCONHECIDA se a consulta falhar.
+
+    O nome do comando não identifica o compilador (no macOS, "gcc" é o Clang da Apple), e as estimativas por
+    máxima verossimilhança mudam com o compilador (legado/parte1/README.md:51).
+    """
+    if compilador not in _versoes_consultadas:
+        try:
+            processo = subprocess.run([compilador, "--version"], capture_output=True, text=True,
+                                      timeout=SEGUNDOS_PARA_CONSULTAR_A_VERSAO)
+            linhas = processo.stdout.strip().splitlines() if processo.returncode == 0 else []
+        except (OSError, subprocess.SubprocessError):
+            linhas = []
+        _versoes_consultadas[compilador] = linhas[0].strip() if linhas else VERSAO_DESCONHECIDA
+    return _versoes_consultadas[compilador]
+
+
+def _arquivo_da_biblioteca(compilador, opcoes, bibliotecas):
+    """Caminho da biblioteca compilada para este código-fonte, este comando e esta versão do compilador.
+
+    O nome leva o resumo dos três; assim, mudar a fonte, as opções ou o compilador (inclusive a versão, com o
+    mesmo nome de comando) gera outra biblioteca em vez de reaproveitar a antiga.
+    """
+    chave = (compilador, tuple(opcoes), tuple(bibliotecas), versao_do_compilador(compilador))
+    resumo = hashlib.sha256(FONTE_EM_C.read_bytes() + repr(chave).encode()).hexdigest()[:16]
+    return _pasta_de_compilacao() / f"kf_{resumo}.so"
+
+
+def _comando_de_compilacao(compilador, opcoes, bibliotecas, fonte, destino):
+    """Comando do código antigo: gcc -O3 -march=native -shared -fPIC kf.c -o kf.so -lm (sim_cap1.py:9-10)."""
+    return [compilador, *opcoes, str(fonte), "-o", str(destino), *bibliotecas]
 
 
 def _carrega_biblioteca(compilador, opcoes, bibliotecas):
-    """Compila kf.c (se ainda não compilado com este comando) e devolve a função kf.
+    """Compila kf.c (se ainda não compilado com este comando e este compilador) e devolve a função kf.
 
-    O arquivo compilado leva no nome o resumo do código-fonte e do comando; assim, mudar o compilador ou as
-    opções gera outra biblioteca. A compilação grava em arquivo temporário e renomeia ao final, de modo que
-    processos em paralelo não leem um arquivo pela metade.
+    A compilação grava em arquivo temporário e renomeia ao final, de modo que processos em paralelo não leem
+    um arquivo pela metade.
     """
     chave = (compilador, tuple(opcoes), tuple(bibliotecas))
     if chave in _bibliotecas_carregadas:
         return _bibliotecas_carregadas[chave]
-    resumo = hashlib.sha256(FONTE_EM_C.read_bytes() + repr(chave).encode()).hexdigest()[:16]
-    pasta = _pasta_de_compilacao()
-    pasta.mkdir(parents=True, exist_ok=True)
-    destino = pasta / f"kf_{resumo}.so"
+    destino = _arquivo_da_biblioteca(compilador, opcoes, bibliotecas)
+    destino.parent.mkdir(parents=True, exist_ok=True)
     if not destino.exists():
-        provisorio = pasta / f"kf_{resumo}.{os.getpid()}.so"
-        comando = [compilador, *opcoes, str(FONTE_EM_C), "-o", str(provisorio), *bibliotecas]
+        provisorio = destino.with_name(f"{destino.stem}.{os.getpid()}.so")
+        comando = _comando_de_compilacao(compilador, opcoes, bibliotecas, FONTE_EM_C, provisorio)
         try:
             subprocess.run(comando, check=True, capture_output=True, text=True)
         except (OSError, subprocess.CalledProcessError) as erro:
@@ -108,7 +155,7 @@ def _carrega_biblioteca(compilador, opcoes, bibliotecas):
                 "compilador C (no macOS, xcode-select --install) ou use [filtro] nucleo = \"numpy\" em "
                 "configs/parte1.toml.") from erro
         os.replace(provisorio, destino)
-        _registro.info("filtro em C compilado em %s", destino)
+        _registro.info("filtro em C compilado em %s (%s)", destino.name, versao_do_compilador(compilador))
     biblioteca = ctypes.CDLL(str(destino))
     vetor = np.ctypeslib.ndpointer(np.float64, flags="C_CONTIGUOUS")
     biblioteca.kf.restype = ctypes.c_double
@@ -116,6 +163,21 @@ def _carrega_biblioteca(compilador, opcoes, bibliotecas):
                               ctypes.c_int, vetor, vetor]
     _bibliotecas_carregadas[chave] = biblioteca.kf
     return biblioteca.kf
+
+
+def identifica_nucleo_compilado(cfg):
+    """Compilador, comando e soma de verificação da biblioteca que o núcleo em C usa nesta máquina.
+
+    cfg: abssm.parte1.parametros.Filtro. Compila a biblioteca se ainda não existir (como a primeira chamada do
+    filtro faria). Os caminhos do comando são reduzidos ao nome do arquivo, para o manifesto não depender da
+    pasta do usuário.
+    """
+    _carrega_biblioteca(cfg.compilador, cfg.opcoes_de_compilacao, cfg.bibliotecas)
+    arquivo = _arquivo_da_biblioteca(cfg.compilador, cfg.opcoes_de_compilacao, cfg.bibliotecas)
+    comando = _comando_de_compilacao(cfg.compilador, cfg.opcoes_de_compilacao, cfg.bibliotecas, FONTE_EM_C.name,
+                                     arquivo.name)
+    return NucleoCompilado(versao_do_compilador=versao_do_compilador(cfg.compilador), comando=" ".join(comando),
+                           arquivo=arquivo.name, sha256=soma_de_verificacao(arquivo))
 
 
 class FiltroEmC:

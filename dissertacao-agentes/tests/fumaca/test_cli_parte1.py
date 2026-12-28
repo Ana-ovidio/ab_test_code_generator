@@ -4,6 +4,7 @@ Duas execuções (fixtures de tests/conftest.py): o perfil rápido, com pouquís
 sorteados, que refaz a simulação; e o perfil completo a partir dos resultados guardados, que não simula.
 """
 import json
+from pathlib import Path
 
 import pytest
 
@@ -91,10 +92,18 @@ def test_manifesto_do_exemplo_do_filtro_registra_as_sementes(saida_guardados_par
     assert manifesto["sementes"] == {"dados_do_exemplo": 53, "tamanhos_variando": 7, "periodos_anteriores": 54}
 
 
-def test_figuras_e_tabelas_registram_a_fonte_dos_resultados(saida_guardados_parte1):
+def test_figuras_e_tabelas_registram_a_fonte_dos_resultados(saida_guardados_parte1, raiz):
     for etapa in ("figuras", "tabelas", "numeros"):
         log = (saida_guardados_parte1 / "resultados/parte1" / etapa / "execucao.log").read_text(encoding="utf-8")
         assert "fonte dos resultados: guardados" in log and "_cap1.csv" in log
+        # caminho relativo à raiz do repositório, sem a pasta pessoal de quem roda (P1-REV-001)
+        manifesto = json.loads((saida_guardados_parte1 / "resultados/parte1" / etapa / "manifesto.json").read_text(
+            encoding="utf-8"))
+        fonte = next(texto for texto in manifesto["observacoes"] if texto.startswith("fonte dos resultados"))
+        assert "(legado/parte1/" in fonte and str(Path.home()) not in fonte and str(raiz) not in fonte
+    numeros = json.loads((saida_guardados_parte1 / "resultados/parte1/numeros_do_texto.json").read_text(encoding="utf-8"))
+    assert numeros["entradas"]["repeticoes"] == "legado/parte1/monte_carlo_cap1.csv"
+    assert all(not Path(caminho).is_absolute() for caminho in numeros["entradas"].values())
 
 
 @pytest.mark.lento
@@ -110,6 +119,11 @@ def test_simulacao_rapida_grava_os_csv_no_formato_do_codigo_antigo(saida_cli_par
     assert manifesto["replicas"]["tau_constante"] == 2 and manifesto["replicas"]["versoes_dinamicas"] == 1
     assert not (pasta / "simulacao.parcial.json").exists()
     assert "núcleo do filtro: c" in (pasta / "simulacao" / "execucao.log").read_text(encoding="utf-8")
+    # o manifesto identifica o que compilou o núcleo em C (P1-REV-004)
+    observacoes = "\n".join(manifesto["observacoes"])
+    for trecho in ("compilador do filtro em C: ", "comando de compilação: gcc -O3 -march=native -shared -fPIC kf.c -o kf_",
+                   "biblioteca carregada: kf_", "sha256 "):
+        assert trecho in observacoes, trecho
 
 
 @pytest.mark.lento

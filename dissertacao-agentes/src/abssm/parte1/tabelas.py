@@ -6,20 +6,60 @@ NumPy sobre colunas lidas por abssm.infra.tabular.le_csv: média, variância (de
 ignoram células vazias, como no pandas, e uma comparação com célula vazia conta como falsa.
 """
 import math
+from dataclasses import dataclass
 
 import numpy as np
 
 from abssm.infra.tabular import filtra
+from abssm.parte1.parametros import (CENARIOS_DE_EFEITO_CONSTANTE, MODELOS_COM_LONGO_PRAZO, MODELOS_DINAMICOS,
+                                     NOMES_DOS_CENARIOS, NOMES_DOS_MODELOS_CONSTANTES)
 
-CENARIOS_DE_EFEITO_CONSTANTE = ("DC", "EC")
-CENARIOS = ("DC", "DN", "DQ", "EC", "EN", "EQ")
-NOMES_DOS_MODELOS_CONSTANTES = {"simples": "Linear simples", "det": "Tendência e sazonalidade determinísticas",
-                                "ee": "Espaço de estados"}
-MODELOS_DINAMICOS = ("M1", "M2", "M2c", "M3")
-MODELOS_COM_LONGO_PRAZO = ("M2", "M2c", "M3")
-# Folga somada antes de truncar no arredondamento meio para cima (legado/parte1/tabelas_cap1.py:20): evita que
-# um valor como 0,0335 representado em ponto flutuante logo abaixo do meio seja arredondado para baixo.
+# Os seis cenários, na ordem das tabelas (definidos em abssm.parte1.parametros).
+CENARIOS = NOMES_DOS_CENARIOS
+# Variante de M3 gravada nos CSV e citada só no resumo impresso (legado/parte1/sim_cap1.py:265).
+MODELOS_DO_RESUMO = MODELOS_DINAMICOS + ("M3f",)
+# Folga somada antes de truncar no arredondamento meio para cima, constante do código antigo
+# (legado/parte1/tabelas_cap1.py:20): evita que um valor como 0,0335, representado em ponto flutuante logo
+# abaixo do meio, seja arredondado para baixo. Usada nas Tabelas 2.6 a 2.8 e na conferência dos números do
+# texto (docs/escolhas_de_implementacao.md, E1-G-14).
 FOLGA_DO_ARREDONDAMENTO = 1e-9
+
+
+@dataclass(frozen=True)
+class MedidasTauConstante:
+    """Medidas da Tabela 2.6 de um modelo com tau constante em um cenário (ctx:2395-2400)."""
+
+    media: float
+    reqm: float
+    razao_de_variancias: float
+    cobertura: float
+
+
+@dataclass(frozen=True)
+class MedidasUltimoDia:
+    """Medidas de tau_30 de um modelo em um cenário (Tabela 2.7; ctx:2396-2398)."""
+
+    vies: float
+    reqm: float
+    cobertura: float
+
+
+@dataclass(frozen=True)
+class MedidasLongoPrazo:
+    """Medidas de tau_bar de um modelo em um cenário (Tabela 2.8; ctx:2400-2401)."""
+
+    erro_absoluto_mediano: float
+    proporcao_acima_do_limiar: float
+    cobertura: float
+
+
+@dataclass(frozen=True)
+class ResumoEENaNovidade:
+    """Espaço de estados com tau constante quando o efeito varia (ctx:2633-2636)."""
+
+    media_da_estimativa: float
+    efeito_medio_acumulado: float
+    cobertura_de_tau_bar: float
 
 
 def arredonda_meio_para_cima(valor, casas):
@@ -97,17 +137,17 @@ def medidas_tau_constante(monte_carlo, cenario, modelo, quantil):
     grupo = do_cenario(monte_carlo, cenario)
     estimativa, variancia = grupo[f"tau_{modelo}"], grupo[f"var_{modelo}"]
     erro = estimativa - grupo["tau30"]
-    return dict(media=_media(estimativa), reqm=raiz_do_erro_quadratico_medio(erro),
-                razao_de_variancias=_media(variancia) / variancia_empirica(estimativa),
-                cobertura=cobertura(erro, variancia, quantil))
+    return MedidasTauConstante(media=_media(estimativa), reqm=raiz_do_erro_quadratico_medio(erro),
+                               razao_de_variancias=_media(variancia) / variancia_empirica(estimativa),
+                               cobertura=cobertura(erro, variancia, quantil))
 
 
 def medidas_ultimo_dia(monte_carlo, cenario, modelo, quantil, repeticoes):
     """Viés, REQM e cobertura de tau_30 nas primeiras `repeticoes` repetições (Tabela 2.7; ctx:2396-2398)."""
     grupo = do_cenario(monte_carlo, cenario, repeticoes)
     erro = grupo[f"tau_{modelo}"] - grupo["tau30"]
-    return dict(vies=_media(erro), reqm=raiz_do_erro_quadratico_medio(erro),
-                cobertura=cobertura(erro, grupo[f"var_{modelo}"], quantil))
+    return MedidasUltimoDia(vies=_media(erro), reqm=raiz_do_erro_quadratico_medio(erro),
+                            cobertura=cobertura(erro, grupo[f"var_{modelo}"], quantil))
 
 
 def medidas_longo_prazo(monte_carlo, cenario, modelo, cfg, repeticoes):
@@ -117,9 +157,10 @@ def medidas_longo_prazo(monte_carlo, cenario, modelo, cfg, repeticoes):
     """
     grupo = do_cenario(monte_carlo, cenario, repeticoes)
     erro = grupo[f"bar_{modelo}"] - cfg.efeito_longo_prazo
-    return dict(erro_absoluto_mediano=mediana(np.abs(erro)),
-                proporcao_acima_do_limiar=proporcao_acima(np.abs(erro), cfg.limiar_do_erro_de_longo_prazo),
-                cobertura=cobertura(erro, grupo[f"varbar_{modelo}"], cfg.quantil_do_intervalo))
+    return MedidasLongoPrazo(
+        erro_absoluto_mediano=mediana(np.abs(erro)),
+        proporcao_acima_do_limiar=proporcao_acima(np.abs(erro), cfg.limiar_do_erro_de_longo_prazo),
+        cobertura=cobertura(erro, grupo[f"varbar_{modelo}"], cfg.quantil_do_intervalo))
 
 
 def tabela_constante(monte_carlo, cfg):
@@ -131,9 +172,9 @@ def tabela_constante(monte_carlo, cfg):
     for cenario in CENARIOS_DE_EFEITO_CONSTANTE:
         for posicao, (modelo, nome) in enumerate(NOMES_DOS_MODELOS_CONSTANTES.items()):
             medidas = medidas_tau_constante(monte_carlo, cenario, modelo, cfg.quantil_do_intervalo)
-            linhas.append(f"{cenario if posicao == 0 else '  '} & {nome} & {com_virgula(medidas['reqm'], 3)} & "
-                          f"{com_virgula(medidas['razao_de_variancias'], 2)} & "
-                          f"{com_virgula(medidas['cobertura'], 1)}\\% \\\\")
+            linhas.append(f"{cenario if posicao == 0 else '  '} & {nome} & {com_virgula(medidas.reqm, 3)} & "
+                          f"{com_virgula(medidas.razao_de_variancias, 2)} & "
+                          f"{com_virgula(medidas.cobertura, 1)}\\% \\\\")
         if cenario == CENARIOS_DE_EFEITO_CONSTANTE[0]:
             linhas.append("\\addlinespace")
     return linhas
@@ -149,7 +190,7 @@ def tabela_ultimo_dia(monte_carlo, cfg, repeticoes):
         celulas = []
         for modelo in MODELOS_DINAMICOS:
             medidas = medidas_ultimo_dia(monte_carlo, cenario, modelo, cfg.quantil_do_intervalo, repeticoes)
-            celulas.append(f"{com_virgula(medidas['reqm'], 3)} ({com_virgula(medidas['cobertura'], 1)}\\%)")
+            celulas.append(f"{com_virgula(medidas.reqm, 3)} ({com_virgula(medidas.cobertura, 1)}\\%)")
         linhas.append(f"{cenario} & " + " & ".join(celulas) + " \\\\")
     return linhas
 
@@ -164,9 +205,9 @@ def tabela_longo_prazo(monte_carlo, cfg, repeticoes):
         celulas = []
         for modelo in MODELOS_COM_LONGO_PRAZO:
             medidas = medidas_longo_prazo(monte_carlo, cenario, modelo, cfg, repeticoes)
-            celulas += [com_virgula(medidas["erro_absoluto_mediano"], 3),
-                        com_virgula(medidas["proporcao_acima_do_limiar"], 1) + "\\%",
-                        com_virgula(medidas["cobertura"], 1) + "\\%"]
+            celulas += [com_virgula(medidas.erro_absoluto_mediano, 3),
+                        com_virgula(medidas.proporcao_acima_do_limiar, 1) + "\\%",
+                        com_virgula(medidas.cobertura, 1) + "\\%"]
         linhas.append(f"{cenario} & " + " & ".join(celulas) + " \\\\")
     return linhas
 
@@ -181,19 +222,20 @@ def linhas_do_resumo(monte_carlo, cfg, repeticoes):
     quantil = cfg.quantil_do_intervalo
     linhas = []
     for cenario in dict.fromkeys(monte_carlo["cenario"].tolist()):
-        if cenario[1] == "C":
+        if cenario in CENARIOS_DE_EFEITO_CONSTANTE:
             n_repeticoes = int((monte_carlo["cenario"] == cenario).sum())
             for modelo in NOMES_DOS_MODELOS_CONSTANTES:
-                m = medidas_tau_constante(monte_carlo, cenario, modelo, quantil)
-                linhas.append(f"{cenario} {modelo:7s} R={n_repeticoes} media={m['media']:.3f} REQM={m['reqm']:.3f} "
-                              f"razao={m['razao_de_variancias']:.2f} cob={m['cobertura']:.1f}")
-        for modelo in MODELOS_DINAMICOS + ("M3f",):
-            m = medidas_ultimo_dia(monte_carlo, cenario, modelo, quantil, repeticoes)
-            texto = f"{cenario} {modelo:4s} t30 REQM={m['reqm']:.3f} cob={m['cobertura']:.1f}"
+                constante = medidas_tau_constante(monte_carlo, cenario, modelo, quantil)
+                linhas.append(f"{cenario} {modelo:7s} R={n_repeticoes} media={constante.media:.3f} "
+                              f"REQM={constante.reqm:.3f} razao={constante.razao_de_variancias:.2f} "
+                              f"cob={constante.cobertura:.1f}")
+        for modelo in MODELOS_DO_RESUMO:
+            ultimo_dia = medidas_ultimo_dia(monte_carlo, cenario, modelo, quantil, repeticoes)
+            texto = f"{cenario} {modelo:4s} t30 REQM={ultimo_dia.reqm:.3f} cob={ultimo_dia.cobertura:.1f}"
             if modelo != "M1":
-                b = medidas_longo_prazo(monte_carlo, cenario, modelo, cfg, repeticoes)
-                texto += (f" | bar med={b['erro_absoluto_mediano']:.3f} >0,10={b['proporcao_acima_do_limiar']:.1f} "
-                          f"cob={b['cobertura']:.1f}")
+                longo_prazo = medidas_longo_prazo(monte_carlo, cenario, modelo, cfg, repeticoes)
+                texto += (f" | bar med={longo_prazo.erro_absoluto_mediano:.3f} "
+                          f">0,10={longo_prazo.proporcao_acima_do_limiar:.1f} cob={longo_prazo.cobertura:.1f}")
             linhas.append(texto)
     return linhas
 
@@ -206,8 +248,9 @@ def resumo_ee_na_novidade(monte_carlo, cfg, cenario, repeticoes):
     """
     grupo = do_cenario(monte_carlo, cenario, repeticoes)
     erro = grupo["tau_ee"] - cfg.efeito_longo_prazo
-    return dict(media_da_estimativa=_media(grupo["tau_ee"]), efeito_medio_acumulado=_media(grupo["taumed"]),
-                cobertura_de_tau_bar=cobertura(erro, grupo["var_ee"], cfg.quantil_do_intervalo))
+    return ResumoEENaNovidade(media_da_estimativa=_media(grupo["tau_ee"]),
+                              efeito_medio_acumulado=_media(grupo["taumed"]),
+                              cobertura_de_tau_bar=cobertura(erro, grupo["var_ee"], cfg.quantil_do_intervalo))
 
 
 def _com_sinal(valor, casas):
@@ -220,7 +263,7 @@ def tabela_dados_do_exemplo(nivel, medias):
     """Linhas da Tabela 2.2 (ctx:1817-1824): período, nível, médias do controle e do tratamento e contraste.
 
     O programa antigo imprime estas colunas (legado/parte1/exemplo_kalman.py:286-288); o formato em LaTeX é
-    escolha (docs/escolhas_de_implementacao.md, E1-G-05).
+    escolha (docs/escolhas_de_implementacao.md, E1-02-01).
     """
     linhas = []
     for t in range(len(nivel)):
@@ -235,7 +278,7 @@ def tabela_filtro_do_exemplo(trajetoria):
     Casas decimais como no texto: inovações e ganho com três, nível filtrado com três, efeito e variâncias com
     quatro. No período 1, a inicialização difusa não produz predição: a inovação fica com travessão e a
     variância predita com infinito. O programa antigo imprime estas grandezas
-    (legado/parte1/exemplo_kalman.py:303-310); o formato em LaTeX é escolha (E1-G-05).
+    (legado/parte1/exemplo_kalman.py:303-310); o formato em LaTeX é escolha (E1-02-01).
     """
     linhas = []
     for t in range(len(trajetoria.inovacao)):

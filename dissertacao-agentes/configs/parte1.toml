@@ -50,6 +50,10 @@ periodos_anteriores = 2                  # dois períodos anteriores ao teste; s
 variancia_inicial_com_periodos_anteriores = 1e8   # só código: ek:334
 deslocamentos_do_tratamento_antes = [0.03, -0.02] # só código: ek:333
 incremento_da_semente_dos_periodos_anteriores = 1 # semente 53 + 1; só código: ek:332
+# Conferência do período 2 em frações exatas (Apêndice A.5, ctx:6142-6210): as duas variâncias acima (2,25/45 e
+# 0,10) são convertidas em frações com denominador até este limite, e dão 1/20 e 1/10, que o código antigo
+# escreve direto (ek:131, ek:135).
+denominador_maximo_das_fracoes = 1000000     # escolha (E1-02-02): o texto e o código antigo não têm essa conversão
 # Regime estacionário (PRG1-08; ctx:1892-1896): o texto dá os limites 0,021 e 0,83, não como foram obtidos.
 tolerancia_do_regime_estacionario = 1e-12    # escolha (inventário, PRG1-08, item 8): itera até a variação de P
                                              # ficar abaixo deste valor
