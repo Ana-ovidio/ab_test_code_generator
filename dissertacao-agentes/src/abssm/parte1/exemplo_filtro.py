@@ -15,6 +15,14 @@ OBSERVACAO = np.array([[1.0, 0.0], [1.0, 1.0]])
 TRANSICAO = np.eye(2)
 DIRECAO_DO_CHOQUE = np.array([[1.0], [0.0]])
 
+# Tolerâncias das sete conferências de identidade de resultados_do_exemplo. O programa antigo chama
+# np.allclose sem argumentos (legado/parte1/exemplo_kalman.py:299-301 e 312-315), isto é, com os valores
+# padrão da biblioteca: relativa 1e-5 e absoluta 1e-8. Aqui os mesmos dois valores ficam escritos, para que a
+# conferência não dependa do padrão da biblioteca. Só decidem se a etapa é interrompida; não entram em
+# nenhuma conta nem em número gravado (escolha: docs/escolhas_de_implementacao.md, E1-02-04).
+TOLERANCIA_RELATIVA_DAS_IDENTIDADES = 1e-5
+TOLERANCIA_ABSOLUTA_DAS_IDENTIDADES = 1e-8
+
 
 @dataclass(frozen=True)
 class TrajetoriaDoFiltro:
@@ -325,7 +333,8 @@ def resultados_do_exemplo(cfg):
 
     Confere as identidades que o programa antigo afirma (legado/parte1/exemplo_kalman.py:299-301, 312-315):
     o período 2 em frações exatas coincide com o filtro, e valem a média dos contrastes da equação (2.33),
-    P_tautau = 2 h / t e a linha do ganho do efeito (-1/t; 1/t).
+    P_tautau = 2 h / t e a linha do ganho do efeito (-1/t; 1/t). A comparação usa as duas tolerâncias
+    escritas no início do módulo, iguais às do programa antigo (escolha E1-02-04).
     """
     nivel, medias = gera_dados(cfg)
     variancias = variancias_constantes(cfg)
@@ -336,14 +345,19 @@ def resultados_do_exemplo(cfg):
     contrastes = medias[:, 1] - medias[:, 0]
     periodos = np.arange(1, cfg.n_periodos + 1)
     efeito_filtrado = trajetoria.estado_filtrado[:, 1]
+    def coincide(calculado, esperado):
+        """Vale |calculado - esperado| <= absoluta + relativa * |esperado| em todos os elementos."""
+        return bool(np.allclose(calculado, esperado, rtol=TOLERANCIA_RELATIVA_DAS_IDENTIDADES,
+                                atol=TOLERANCIA_ABSOLUTA_DAS_IDENTIDADES))
+
     identidades = dict(
-        periodo_2_ganho=np.allclose(np.array(exato.ganho_2, float), trajetoria.ganho[1]),
-        periodo_2_covariancia=np.allclose(np.array(exato.cov_filtrada_2, float), trajetoria.cov_filtrada[1]),
-        periodo_2_estado=np.allclose(np.array(exato.estado_filtrado_2, float), trajetoria.estado_filtrado[1]),
-        media_dos_contrastes=np.allclose(efeito_filtrado, np.cumsum(contrastes) / periodos),
-        variancia_do_efeito=np.allclose(trajetoria.cov_filtrada[:, 1, 1], 2 * cfg.variancia_da_media / periodos),
-        ganho_do_tratamento=np.allclose(trajetoria.ganho[1:, 1, 1], 1 / periodos[1:]),
-        ganho_do_controle=np.allclose(trajetoria.ganho[1:, 1, 0], -1 / periodos[1:]))
+        periodo_2_ganho=coincide(np.array(exato.ganho_2, float), trajetoria.ganho[1]),
+        periodo_2_covariancia=coincide(np.array(exato.cov_filtrada_2, float), trajetoria.cov_filtrada[1]),
+        periodo_2_estado=coincide(np.array(exato.estado_filtrado_2, float), trajetoria.estado_filtrado[1]),
+        media_dos_contrastes=coincide(efeito_filtrado, np.cumsum(contrastes) / periodos),
+        variancia_do_efeito=coincide(trajetoria.cov_filtrada[:, 1, 1], 2 * cfg.variancia_da_media / periodos),
+        ganho_do_tratamento=coincide(trajetoria.ganho[1:, 1, 1], 1 / periodos[1:]),
+        ganho_do_controle=coincide(trajetoria.ganho[1:, 1, 0], -1 / periodos[1:]))
     falhas = [nome for nome, vale in identidades.items() if not vale]
     if falhas:
         raise AssertionError(f"identidades do exemplo do filtro que não valem: {falhas}")

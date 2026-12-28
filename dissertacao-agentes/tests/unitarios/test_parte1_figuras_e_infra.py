@@ -1,4 +1,6 @@
 """Figuras, tabelas, leitura de CSV e configuração da Parte 1."""
+import ast
+import inspect
 import math
 import re
 
@@ -8,7 +10,7 @@ import pytest
 from abssm.figuras import parte1 as figuras
 from abssm.infra import tabular
 from abssm.infra.configuracao import ErroDeConfiguracao
-from abssm.parte1 import filtro, tabelas
+from abssm.parte1 import exemplo_filtro, filtro, tabelas
 from abssm.parte1.parametros import carrega_parametros
 
 
@@ -218,6 +220,31 @@ def test_tolerancias_fora_da_configuracao_estao_na_lista_de_escolhas(raiz):
     assert tabelas.FOLGA_DO_ARREDONDAMENTO == 1e-9 and "1e-9" in linhas["E1-G-14"] and "tab:20" in linhas["E1-G-14"]
     assert numeros.FOLGA_RELATIVA_DA_COMPARACAO == 1e-6 and "1e-6" in linhas["E1-08-11"]
     assert "10⁶" in linhas["E1-02-02"] or "1 000 000" in linhas["E1-02-02"] or "1000000" in linhas["E1-02-02"]
+    # P1-VAL-002: as tolerâncias das identidades do exemplo do filtro são as padrão de numpy.allclose, que o
+    # código antigo usa sem escrever (legado/parte1/exemplo_kalman.py:299-315), e estão registradas.
+    padrao = inspect.signature(np.allclose).parameters
+    assert exemplo_filtro.TOLERANCIA_RELATIVA_DAS_IDENTIDADES == padrao["rtol"].default == 1e-5
+    assert exemplo_filtro.TOLERANCIA_ABSOLUTA_DAS_IDENTIDADES == padrao["atol"].default == 1e-8
+    assert "1e-5" in linhas["E1-02-04"] and "1e-8" in linhas["E1-02-04"] and "ek:299" in linhas["E1-02-04"]
+
+
+def test_nenhuma_comparacao_do_codigo_da_parte1_usa_tolerancia_padrao_da_biblioteca(raiz):
+    """Toda chamada de allclose ou isclose em src/abssm/parte1 escreve rtol e atol (P1-VAL-002)."""
+    for arquivo in sorted((raiz / "src" / "abssm" / "parte1").glob("*.py")):
+        arvore = ast.parse(arquivo.read_text(encoding="utf-8"))
+        for no in ast.walk(arvore):
+            if isinstance(no, ast.Call) and getattr(no.func, "attr", "") in ("allclose", "isclose"):
+                escritos = {argumento.arg for argumento in no.keywords}
+                assert {"rtol", "atol"} <= escritos or {"rel_tol", "abs_tol"} <= escritos, (arquivo.name, no.lineno)
+
+
+def test_justificativa_da_tolerancia_de_validacao_condiz_com_a_configuracao(par1, raiz):
+    """E1-G-13 diz que, com os valores atuais, as duas contas validadas dão exatamente zero (P1-MAT-003)."""
+    escolhas = (raiz / "docs" / "escolhas_de_implementacao.md").read_text(encoding="utf-8")
+    linha = next(texto for texto in escolhas.splitlines() if texto.startswith("| E1-G-13 |"))
+    assert "não são exatamente zero" not in linha and "exatamente zero em ponto flutuante" in linha
+    assert sum(par1.gerador.perfil_semanal) == 0.0
+    assert par1.otimizacao.phi_inicial + par1.otimizacao.complemento_do_phi_inicial - 1 == 0.0
 
 
 def test_constantes_dos_cenarios_e_dos_modelos_tem_uma_so_definicao():

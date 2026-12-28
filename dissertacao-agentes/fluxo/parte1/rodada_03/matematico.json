@@ -1,0 +1,35 @@
+{
+ "agente": "matematico",
+ "parte": "parte1",
+ "rodada": 3,
+ "veredito": "aprovado",
+ "resumo": "Auditoria das alterações da rodada 3 pelo diff contra o registro da rodada 2 (commit a039fc0). Em src/, tests/, configs/ e docs/ o diff toca só quatro arquivos: src/abssm/parte1/exemplo_filtro.py, docs/escolhas_de_implementacao.md, tests/unitarios/test_parte1_figuras_e_infra.py e docs/execucao.md; configs/parte1.toml, contexto/, legado/ e kb/ não mudaram, e src/abssm/parte1/kf.c segue idêntico byte a byte ao de legado/parte1. (1) exemplo_filtro.py: nenhuma conta mudou. As sete conferências de identidade passaram de np.allclose sem tolerância escrita para uma função local que chama np.allclose com rtol = 1e-5 e atol = 1e-8, os valores padrão que o código antigo usa (exemplo_kalman.py:299-301 e 312-315). Comparei as sete chamadas com as sete do código antigo: mesmos pares de grandezas e mesma ordem dos argumentos (a ordem importa, porque a tolerância relativa incide sobre o segundo): frações exatas contra o filtro no período 2 (ganho, covariância, estado); efeito filtrado contra a média acumulada dos contrastes; P_tautau contra 2h/t; linha do ganho do efeito contra 1/t e -1/t para t de 2 a T. As constantes só decidem se a etapa é interrompida e não entram em número gravado. (2) E1-02-04 descreve o que o código faz; as linhas citadas foram abertas e conferem: ctx:1863 enuncia a linha do ganho (-1/t; 1/t) e ctx:1886 a média dos contrastes e P_tautau = 0,10/t, ambas como igualdades, sem tolerância numérica. (3) E1-G-13: a justificativa reescrita afirma o que o código mostra (com os valores atuais as duas contas dão exatamente 0.0) e o teste novo confere isso com a configuração; valor e código inalterados. (4) Testes: os três testes novos ou ampliados testam o que dizem (constantes iguais ao padrão de numpy.allclose e ao registro; nenhuma chamada de allclose ou isclose em src/abssm/parte1 sem rtol e atol; justificativa de E1-G-13 condizente). Executei tests/unitarios/test_parte1_figuras_e_infra.py, tests/unitarios/test_parte1_identidades.py e tests/regressao/test_parte1_exemplos.py: 77 passaram; os testes das identidades da Seção 7 não foram alterados. P1-MAT-003 está resolvida; nenhuma pendência minha fica aberta e não há pendência nova. Não verificado por mim: a suíte inteira (executei só os três arquivos acima), a simulação completa refeita (--simular) e a etapa comparacao no perfil completo; os oito PDF de figuras/ aparecem como modificados no git status e não conferi o conteúdo deles (a afirmação de que só muda a data de criação é do construtor e do validador). As lacunas L1-M-001 a L1-M-008, L1-C-001, L1-C-002, L1-V-001 e L1-V-002 seguem sem resposta da autora; o código continua nas propostas do inventário.",
+ "pendencias": [
+  {
+   "id": "P1-MAT-003",
+   "severidade": "melhoria",
+   "estado": "resolvida",
+   "descricao": "A justificativa de E1-G-13 afirmava que a soma do perfil semanal e 0,7 + 0,3 − 1 'não são exatamente zero em binário', o que não vale para os valores da configuração. Conferido: a justificativa agora diz que, com os valores atuais, as duas contas dão exatamente zero em ponto flutuante e que a tolerância serve a outra configuração válida cuja soma em binário não seja exata; o valor 1e-12 e o código de validação não mudaram (parametros.py fora do diff da rodada). O teste test_justificativa_da_tolerancia_de_validacao_condiz_com_a_configuracao confere as duas contas com a configuração e passou na minha execução.",
+   "evidencias": [
+    {
+     "arquivo": "docs/escolhas_de_implementacao.md",
+     "linha": 128,
+     "nota": "E1-G-13, justificativa reescrita: 'com os valores atuais as duas contas dão exatamente zero em ponto flutuante'"
+    },
+    {
+     "arquivo": "tests/unitarios/test_parte1_figuras_e_infra.py",
+     "linha": 241,
+     "nota": "teste novo: sum(perfil_semanal) == 0.0 e phi_inicial + complemento − 1 == 0.0"
+    },
+    {
+     "arquivo": "configs/parte1.toml",
+     "linha": 72,
+     "nota": "perfil_semanal inalterado; linhas 103-104: phi_inicial = 0.7 e complemento 0.3"
+    }
+   ],
+   "fonte": "contexto/dissertacao_AnaOvidio.txt:2321 (perfil semanal fixo, com soma nula); contexto/dissertacao_AnaOvidio.txt:2362 (valor inicial de ϕ = 0,7)",
+   "acao_sugerida": "nenhuma"
+  }
+ ],
+ "lacunas": []
+}
