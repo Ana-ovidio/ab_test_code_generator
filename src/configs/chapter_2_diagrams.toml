@@ -1,0 +1,35 @@
+# Texts and fixed data of the two diagrams of Chapter 2 and Appendix A (Figures 2.1 and A.1), which have no
+# computation behind them in the text. ctx:N = line N of the exported text, dissertacao_AnaOvidio.txt.
+#
+# The texts are in Portuguese because they are printed in the dissertation; the symbols use the mathematical
+# notation of Matplotlib. Positions, sizes, colours and line breaks are choices of the drawing code.
+
+[figure_2_1]
+# One box per section, in a row, each linked to the next (ctx:1152-1166).
+sections = [
+    "Seção 2.1\ndiferença\nde médias",                       # ctx:1152-1154
+    "Seção 2.2\ntendência\ne sazonali-\ndade fixas",         # ctx:1155-1158
+    "Seção 2.3\ncomponentes\nlatentes\n(Kalman)",            # ctx:1159-1162
+    "Seção 2.4\nefeito variável\nno tempo",                  # ctx:1163-1165
+]
+comparison = "Seção 2.5: comparação por simulação"          # ctx:1166; linked from the first and the last box
+
+[figure_a_1]
+# Decomposition W = P_Z W + M_Z W of equation (A.7) (ctx:6107-6113, ctx:6128-6130), drawn in three dimensions.
+# The text gives no numbers for this figure: the matrix Z and the vector W below are a choice, made so that
+# col(Z) is the horizontal plane of the drawing. The projection is computed from them, not drawn by hand.
+title = "Cenário geométrico"                                # printed in the figure
+z_columns = [[1.0, 0.0, 0.0], [1.0, 1.0, 0.0]]              # choice: two columns of Z, which span the plane e1-e2
+w = [-1.2, 0.45, 0.72]                                      # choice
+label_w = '$W$'
+label_projection = '$P_Z W = Z(Z^T Z)^{-1} Z^T W$'          # ctx:6105 (equation (A.6))
+label_residual = '$M_Z W = (I - P_Z)W$'                     # ctx:6129
+label_orthogonal = '$M_Z W \perp \mathrm{col}(Z)$'          # ctx:6111, ctx:6129-6130
+label_plane = '$\mathrm{col}(Z)$'                           # ctx:6128
+label_sum = '$W \;=\; P_Z W \;+\; M_Z W$'                   # ctx:6107 (equation (A.7), for the vector W)
+axis_labels = ['$e_1$', '$e_2$', '$e_3$']                   # printed in the figure
+# How the three axes are drawn on the page (choice): image of each unit vector, and how far each axis goes.
+axis_directions = [[-0.45, -0.26], [1.0, 0.0], [0.0, 1.0]]
+axis_lengths = [1.05, 1.9, 1.0]
+plane_ranges = [[-1.55, 1.15], [-0.35, 1.5]]                # extent of the plane along e1 and e2
+identity_tolerance = 1e-12                                  # choice: tolerance of the checks of the decomposition

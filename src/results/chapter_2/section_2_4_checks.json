@@ -1,0 +1,24 @@
+{
+ "name": "section_2_4",
+ "failed": [],
+ "checks": [
+  {
+   "id": "half_life",
+   "description": "half-life with phi = 0.8, in periods",
+   "reference": "dissertacao_AnaOvidio.txt:2005",
+   "computed": 3.1062837195053903,
+   "expected": "3.1",
+   "passed": true,
+   "criterion": "rounded half up to 1 decimal places"
+  },
+  {
+   "id": "half_life_in_days",
+   "description": "half-life of the novelty path, in days (about 3)",
+   "reference": "dissertacao_AnaOvidio.txt:2329",
+   "computed": 3.1062837195053903,
+   "expected": "3",
+   "passed": true,
+   "criterion": "rounded half up to 0 decimal places"
+  }
+ ]
+}

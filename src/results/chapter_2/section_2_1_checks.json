@@ -1,0 +1,114 @@
+{
+ "name": "section_2_1",
+ "failed": [],
+ "checks": [
+  {
+   "id": "y",
+   "description": "observations y_i of the table",
+   "reference": "dissertacao_AnaOvidio.txt:1333-1340",
+   "computed": [
+    1.2,
+    2.3,
+    1.8,
+    2.7,
+    2.35,
+    1.75,
+    2.85,
+    2.05
+   ],
+   "expected": [
+    "1.20",
+    "2.30",
+    "1.80",
+    "2.70",
+    "2.35",
+    "1.75",
+    "2.85",
+    "2.05"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "control_mean",
+   "description": "mean of the control group",
+   "reference": "dissertacao_AnaOvidio.txt:1342",
+   "computed": 2.0,
+   "expected": "2.00",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "treatment_mean",
+   "description": "mean of the treatment group",
+   "reference": "dissertacao_AnaOvidio.txt:1344",
+   "computed": 2.25,
+   "expected": "2.25",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "effect",
+   "description": "least squares estimate of the effect",
+   "reference": "dissertacao_AnaOvidio.txt:1346",
+   "computed": 0.25,
+   "expected": "0.25",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "theoretical_variance",
+   "description": "theoretical variance, equation (2.10)",
+   "reference": "dissertacao_AnaOvidio.txt:1359",
+   "computed": 0.5,
+   "expected": "0.50",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "theoretical_standard_error",
+   "description": "theoretical standard error",
+   "reference": "dissertacao_AnaOvidio.txt:1360",
+   "computed": 0.7071067811865476,
+   "expected": "0.71",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "residual_sum_of_squares",
+   "description": "sum of squared residuals",
+   "reference": "dissertacao_AnaOvidio.txt:1380",
+   "computed": 1.9200000000000004,
+   "expected": "1.92",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "residual_variance",
+   "description": "estimated residual variance",
+   "reference": "dissertacao_AnaOvidio.txt:1382",
+   "computed": 0.32000000000000006,
+   "expected": "0.32",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "estimated_variance",
+   "description": "estimated variance of the effect",
+   "reference": "dissertacao_AnaOvidio.txt:1391",
+   "computed": 0.16000000000000003,
+   "expected": "0.16",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "estimated_standard_error",
+   "description": "estimated standard error",
+   "reference": "dissertacao_AnaOvidio.txt:1391",
+   "computed": 0.4,
+   "expected": "0.40",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  }
+ ]
+}

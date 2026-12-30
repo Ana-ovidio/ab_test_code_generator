@@ -1,0 +1,164 @@
+# Planning values and run profiles of Chapter 2 and Appendix A (A/B tests without interference).
+#
+# Next to each value: the line of the dissertation text that states it (ctx:N = line N of the exported text,
+# dissertacao_AnaOvidio.txt). "code only" marks what the text does not state and comes from the original
+# programs; "choice" marks what is in neither.
+
+[motivating_example]
+units_per_group = 200                    # ctx:1124
+error_sd = 1.5                           # ctx:1121, ctx:1125
+weekly_pattern = [-1.0, -1.2, -0.9, -0.4, 0.7, 1.7, 1.1]   # Monday to Sunday; ctx:2321 (ctx:1130 uses Saturday and Tuesday)
+daily_slope = 0.03                       # ctx:1130
+n_days = 30                              # ctx:1120
+long_run_effect = 0.25                   # ctx:1122, ctx:1136
+initial_excess = 0.30                    # the effect starts at 0.55 = 0.25 + 0.30; ctx:1136
+persistence = 0.8                        # the excess shrinks by 20% each day; ctx:1136
+first_week_days = 7                      # ctx:1137
+
+[linear_examples]
+errors = [-0.80, 0.30, -0.20, 0.70, 0.10, -0.50, 0.60, -0.20]   # ctx:1333-1340, ctx:1494-1501
+intercept = 2.0                          # ctx:1316
+effect = 0.25                            # ctx:1346
+assignment_2_1_5 = [0, 0, 0, 0, 1, 1, 1, 1]   # ctx:1333-1340
+error_variance = 1.0                     # sigma^2 = 1 of the data generating mechanism; ctx:1353, ctx:1519
+assignment_2_2_3 = [0, 1, 1, 0, 0, 1, 1, 0]   # ctx:1490
+trend_coefficient = 0.8                  # ctx:1473
+sine_coefficient = 0.9                   # ctx:1473
+cosine_coefficient = 0.4                 # ctx:1473
+cycle_period = 12                        # sine-cosine pair of period 12; ctx:1484
+rounding_places = 2                      # y rounded to two places before the projection (the table of
+                                         # ctx:1494-1501 prints two places); code only
+
+[filter_example]
+seed = 53                                # code only (the text does not state the seed)
+n_periods = 6                            # ctx:1812
+effect = 0.25                            # ctx:1815
+initial_level = 10.0                     # ctx:1819
+error_variance = 2.25                    # sigma_eps = 1.5; ctx:1809
+units_per_group = 45                     # ctx:1809
+level_shock_variance = 0.10              # ctx:1810
+rounding_places = 2                      # means and level rounded to two places (Table 2.2, ctx:1819-1824); code only
+check_initial_variance = 1e4             # gain of period 1 with kappa = 1e4; ctx:1833
+interval_quantile = 1.96                 # 95% interval of the last period; ctx:1887
+# Two demonstrations that the text only comments in words (ctx:1900-1904); values from the original program.
+group_sizes_seed = 7                     # varying group sizes; code only
+group_sizes_mean = 45                    # Poisson(45); code only
+minimum_group_size = 10                  # code only
+previous_periods = 2                     # two periods before the test; code only
+initial_variance_with_previous_periods = 1e8   # code only
+treatment_shifts_before = [0.03, -0.02]  # code only
+previous_periods_seed_increment = 1      # seed 53 + 1; code only
+# Check of period 2 in exact fractions (Appendix A.5, ctx:6142-6210): the two variances above (2.25/45 and 0.10)
+# are converted to fractions with denominator up to this limit, giving 1/20 and 1/10.
+maximum_fraction_denominator = 1000000   # choice
+# Steady state (ctx:1892-1896): the text gives the limits 0.021 and 0.83, not how they were obtained.
+steady_state_tolerance = 1e-12           # choice: iterate until the change of P is below this value
+steady_state_maximum_periods = 1000000   # choice: iteration ceiling; error if it does not converge
+
+[generator]
+n_days = 30                              # T = 30; ctx:2316
+mean_units = 400                         # Poisson of mean 400; ctx:2317
+friday_to_sunday_factor = 1.3            # ctx:2317
+weekdays_with_factor = [5, 6, 7]         # Friday, Saturday and Sunday, with 1 = Monday (ctx:2317, ctx:2322)
+treatment_probability = 0.5              # ctx:2318
+error_sd = 1.5                           # sigma_eps; ctx:2320
+weekly_pattern = [-1.0, -1.2, -0.9, -0.4, 0.7, 1.7, 1.1]   # Monday to Sunday, sums to zero; ctx:2321
+initial_level = 10.0                     # ctx:2323, ctx:2325
+initial_slope = 0.03                     # ctx:2323, ctx:2325
+level_shock_sd = 0.30                    # sigma_eta; ctx:2325
+slope_shock_sd = 0.01                    # sigma_zeta; ctx:2325
+long_run_effect = 0.25                   # tau_bar; ctx:2326
+novelty_initial_deviation = 0.30         # d_1; ctx:2328
+novelty_persistence = 0.8                # phi; ctx:2328
+novelty_shock_sd = 0.02                  # sigma_xi; ctx:2328
+decline_amplitude = 0.30                 # ctx:2330
+decline_duration = 14                    # days; ctx:2330
+
+[estimation]
+seasonal_period = 7                      # s = 7; ctx:2321
+phi_grid_start = 0.02                    # grid {0.02; 0.04; ...; 0.98}; ctx:2356
+phi_grid_end = 0.98                      # ctx:2356
+phi_grid_step = 0.02                     # ctx:2356
+
+[filter]
+core = "c"                               # "c": kf.c compiled, as the text states (ctx:2390); "numpy": the same
+                                         # computation in NumPy (about ten times slower)
+compiler = "gcc"                         # ctx:2390 (GCC 13.3)
+compile_options = ["-O3", "-march=native", "-shared", "-fPIC"]   # code only
+libraries = ["-lm"]                      # code only
+initial_variance = 1e4                   # kappa; ctx:2363
+periods_out_of_likelihood = 5            # ctx:2363
+periods_out_in_sensitivity = 8           # ctx:2405
+
+[optimization]
+initial_variances = [0.02, 1e-4, 1e-3, 1e-3]   # sigma2 of eta, zeta, omega and xi; ctx:2362
+initial_phi = 0.7                        # ctx:2362
+initial_phi_complement = 0.3             # 1 - phi written as log(0.7 / 0.3): in floating point,
+                                         # 1 - 0.7 = 0.30000000000000004 would change the last bit of the start
+sd_lower_bound = 0.0                     # ctx:2361
+log_sd_upper_bound = 1.5                 # exp(1.5) = 4.48; ctx:2361
+logit_phi_bounds = [-4.0, 5.0]           # phi in [0.018; 0.993]; ctx:2362
+fixed_initial_phis = [0.3, 0.6, 0.85, 0.95]    # four variants of the starting point in M3; ctx:2367
+drawn_points_m3 = 16                     # ctx:2367-2368
+drawn_points_constant_effect = 4         # ctx:2369
+drawn_log_variance_range = [-14.0, 0.0]  # log sigma^2 uniform; ctx:2368
+drawn_logit_range = [-3.5, 4.5]          # phi between 0.03 and 0.99, uniform on the logistic scale; ctx:2368
+objective_ceiling = 1e12                 # value of the objective when the likelihood is not finite; code only
+# Optimization check (ctx:2369-2373).
+drawn_points_check = 48                  # ctx:2371
+check_log_variance_bounds = [-20.0, 3.0] # search in log sigma^2; code only
+log_scale_sd_floor = 1e-10               # minimum standard deviation when converting to log sigma^2; code only
+
+[study]
+base_seed = 5000                         # replica r uses the seed 5000 + r; ctx:2384
+drawn_points_seed = 10000                # 10000 + r in the replicas and in the check; code only
+drawn_points_seed_daily = 30000          # 30000 + d in the daily tracking; code only
+tasks_per_chunk = 4                      # does not change results
+tasks_between_saves = 96                 # choice: the partial result is saved every 96 finished tasks (resumable
+                                         # run); does not change results
+
+[measures]
+interval_quantile = 1.96                 # coverage of the 95% interval; ctx:2397
+long_run_error_threshold = 0.10          # proportion of errors above 0.10; ctx:2401
+long_run_effect = 0.25                   # tau_bar, target of Table 2.8; ctx:2349
+
+[text_numbers]
+# Numbers of the running text. The definitions that the text does not fix are choices; here are the thresholds
+# that the text quotes or that the choices use.
+phi_at_lower_bound_threshold = 0.0185    # choice (ctx:2631): phi_M3 < 0.0185
+effect_change_threshold = 0.005          # "changed by more than 0.005"; ctx:2372
+likelihood_drop_threshold = 0.1          # "more than 0.1 below"; ctx:2373
+half_life_persistence = 0.8              # ctx:2005, ctx:2329
+variance_ratio_first_day = 8             # "from the eighth day on"; ctx:2413
+nominal_coverage = 0.95                  # ctx:2403
+
+[comparison]
+# Acceptance rule of the redone simulation against the saved results (the maximum likelihood estimates change
+# with the compiler, so M3 does not reproduce bit by bit outside the original machine).
+tolerance_without_optimization = 1e-9    # choice: columns of the estimators without optimization
+rmse_places = 3                          # "the RMSE of M3 did not change in the third decimal place"; code only
+coverage_tolerance = 1.5                 # "the coverages changed by at most 1.5 percentage points"; code only
+
+[sources]
+saved_results_folder = "src/data/chapter_2"   # CSV files of the original run (ctx:2391); relative to the project root
+
+# Run profiles. "full": replicas of the chapter (ctx:2395). "quick": few replicas, only to test the chain; the
+# numbers are not those of the dissertation (choice).
+# results_source: where the figures, tables and text numbers read the CSV files when the notebook does not say.
+# "saved": those of src/data/chapter_2 (official tables); "simulation": those written by the simulation in the
+# results folder.
+[profiles.full]
+dynamic_replicas = 200                   # ctx:2395
+constant_replicas = 2000                 # models with constant tau in the C scenarios; ctx:2395
+state_space_novelty_replicas = 100       # state space with constant tau in DN and EN; ctx:2634
+check_replicas = 20                      # per scenario; ctx:2370
+sensitivity_replicas = 200               # ctx:2405
+results_source = "saved"                 # choice
+
+[profiles.quick]
+dynamic_replicas = 2                     # choice: the text only gives the replicas of the full study (ctx:2395)
+constant_replicas = 4                    # choice
+state_space_novelty_replicas = 2         # choice
+check_replicas = 1                       # choice
+sensitivity_replicas = 2                 # choice
+results_source = "simulation"            # choice: there are no saved results with these replicas

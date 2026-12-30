@@ -1,0 +1,256 @@
+{
+ "pipeline": "SimpleAbTestsETL",
+ "profile": "full",
+ "started_at": "2026-12-28T17:49:03+00:00",
+ "seconds": 0.017,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "seeds": {},
+ "replicas": {},
+ "notes": [],
+ "configuration_file": "src/configs/chapter_2.toml",
+ "configuration": {
+  "motivating_example": {
+   "units_per_group": 200,
+   "error_sd": 1.5,
+   "weekly_pattern": [
+    -1.0,
+    -1.2,
+    -0.9,
+    -0.4,
+    0.7,
+    1.7,
+    1.1
+   ],
+   "daily_slope": 0.03,
+   "n_days": 30,
+   "long_run_effect": 0.25,
+   "initial_excess": 0.3,
+   "persistence": 0.8,
+   "first_week_days": 7
+  },
+  "linear_examples": {
+   "errors": [
+    -0.8,
+    0.3,
+    -0.2,
+    0.7,
+    0.1,
+    -0.5,
+    0.6,
+    -0.2
+   ],
+   "intercept": 2.0,
+   "effect": 0.25,
+   "assignment_2_1_5": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1
+   ],
+   "error_variance": 1.0,
+   "assignment_2_2_3": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+   ],
+   "trend_coefficient": 0.8,
+   "sine_coefficient": 0.9,
+   "cosine_coefficient": 0.4,
+   "cycle_period": 12,
+   "rounding_places": 2
+  },
+  "filter_example": {
+   "seed": 53,
+   "n_periods": 6,
+   "effect": 0.25,
+   "initial_level": 10.0,
+   "error_variance": 2.25,
+   "units_per_group": 45,
+   "level_shock_variance": 0.1,
+   "rounding_places": 2,
+   "check_initial_variance": 10000.0,
+   "interval_quantile": 1.96,
+   "group_sizes_seed": 7,
+   "group_sizes_mean": 45,
+   "minimum_group_size": 10,
+   "previous_periods": 2,
+   "initial_variance_with_previous_periods": 100000000.0,
+   "treatment_shifts_before": [
+    0.03,
+    -0.02
+   ],
+   "previous_periods_seed_increment": 1,
+   "maximum_fraction_denominator": 1000000,
+   "steady_state_tolerance": 1e-12,
+   "steady_state_maximum_periods": 1000000
+  },
+  "generator": {
+   "n_days": 30,
+   "mean_units": 400,
+   "friday_to_sunday_factor": 1.3,
+   "weekdays_with_factor": [
+    5,
+    6,
+    7
+   ],
+   "treatment_probability": 0.5,
+   "error_sd": 1.5,
+   "weekly_pattern": [
+    -1.0,
+    -1.2,
+    -0.9,
+    -0.4,
+    0.7,
+    1.7,
+    1.1
+   ],
+   "initial_level": 10.0,
+   "initial_slope": 0.03,
+   "level_shock_sd": 0.3,
+   "slope_shock_sd": 0.01,
+   "long_run_effect": 0.25,
+   "novelty_initial_deviation": 0.3,
+   "novelty_persistence": 0.8,
+   "novelty_shock_sd": 0.02,
+   "decline_amplitude": 0.3,
+   "decline_duration": 14
+  },
+  "estimation": {
+   "seasonal_period": 7,
+   "phi_grid_start": 0.02,
+   "phi_grid_end": 0.98,
+   "phi_grid_step": 0.02
+  },
+  "filter": {
+   "core": "c",
+   "compiler": "gcc",
+   "compile_options": [
+    "-O3",
+    "-march=native",
+    "-shared",
+    "-fPIC"
+   ],
+   "libraries": [
+    "-lm"
+   ],
+   "initial_variance": 10000.0,
+   "periods_out_of_likelihood": 5,
+   "periods_out_in_sensitivity": 8
+  },
+  "optimization": {
+   "initial_variances": [
+    0.02,
+    0.0001,
+    0.001,
+    0.001
+   ],
+   "initial_phi": 0.7,
+   "initial_phi_complement": 0.3,
+   "sd_lower_bound": 0.0,
+   "log_sd_upper_bound": 1.5,
+   "logit_phi_bounds": [
+    -4.0,
+    5.0
+   ],
+   "fixed_initial_phis": [
+    0.3,
+    0.6,
+    0.85,
+    0.95
+   ],
+   "drawn_points_m3": 16,
+   "drawn_points_constant_effect": 4,
+   "drawn_log_variance_range": [
+    -14.0,
+    0.0
+   ],
+   "drawn_logit_range": [
+    -3.5,
+    4.5
+   ],
+   "objective_ceiling": 1000000000000.0,
+   "drawn_points_check": 48,
+   "check_log_variance_bounds": [
+    -20.0,
+    3.0
+   ],
+   "log_scale_sd_floor": 1e-10
+  },
+  "study": {
+   "base_seed": 5000,
+   "drawn_points_seed": 10000,
+   "drawn_points_seed_daily": 30000,
+   "tasks_per_chunk": 4,
+   "tasks_between_saves": 96
+  },
+  "measures": {
+   "interval_quantile": 1.96,
+   "long_run_error_threshold": 0.1,
+   "long_run_effect": 0.25
+  },
+  "text_numbers": {
+   "phi_at_lower_bound_threshold": 0.0185,
+   "effect_change_threshold": 0.005,
+   "likelihood_drop_threshold": 0.1,
+   "half_life_persistence": 0.8,
+   "variance_ratio_first_day": 8,
+   "nominal_coverage": 0.95
+  },
+  "comparison": {
+   "tolerance_without_optimization": 1e-09,
+   "rmse_places": 3,
+   "coverage_tolerance": 1.5
+  },
+  "sources": {
+   "saved_results_folder": "src/data/chapter_2"
+  },
+  "profiles": {
+   "full": {
+    "dynamic_replicas": 200,
+    "constant_replicas": 2000,
+    "state_space_novelty_replicas": 100,
+    "check_replicas": 20,
+    "sensitivity_replicas": 200,
+    "results_source": "saved"
+   },
+   "quick": {
+    "dynamic_replicas": 2,
+    "constant_replicas": 4,
+    "state_space_novelty_replicas": 2,
+    "check_replicas": 1,
+    "sensitivity_replicas": 2,
+    "results_source": "simulation"
+   }
+  }
+ },
+ "files": [
+  {
+   "file": "section_2_1_difference_in_means_example.json",
+   "sha256": "69bed0ab8c0d3d892812ecf9f963485320834e760c364503711cf9721aec95f7"
+  },
+  {
+   "file": "section_2_1_difference_in_means_example.txt",
+   "sha256": "747c67cb96e0eca96633d31cac00abafb64431fbcaae53260ba5cd522125ae05"
+  },
+  {
+   "file": "section_2_1_checks.json",
+   "sha256": "62aaecf6177969e4ff2d080e8d9a798cd9a1d1589c636f4e80ec7d19ce03e714"
+  }
+ ]
+}

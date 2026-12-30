@@ -1,0 +1,4 @@
+== Exemplo motivador ==
+desvio-padrão da diferença diária: 0.15
+sábado menos terça-feira: 2.9;  tendência em 30 dias: 0.87
+efeito médio: 0.42 na primeira semana, 0.30 em 30 dias

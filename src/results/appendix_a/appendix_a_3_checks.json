@@ -1,0 +1,51 @@
+{
+ "name": "appendix_a_3",
+ "failed": [],
+ "checks": [
+  {
+   "id": "w_equals_projection_plus_residual",
+   "description": "W = P_Z W + M_Z W (equation (A.7))",
+   "reference": "dissertacao_AnaOvidio.txt:6107",
+   "computed": 0.0,
+   "expected": 0.0,
+   "passed": true,
+   "criterion": "absolute value below 1e-12"
+  },
+  {
+   "id": "residual_orthogonal_to_columns",
+   "description": "Z' M_Z W = 0: the residual is orthogonal to col(Z)",
+   "reference": "dissertacao_AnaOvidio.txt:6111",
+   "computed": 0.0,
+   "expected": 0.0,
+   "passed": true,
+   "criterion": "absolute value below 1e-12"
+  },
+  {
+   "id": "projection_orthogonal_to_residual",
+   "description": "(P_Z W)' (M_Z W) = 0",
+   "reference": "dissertacao_AnaOvidio.txt:6129",
+   "computed": 0.0,
+   "expected": 0.0,
+   "passed": true,
+   "criterion": "absolute value below 1e-12"
+  },
+  {
+   "id": "projector_idempotent",
+   "description": "P_Z P_Z = P_Z",
+   "reference": "dissertacao_AnaOvidio.txt:6105",
+   "computed": 0.0,
+   "expected": 0.0,
+   "passed": true,
+   "criterion": "absolute value below 1e-12"
+  },
+  {
+   "id": "annihilator_symmetric_idempotent",
+   "description": "M_Z is symmetric and idempotent",
+   "reference": "dissertacao_AnaOvidio.txt:6114",
+   "computed": 0.0,
+   "expected": 0.0,
+   "passed": true,
+   "criterion": "absolute value below 1e-12"
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 2 · simulação passo a passo</title>
+<style>
+  :root {
+    --fundo: #fbfaf7; --painel: #ffffff; --texto: #1d2129; --suave: #626a76; --linha: #d9d6cf;
+    --c1: #5b6472; --c2: #1f5fd1; --c3: #b4530a; --acento: #0b7a6e; --realce: #f3efe6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #14161a; --painel: #1c1f25; --texto: #e7e9ee; --suave: #9aa3b0; --linha: #343943;
+      --c1: #a3adbb; --c2: #6ea3ff; --c3: #f0a04b; --acento: #45c9b8; --realce: #23272f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto);
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 22px 90px; }
+  h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  h2 { font-size: 21px; margin: 52px 0 8px; padding-top: 18px; border-top: 1px solid var(--linha); }
+  h3 { font-size: 16px; margin: 22px 0 4px; }
+  p, li { max-width: 74ch; }
+  p { margin: 8px 0 12px; }
+  .suave { color: var(--suave); }
+  code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.87em;
+         background: var(--realce); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 16px 0 0; font-size: 14.5px; }
+  a { color: var(--c2); text-decoration: none; } a:hover { text-decoration: underline; }
+  .passo { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+           color: var(--acento); margin-bottom: 2px; }
+  .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0; }
+  .cartao { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 12px 14px; }
+  .cartao b { display: block; font-size: 24px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .cartao span { font-size: 13.5px; color: var(--suave); }
+  .rolagem { overflow-x: auto; margin: 12px 0 16px; border: 1px solid var(--linha); border-radius: 8px;
+             background: var(--painel); }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--linha); }
+  th { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--suave); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .formula { background: var(--painel); border: 1px solid var(--linha); border-left: 3px solid var(--acento);
+             border-radius: 6px; padding: 10px 16px; margin: 12px 0; font-family: Georgia, "Times New Roman", serif;
+             font-size: 17px; overflow-x: auto; white-space: nowrap; }
+  .formula i { font-style: italic; }
+  .nota { background: var(--realce); border-radius: 8px; padding: 10px 16px; margin: 14px 0; font-size: 15px; }
+  .fluxo { display: flex; flex-direction: column; gap: 0; margin: 16px 0; }
+  .etapa { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 14px; }
+  .etapa b { display: block; }
+  .etapa small { color: var(--suave); font-size: 13.5px; }
+  .seta { text-align: center; color: var(--suave); line-height: 1.3; font-size: 18px; }
+  figure { margin: 14px 0; background: var(--painel); border: 1px solid var(--linha); border-radius: 8px;
+           padding: 12px 12px 8px; }
+  figcaption { font-size: 13.5px; color: var(--suave); margin-top: 6px; }
+  svg { display: block; width: 100%; height: auto; max-width: 640px; }
+  svg .g { stroke: var(--linha); stroke-width: 1; }
+  svg .ax { fill: var(--suave); font-size: 12px; font-family: system-ui, sans-serif; }
+  svg path { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+  svg .s1 { stroke: var(--c1); } svg .s2 { stroke: var(--c2); } svg .s3 { stroke: var(--c3); }
+  svg .lab { font-size: 12.5px; font-family: system-ui, sans-serif; font-weight: 600; }
+  svg .c1 { fill: var(--c1); } svg .c2 { fill: var(--c2); } svg .c3 { fill: var(--c3); }
+  pre { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 12px 14px;
+        overflow-x: auto; font: 13.5px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; margin: 12px 0; }
+  details { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 8px 14px;
+            margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Capítulo 2: a simulação da Seção 2.5, passo a passo</h1>
+<p class="suave">Como o código em <code>src/</code> gera os dados, estima o efeito com sete modelos e chega às
+Tabelas 2.6 a 2.8 e às Figuras 2.4 a 2.9. Notebook: <code>notebooks/chapter_2_ab_tests_without_interference/2_5_simulation_study.ipynb</code>.</p>
+<nav>
+  <a href="#visao">Visão geral</a><a href="#p1">1. Gerar os dados</a><a href="#p2">2. Resumir em células</a>
+  <a href="#p3">3. Os sete modelos</a><a href="#p4">4. M3 em detalhe</a><a href="#p5">5. Os quatro blocos</a>
+  <a href="#p6">6. Medidas</a><a href="#p7">7. Conferência</a><a href="#mapa">Mapa figura → código</a>
+  <a href="#chamadas">Fluxo de chamadas</a><a href="#rodar">Como rodar</a>
+</nav>
+
+<h2 id="visao">Visão geral</h2>
+<p>A simulação cria testes A/B artificiais em que o efeito verdadeiro é conhecido, aplica cada modelo do capítulo
+aos mesmos dados e mede quanto cada um erra. Como o efeito verdadeiro foi escolhido por quem gerou os dados, dá
+para dizer se a estimativa acertou e se o intervalo de confiança cobriu o valor certo.</p>
+<div class="cartoes">
+  <div class="cartao"><b>6</b><span>cenários (2 linhas de base × 3 formas do efeito)</span></div>
+  <div class="cartao"><b>30</b><span>dias por teste</span></div>
+  <div class="cartao"><b>≈ 400</b><span>unidades por dia (520 de sexta a domingo)</span></div>
+  <div class="cartao"><b>7</b><span>modelos comparados</span></div>
+  <div class="cartao"><b>2.000 / 200</b><span>repetições: modelos com τ constante / versões dinâmicas</span></div>
+</div>
+<div class="fluxo">
+  <div class="etapa"><b>1. Gerar um teste A/B</b><small>linha de base + sazonalidade + efeito × tratamento + erro, unidade a unidade</small></div>
+  <div class="seta">↓</div>
+  <div class="etapa"><b>2. Resumir por dia e grupo</b><small>n, média e soma de quadrados de cada célula (dia, grupo)</small></div>
+  <div class="seta">↓</div>
+  <div class="etapa"><b>3. Estimar com os sete modelos</b><small>três com efeito constante, quatro com efeito que varia</small></div>
+  <div class="seta">↓</div>
+  <div class="etapa"><b>4. Repetir</b><small>quatro blocos: acompanhamento diário, repetições, checagem da otimização, sensibilidade</small></div>
+  <div class="seta">↓</div>
+  <div class="etapa"><b>5. Medir o desempenho</b><small>viés, REQM, cobertura, razão de variâncias → tabelas e figuras</small></div>
+  <div class="seta">↓</div>
+  <div class="etapa"><b>6. Conferir com o texto</b><small>54 números do texto corrido comparados com o que o código calcula</small></div>
+</div>
+
+<h2 id="p1"><span class="passo">Passo 1</span><br>Gerar um teste A/B</h2>
+<p>Classe <code>ExperimentGenerator</code>, método <code>simulate(seed, baseline, shape)</code>, em
+<code>src/modules/calculators/experiment_generator.py</code>. Cada unidade <i>i</i> do dia <i>t</i> recebe a métrica</p>
+<div class="formula"><i>Y<sub>it</sub></i> = <i>μ<sub>t</sub></i> + <i>γ<sub>t</sub></i> + <i>τ<sub>t</sub></i> <i>W<sub>it</sub></i> + <i>ε<sub>it</sub></i></div>
+<div class="rolagem"><table>
+<tr><th>Parcela</th><th>O que é</th><th>Como é gerada</th></tr>
+<tr><td class="n"><i>μ<sub>t</sub></i></td><td>nível da linha de base</td><td><b>D</b> (determinística): 10 + 0,03 (t − 1).<br><b>E</b> (estocástica): tendência linear local; a cada dia a inclinação recebe um choque N(0; 0,01²) e o nível, um choque N(0; 0,30²).</td></tr>
+<tr><td class="n"><i>γ<sub>t</sub></i></td><td>sazonalidade semanal</td><td>perfil fixo de segunda a domingo: −1,0; −1,2; −0,9; −0,4; 0,7; 1,7; 1,1 (soma zero). O dia 1 é uma segunda-feira.</td></tr>
+<tr><td class="n"><i>τ<sub>t</sub></i></td><td>efeito do tratamento</td><td><b>C</b>: constante em 0,25. <b>N</b> (novidade): 0,25 + d<sub>t</sub>, com d<sub>1</sub> = 0,30 e d<sub>t+1</sub> = 0,8 d<sub>t</sub> + choque N(0; 0,02²). <b>Q</b> (queda linear): começa em 0,55 e cai em linha reta até 0,25 no dia 15.</td></tr>
+<tr><td class="n"><i>W<sub>it</sub></i></td><td>tratamento (0 ou 1)</td><td>sorteio por unidade com probabilidade 0,5.</td></tr>
+<tr><td class="n"><i>ε<sub>it</sub></i></td><td>erro entre unidades</td><td>N(0; 1,5²), independente.</td></tr>
+<tr><td class="n">unidades</td><td>quantas entram no dia</td><td>Poisson de média 400; de sexta a domingo a média é 400 × 1,3 = 520.</td></tr>
+</table></div>
+<figure><svg viewBox="0 0 640 250" role="img" aria-label="Trajetórias do efeito nos três tipos de cenário">
+<line class="g" x1="46" x2="490" y1="216.0" y2="216.0"/><text class="ax" x="38" y="220.0" text-anchor="end">0,2</text><line class="g" x1="46" x2="490" y1="165.5" y2="165.5"/><text class="ax" x="38" y="169.5" text-anchor="end">0,3</text><line class="g" x1="46" x2="490" y1="115.0" y2="115.0"/><text class="ax" x="38" y="119.0" text-anchor="end">0,4</text><line class="g" x1="46" x2="490" y1="64.5" y2="64.5"/><text class="ax" x="38" y="68.5" text-anchor="end">0,5</text><line class="g" x1="46" x2="490" y1="14.0" y2="14.0"/><text class="ax" x="38" y="18.0" text-anchor="end">0,6</text><text class="ax" x="46.0" y="232" text-anchor="middle">1</text><text class="ax" x="153.2" y="232" text-anchor="middle">8</text><text class="ax" x="260.3" y="232" text-anchor="middle">15</text><text class="ax" x="367.5" y="232" text-anchor="middle">22</text><text class="ax" x="474.7" y="232" text-anchor="middle">29</text>
+<text class="ax" x="268" y="248" text-anchor="middle">dia do teste</text>
+<path class="s1" d="M46.0,190.8 L61.3,190.8 L76.6,190.8 L91.9,190.8 L107.2,190.8 L122.6,190.8 L137.9,190.8 L153.2,190.8 L168.5,190.8 L183.8,190.8 L199.1,190.8 L214.4,190.8 L229.7,190.8 L245.0,190.8 L260.3,190.8 L275.7,190.8 L291.0,190.8 L306.3,190.8 L321.6,190.8 L336.9,190.8 L352.2,190.8 L367.5,190.8 L382.8,190.8 L398.1,190.8 L413.4,190.8 L428.8,190.8 L444.1,190.8 L459.4,190.8 L474.7,190.8 L490.0,190.8"/><path class="s2" d="M46.0,39.2 L61.3,69.6 L76.6,93.8 L91.9,113.2 L107.2,128.7 L122.6,141.1 L137.9,151.0 L153.2,159.0 L168.5,165.3 L183.8,170.4 L199.1,174.5 L214.4,177.7 L229.7,180.3 L245.0,182.4 L260.3,184.1 L275.7,185.4 L291.0,186.5 L306.3,187.3 L321.6,188.0 L336.9,188.6 L352.2,189.0 L367.5,189.4 L382.8,189.6 L398.1,189.9 L413.4,190.0 L428.8,190.2 L444.1,190.3 L459.4,190.4 L474.7,190.5 L490.0,190.5"/><path class="s3" d="M46.0,39.2 L61.3,50.1 L76.6,60.9 L91.9,71.7 L107.2,82.5 L122.6,93.4 L137.9,104.2 L153.2,115.0 L168.5,125.8 L183.8,136.6 L199.1,147.5 L214.4,158.3 L229.7,169.1 L245.0,179.9 L260.3,190.8 L275.7,190.8 L291.0,190.8 L306.3,190.8 L321.6,190.8 L336.9,190.8 L352.2,190.8 L367.5,190.8 L382.8,190.8 L398.1,190.8 L413.4,190.8 L428.8,190.8 L444.1,190.8 L459.4,190.8 L474.7,190.8 L490.0,190.8"/>
+<text class="lab c1" x="498" y="194.8">C: constante (0,25)</text>
+<text class="lab c2" x="99.9" y="91.2">N: novidade (média)</text>
+<text class="lab c3" x="193.8" y="128.6">Q: queda linear</text>
+</svg>
+<figcaption>As três formas do efeito verdadeiro τ<sub>t</sub>. Na novidade a curva mostrada é a média; cada repetição
+tem pequenos choques em torno dela. Nos três casos o efeito de longo prazo é 0,25.</figcaption></figure>
+<p>Combinando as duas linhas de base com as três formas do efeito saem os seis cenários da Tabela 2.5:
+<code>DC</code>, <code>DN</code>, <code>DQ</code>, <code>EC</code>, <code>EN</code>, <code>EQ</code>.</p>
+<div class="nota"><b>Sementes.</b> A repetição <i>r</i> usa a semente 5000 + <i>r</i>, igual em todos os cenários.
+A ordem dos sorteios é fixa: primeiro a linha de base, depois a trajetória do efeito, depois, dia a dia, o número
+de unidades, o tratamento e os erros. Por isso o resultado não depende do número de processos.</div>
+
+<h2 id="p2"><span class="passo">Passo 2</span><br>Resumir por dia e grupo</h2>
+<p>As unidades não são guardadas. De cada dia ficam, para o controle e para o tratamento, três números: quantas
+unidades (<i>n</i>), a média da métrica e a soma de quadrados em torno dessa média. É a estrutura <code>Cells</code>,
+com 30 linhas e 2 colunas. Esses três números bastam para todos os estimadores, que dão o mesmo resultado que
+dariam com as unidades (forma agregada, equação (2.23) do texto).</p>
+<p>O método <code>cells.up_to(day)</code> devolve só os dias 1 a <i>day</i>: é o que se teria em mãos ao fim daquele
+dia. É assim que o código simula "olhar o teste no dia <i>t</i>".</p>
+
+<h2 id="p3"><span class="passo">Passo 3</span><br>Estimar o efeito com os sete modelos</h2>
+<p>Três modelos supõem efeito constante e quatro deixam o efeito variar. Os cinco primeiros da tabela são
+regressões (classe <code>EffectEstimators</code>); os dois de espaço de estados usam o filtro de Kalman e máxima
+verossimilhança (classe <code>EffectStateSpace</code>).</p>
+<div class="rolagem"><table>
+<tr><th>Coluna no CSV</th><th>Modelo</th><th>Como estima</th><th>Método no código</th></tr>
+<tr><td class="n"><code>simples</code></td><td>Linear simples</td><td>diferença entre a média do tratamento e a do controle, com todas as unidades dos dias 1 a t.</td><td><code>simple_linear</code></td></tr>
+<tr><td class="n"><code>det</code></td><td>Tendência e sazonalidade determinísticas</td><td>regressão com intercepto, dia e seis indicadoras de dia da semana; o efeito é o coeficiente de W.</td><td><code>deterministic</code></td></tr>
+<tr><td class="n"><code>ee</code></td><td>Espaço de estados, τ constante</td><td>nível, inclinação e sazonalidade como estados latentes; τ é um estado sem choque. Três hiperparâmetros.</td><td><code>constant_effect</code></td></tr>
+<tr><td class="n"><code>M1</code></td><td>Efeito por período</td><td>diferença de médias só do dia t; a variância do erro é estimada com todos os dias.</td><td><code>effect_by_period</code></td></tr>
+<tr><td class="n"><code>M2</code></td><td>Decaimento exponencial</td><td>regressão com as colunas W e W·φ<sup>t−1</sup>; φ é escolhido numa grade de 0,02 a 0,98 pelo menor resíduo.</td><td><code>exponential_decay(center=False)</code></td></tr>
+<tr><td class="n"><code>M2c</code></td><td>Decaimento, W centrado</td><td>igual a M2, mas com W − p<sub>t</sub> (proporção tratada do dia) no lugar de W.</td><td><code>exponential_decay(center=True)</code></td></tr>
+<tr><td class="n"><code>M3</code></td><td>Espaço de estados com reversão à média</td><td>o efeito τ<sub>t</sub> é um estado que volta para o efeito de longo prazo τ̄. Cinco hiperparâmetros.</td><td><code>mean_reversion</code></td></tr>
+</table></div>
+<p>Cada modelo devolve a estimativa do efeito e a variância estimada dela. M2, M2c e M3 devolvem também a
+estimativa do efeito de longo prazo τ̄ e sua variância (colunas <code>bar_*</code> e <code>varbar_*</code>).</p>
+
+<h2 id="p4"><span class="passo">Passo 4</span><br>M3 em detalhe: filtro e máxima verossimilhança</h2>
+<h3>O que o filtro observa</h3>
+<p>Duas séries por dia: a média do controle e a média do tratamento. A variância de cada média é fixada pela
+variância amostral do grupo dividida por <i>n</i> (método <code>means_and_variances</code>).</p>
+<h3>O estado</h3>
+<p>Dez componentes: nível, inclinação, seis componentes sazonais, o efeito do dia τ<sub>t</sub> e o efeito de longo
+prazo τ̄. A cada dia o efeito segue</p>
+<div class="formula"><i>τ<sub>t+1</sub></i> = <i>φ</i> <i>τ<sub>t</sub></i> + (1 − <i>φ</i>) <i>τ̄</i> + <i>ξ<sub>t</sub></i></div>
+<p>O controle observa nível + sazonalidade; o tratamento observa o mesmo mais τ<sub>t</sub>. O estado começa com
+variância κ = 10<sup>4</sup> (inicialização quase difusa), e os 5 primeiros períodos ficam fora da verossimilhança.</p>
+<h3>Os hiperparâmetros</h3>
+<p>Cinco: os desvios-padrão dos choques do nível, da inclinação, da sazonalidade e do efeito, e φ. São escolhidos
+por máxima verossimilhança, com o otimizador L-BFGS-B do SciPy. A busca é feita nos desvios-padrão, entre 0 e
+e<sup>1,5</sup> ≈ 4,48, e em logit(φ), entre −4 e 5 (φ entre 0,018 e 0,993).</p>
+<h3>Vários pontos de partida</h3>
+<p>A verossimilhança tem máximos locais, então a otimização é repetida de vários pontos e fica a solução de maior
+verossimilhança:</p>
+<div class="rolagem"><table>
+<tr><th>Pontos</th><th>Quantos</th><th>Quais</th></tr>
+<tr><td>inicial</td><td class="n">1</td><td>variâncias 0,02; 10<sup>−4</sup>; 10<sup>−3</sup>; 10<sup>−3</sup> e φ = 0,7</td></tr>
+<tr><td>fixos</td><td class="n">4</td><td>o mesmo ponto com φ = 0,3; 0,6; 0,85; 0,95</td></tr>
+<tr><td>sorteados</td><td class="n">16</td><td>log σ² uniforme em [−14; 0] e logit(φ) uniforme em [−3,5; 4,5], com semente 10000 + r</td></tr>
+</table></div>
+<p>O modelo de espaço de estados com τ constante usa o ponto inicial e 4 pontos sorteados. O CSV guarda também M3
+só com os cinco pontos não sorteados (colunas <code>M3f</code>), para medir o ganho dos sorteados.</p>
+<div class="nota"><b>Filtro em C.</b> As contas do filtro estão em <code>src/modules/calculators/native/kf.c</code>,
+compilado no primeiro uso. As estimativas de máxima verossimilhança mudam um pouco com o compilador; por isso uma
+simulação refeita em outra máquina não reproduz M3 dígito a dígito, e as tabelas oficiais vêm dos CSV guardados.</div>
+
+<h2 id="p5"><span class="passo">Passo 5</span><br>Os quatro blocos do estudo</h2>
+<p>Classe <code>SimulationStudyTransformer</code>, em <code>src/modules/transformers/chapter_2/simulation_study.py</code>.
+Cada bloco vira um arquivo CSV.</p>
+<div class="rolagem"><table>
+<tr><th>Bloco</th><th>O que faz</th><th>Tarefas</th><th>Linhas do CSV</th><th>Alimenta</th></tr>
+<tr><td><b>Acompanhamento diário</b><br><code>daily_tracking</code></td><td>Um só teste por cenário (semente 5000). Para cada dia t de 1 a 30, reestima os sete modelos com os dias 1 a t. Mostra como a estimativa evolui ao longo do teste.</td><td class="n">6</td><td class="n">180</td><td>Figuras 2.4 a 2.9</td></tr>
+<tr><td><b>Repetições</b><br><code>replica</code></td><td>Muitos testes por cenário, cada um estimado uma vez, no dia 30. Modelos com τ constante: 2.000 repetições nos cenários DC e EC. Versões dinâmicas: as 200 primeiras de cada cenário. Espaço de estados com τ constante sob novidade: as 100 primeiras de DN e EN.</td><td class="n">4.800</td><td class="n">4.800</td><td>Tabelas 2.6, 2.7 e 2.8</td></tr>
+<tr><td><b>Checagem da otimização</b><br><code>optimization_check</code></td><td>Refaz M3 em 20 repetições por cenário de três maneiras: como no estudo (16 pontos sorteados), com 48 pontos sorteados e com a busca em log σ². Serve para ver se o otimizador achou o máximo.</td><td class="n">120</td><td class="n">120</td><td>números do texto (Seção 2.5.4)</td></tr>
+<tr><td><b>Sensibilidade</b><br><code>replica</code> com 8 períodos</td><td>Repete as 200 repetições dinâmicas de cada cenário deixando 8 períodos, e não 5, fora da verossimilhança.</td><td class="n">1.200</td><td class="n">1.200</td><td>números do texto (Seção 2.5.5)</td></tr>
+</table></div>
+<p>São 6.126 tarefas. Elas são distribuídas entre processos por <code>ParallelMapper</code>; a cada 96 tarefas
+concluídas o resultado parcial é gravado, e uma execução interrompida continua de onde parou.</p>
+<details><summary>Detalhes do acompanhamento diário</summary>
+<p>No espaço de estados, a solução do dia anterior é o primeiro ponto de partida do dia seguinte, e os pontos
+sorteados do dia <i>d</i> usam a semente 30000 + <i>d</i>. Até o dia 6 não há otimização: com 5 períodos fora da
+verossimilhança, só a partir do dia 7 há dados para estimar os hiperparâmetros, e antes disso o filtro roda com os
+valores iniciais.</p></details>
+
+<h2 id="p6"><span class="passo">Passo 6</span><br>Medir o desempenho</h2>
+<p>Classe <code>PerformanceMeasures</code>, em <code>src/modules/transformers/chapter_2/simulation_tables.py</code>.
+Em cada repetição o erro é a estimativa menos o valor verdadeiro. Sobre as repetições de um cenário:</p>
+<div class="rolagem"><table>
+<tr><th>Medida</th><th>Conta</th><th>O que diz</th></tr>
+<tr><td>Viés</td><td>média dos erros</td><td>se o modelo erra sempre para o mesmo lado</td></tr>
+<tr><td>REQM</td><td>raiz da média dos erros ao quadrado</td><td>tamanho típico do erro</td></tr>
+<tr><td>Cobertura</td><td>% das repetições em que |erro| ≤ 1,96 × erro-padrão estimado</td><td>se o intervalo de 95% cobre o valor verdadeiro 95% das vezes</td></tr>
+<tr><td>Razão de variâncias</td><td>média das variâncias estimadas ÷ variância das estimativas entre repetições</td><td>perto de 1: o modelo estima bem a própria incerteza</td></tr>
+<tr><td>Erro absoluto mediano de τ̄</td><td>mediana de |estimativa de τ̄ − 0,25|</td><td>erro típico no efeito de longo prazo</td></tr>
+<tr><td>Proporção acima de 0,10</td><td>% das repetições com |erro em τ̄| &gt; 0,10</td><td>frequência de erros grandes no longo prazo</td></tr>
+</table></div>
+<div class="rolagem"><table>
+<tr><th>Tabela</th><th>Alvo</th><th>Modelos</th><th>Cenários e repetições</th><th>Medidas</th></tr>
+<tr><td class="n">2.6</td><td>efeito constante τ</td><td>simples, det, ee</td><td>DC e EC, 2.000</td><td>média, REQM, razão de variâncias, cobertura</td></tr>
+<tr><td class="n">2.7</td><td>efeito no último dia, τ<sub>30</sub></td><td>M1, M2, M2c, M3</td><td>os seis, 200</td><td>REQM e cobertura</td></tr>
+<tr><td class="n">2.8</td><td>efeito de longo prazo, τ̄</td><td>M2, M2c, M3</td><td>os seis, 200</td><td>erro absoluto mediano, % acima de 0,10, cobertura</td></tr>
+</table></div>
+<p>Exemplo de leitura, da Tabela 2.7: no cenário EC, M2 tem REQM 0,124 e cobertura 28,5%, enquanto M3 tem REQM
+0,040 e cobertura 94,5%. Com a linha de base estocástica, o decaimento exponencial sem centrar W confunde a
+variação da linha de base com o efeito.</p>
+
+<h2 id="p7"><span class="passo">Passo 7</span><br>Conferir com o texto</h2>
+<p>O validador <code>SimulationTextNumbersValidator</code> recalcula 54 números do texto corrido da Seção 2.5 a
+partir dos CSV e compara cada um com o valor impresso, citando a linha do texto. No perfil completo, com os CSV
+guardados, os 54 conferem.</p>
+<h3>De onde vêm os CSV</h3>
+<div class="rolagem"><table>
+<tr><th>Fonte</th><th>Arquivos</th><th>Quando</th></tr>
+<tr><td><code>saved</code></td><td><code>src/data/chapter_2/*.csv</code>: a execução original, com os números impressos no texto</td><td>padrão do perfil <code>full</code></td></tr>
+<tr><td><code>simulation</code></td><td><code>src/results/…/section_2_5_*.csv</code>: gravados pelo próprio notebook</td><td>padrão do perfil <code>quick</code></td></tr>
+</table></div>
+<p>Com <code>simulate=True</code> a simulação é refeita e comparada com os CSV guardados
+(<code>SavedResultsComparisonTransformer</code>). A regra de aceitação: nas colunas sem otimização, diferença de
+no máximo 10<sup>−9</sup>; nas medidas de M3, REQM igual na terceira casa e cobertura com diferença de até 1,5
+ponto percentual.</p>
+
+<h2 id="mapa">Mapa: figura ou tabela → bloco → código</h2>
+<div class="rolagem"><table>
+<tr><th>Item</th><th>O que mostra</th><th>Bloco</th><th>Classe</th></tr>
+<tr><td class="n">Figura 2.4</td><td>estimativa por dia, modelos com τ constante, cenários DC e EC</td><td>diário</td><td><code>EffectByDayFigure</code></td></tr>
+<tr><td class="n">Figura 2.5</td><td>variância estimada por dia, mesmos modelos e cenários</td><td>diário</td><td><code>VarianceByDayFigure</code></td></tr>
+<tr><td class="n">Figura 2.6</td><td>estimativa por dia, M1 a M3, linha de base determinística (DC, DN, DQ)</td><td>diário</td><td><code>EffectByDayFigure</code></td></tr>
+<tr><td class="n">Figura 2.7</td><td>estimativa por dia, M1 a M3, linha de base estocástica (EC, EN, EQ)</td><td>diário</td><td><code>EffectByDayFigure</code></td></tr>
+<tr><td class="n">Figura 2.8</td><td>variância por dia, M1 a M3, linha de base determinística</td><td>diário</td><td><code>VarianceByDayFigure</code></td></tr>
+<tr><td class="n">Figura 2.9</td><td>variância por dia, M1 a M3, linha de base estocástica</td><td>diário</td><td><code>VarianceByDayFigure</code></td></tr>
+<tr><td class="n">Tabela 2.6</td><td>modelos com τ constante</td><td>repetições</td><td><code>ConstantEffectTable</code></td></tr>
+<tr><td class="n">Tabela 2.7</td><td>efeito no último dia</td><td>repetições</td><td><code>LastDayEffectTable</code></td></tr>
+<tr><td class="n">Tabela 2.8</td><td>efeito de longo prazo</td><td>repetições</td><td><code>LongRunEffectTable</code></td></tr>
+<tr><td class="n">54 números do texto</td><td>checagem, erros de Monte Carlo, sensibilidade, valores lidos das figuras, viés, longo prazo</td><td>os quatro</td><td><code>SimulationTextNumbersValidator</code></td></tr>
+</table></div>
+<p class="suave">As figuras e tabelas ficam em <code>src/figs/chapter_2/</code> e <code>src/tables/chapter_2/</code>.
+A Tabela 2.5 (os cenários) e a Tabela 2.9 (síntese) não têm cálculo.</p>
+
+<h2 id="chamadas">Fluxo de chamadas</h2>
+<p>O notebook chama os quatro passos de <code>SimulationStudyETL</code>
+(<code>src/modules/etl/chapter_2/simulation_study.py</code>):</p>
+<pre>etl.extract()
+└─ StudyParametersExtractor.extract          lê e valida src/configs/chapter_2.toml
+
+etl.transform(n_processes, simulate, from_scratch)
+├─ (se simular) SimulationStudyTransformer.process_data
+│   └─ run_task, uma vez por tarefa, em paralelo
+│       ├─ TwoSeriesKalmanFilter.create               carrega o filtro em C (kf.c)
+│       ├─ ExperimentGenerator.simulate               passo 1 e 2: dados → células
+│       ├─ EffectEstimators.simple_linear / deterministic / effect_by_period / exponential_decay
+│       └─ EffectStateSpace.constant_effect / mean_reversion
+│           └─ fit → L-BFGS-B em cada ponto de partida → filtro de Kalman
+├─ (se simulou) CsvHook.text → quatro CSV; SavedResultsComparisonTransformer
+├─ StudyResultsExtractor.extract             lê os quatro CSV da fonte escolhida
+├─ ConstantEffectTable, LastDayEffectTable, LongRunEffectTable     Tabelas 2.6 a 2.8
+├─ SimulationFigures                         Figuras 2.4 a 2.9
+└─ SimulationSummaryText                     resumo em texto
+
+etl.validate(output)
+├─ SimulationTextNumbersValidator            54 números do texto
+└─ (se simulou) SavedResultsComparisonValidator
+
+etl.load(output)
+└─ ResultsLoader, TableLoader, FigureLoader  grava resultados, tabelas, figuras, conferências e manifesto</pre>
+
+<h2 id="rodar">Como rodar</h2>
+<pre># perfil rápido: poucas repetições, cerca de três minutos; só testa o encadeamento
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace \
+    notebooks/chapter_2_ab_tests_without_interference/2_5_simulation_study.ipynb
+
+# perfil completo a partir dos CSV guardados: segundos; reproduz tabelas, figuras e números do texto
+ABTEST_PROFILE=full .venv/bin/jupyter nbconvert --to notebook --execute --inplace \
+    notebooks/chapter_2_ab_tests_without_interference/2_5_simulation_study.ipynb
+
+# perfil completo refazendo a simulação: cerca de uma hora; compara com os CSV guardados
+ABTEST_PROFILE=full ABTEST_SIMULATE=true ABTEST_PROCESSES=8 .venv/bin/jupyter nbconvert --to notebook \
+    --execute --inplace notebooks/chapter_2_ab_tests_without_interference/2_5_simulation_study.ipynb</pre>
+<p class="suave">No perfil rápido as repetições são 2 a 4 por cenário: os números não são os da dissertação e não
+são comparados com o texto.</p>
+</main>
+</body>
+</html>

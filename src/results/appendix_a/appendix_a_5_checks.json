@@ -1,0 +1,201 @@
+{
+ "name": "appendix_a_5",
+ "failed": [],
+ "checks": [
+  {
+   "id": "predicted_cov_2",
+   "description": "P_{2|1}, equation (A.10)",
+   "reference": "dissertacao_AnaOvidio.txt:6155",
+   "computed": [
+    [
+     "3/20",
+     "-1/20"
+    ],
+    [
+     "-1/20",
+     "1/10"
+    ]
+   ],
+   "expected": [
+    [
+     "3/20",
+     "-1/20"
+    ],
+    [
+     "-1/20",
+     "1/10"
+    ]
+   ],
+   "passed": true,
+   "criterion": "exact equality of fractions"
+  },
+  {
+   "id": "innovation_2",
+   "description": "v_2",
+   "reference": "dissertacao_AnaOvidio.txt:6157-6164",
+   "computed": [
+    "21/100",
+    "1/20"
+   ],
+   "expected": [
+    "21/100",
+    "1/20"
+   ],
+   "passed": true,
+   "criterion": "exact equality of fractions"
+  },
+  {
+   "id": "state_observation_cov_2",
+   "description": "P_{2|1} C'",
+   "reference": "dissertacao_AnaOvidio.txt:6169",
+   "computed": [
+    [
+     "3/20",
+     "1/10"
+    ],
+    [
+     "-1/20",
+     "1/20"
+    ]
+   ],
+   "expected": [
+    [
+     "3/20",
+     "1/10"
+    ],
+    [
+     "-1/20",
+     "1/20"
+    ]
+   ],
+   "passed": true,
+   "criterion": "exact equality of fractions"
+  },
+  {
+   "id": "innovation_cov_2",
+   "description": "F_2",
+   "reference": "dissertacao_AnaOvidio.txt:6179",
+   "computed": [
+    [
+     "1/5",
+     "1/10"
+    ],
+    [
+     "1/10",
+     "1/5"
+    ]
+   ],
+   "expected": [
+    [
+     "1/5",
+     "1/10"
+    ],
+    [
+     "1/10",
+     "1/5"
+    ]
+   ],
+   "passed": true,
+   "criterion": "exact equality of fractions"
+  },
+  {
+   "id": "innovation_inverse_2",
+   "description": "F_2^{-1} = (10/3) [2 -1; -1 2]",
+   "reference": "dissertacao_AnaOvidio.txt:6184",
+   "computed": [
+    [
+     "20/3",
+     "-10/3"
+    ],
+    [
+     "-10/3",
+     "20/3"
+    ]
+   ],
+   "expected": [
+    [
+     "20/3",
+     "-10/3"
+    ],
+    [
+     "-10/3",
+     "20/3"
+    ]
+   ],
+   "passed": true,
+   "criterion": "exact equality of fractions"
+  },
+  {
+   "id": "gain_2",
+   "description": "K_2, equation (A.11)",
+   "reference": "dissertacao_AnaOvidio.txt:6190",
+   "computed": [
+    [
+     "2/3",
+     "1/6"
+    ],
+    [
+     "-1/2",
+     "1/2"
+    ]
+   ],
+   "expected": [
+    [
+     "2/3",
+     "1/6"
+    ],
+    [
+     "-1/2",
+     "1/2"
+    ]
+   ],
+   "passed": true,
+   "criterion": "exact equality of fractions"
+  },
+  {
+   "id": "filtered_level_2",
+   "description": "filtered level of period 2",
+   "reference": "dissertacao_AnaOvidio.txt:6195",
+   "computed": 10.258333333333333,
+   "expected": "10.258",
+   "passed": true,
+   "criterion": "rounded half up to 3 decimal places"
+  },
+  {
+   "id": "filtered_effect_2",
+   "description": "filtered effect of period 2",
+   "reference": "dissertacao_AnaOvidio.txt:6196",
+   "computed": 0.35,
+   "expected": "0.35",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "filtered_cov_2",
+   "description": "P_{2|2}, equation (A.12)",
+   "reference": "dissertacao_AnaOvidio.txt:6210",
+   "computed": [
+    [
+     "1/30",
+     "-1/40"
+    ],
+    [
+     "-1/40",
+     "1/20"
+    ]
+   ],
+   "expected": [
+    [
+     "1/30",
+     "-1/40"
+    ],
+    [
+     "-1/40",
+     "1/20"
+    ]
+   ],
+   "passed": true,
+   "criterion": "exact equality of fractions"
+  }
+ ]
+}

@@ -9,3 +9,4 @@ src/figs/quick/
 src/tables/quick/
 actions/.claude/settings.local.json
 .DS_Store
+src/results/.compiled/

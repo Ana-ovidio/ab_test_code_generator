@@ -16,7 +16,7 @@
  "notes": [
   "options: {}"
  ],
- "configuration_file": "/Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3.toml",
+ "configuration_file": "src/configs/chapter_3.toml",
  "configuration": {
   "model": {
    "error_sd": 1.5,

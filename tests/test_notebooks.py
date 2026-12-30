@@ -7,7 +7,7 @@ import pytest
 
 NOTEBOOKS_DIR = Path(__file__).resolve().parents[1] / "notebooks"
 NOTEBOOKS = sorted(NOTEBOOKS_DIR.rglob("*.ipynb"))
-MONTE_CARLO = {"3_6_simulation_study"}
+MONTE_CARLO = {"3_6_simulation_study": "tab_3_*.tex", "2_5_simulation_study": "tab_2_*.tex"}   # tables written
 
 
 def source_of(path):
@@ -19,6 +19,14 @@ def test_one_notebook_per_section_of_chapter_3():
     assert sorted(names) == ["3_0_procedure_overview", "3_1_power_significance_and_mde",
                              "3_2_power_in_state_space_model", "3_3_optimization_problem",
                              "3_4_sizing_with_known_graph", "3_5_sizing_with_unknown_graph", "3_6_simulation_study"]
+
+
+def test_one_notebook_per_section_of_chapter_2():
+    names = [path.stem for path in (NOTEBOOKS_DIR / "chapter_2_ab_tests_without_interference").glob("*.ipynb")]
+    assert sorted(names) == ["2_0_motivating_example", "2_1_simple_ab_tests",
+                             "2_2_trend_and_seasonality_in_the_metric",
+                             "2_3_trend_and_seasonality_as_latent_variables", "2_4_time_varying_treatment_effect",
+                             "2_5_simulation_study"]
 
 
 @pytest.mark.parametrize("path", NOTEBOOKS, ids=lambda path: path.stem)
@@ -51,4 +59,4 @@ def test_notebook_runs(path, tmp_path):
 @pytest.mark.parametrize("path", [p for p in NOTEBOOKS if p.stem in MONTE_CARLO], ids=lambda path: path.stem)
 def test_monte_carlo_notebook_runs(path, tmp_path):
     execute(path, tmp_path)
-    assert len(list(tmp_path.rglob("tab_3_*.tex"))) == 3
+    assert len(list(tmp_path.rglob(MONTE_CARLO[path.stem]))) == 3

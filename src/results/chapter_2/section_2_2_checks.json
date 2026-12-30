@@ -1,0 +1,177 @@
+{
+ "name": "section_2_2",
+ "failed": [],
+ "checks": [
+  {
+   "id": "y",
+   "description": "observations y_i of the table",
+   "reference": "dissertacao_AnaOvidio.txt:1494-1501",
+   "computed": [
+    2.8,
+    5.13,
+    5.35,
+    6.48,
+    6.2,
+    6.15,
+    7.65,
+    7.22
+   ],
+   "expected": [
+    "2.80",
+    "5.13",
+    "5.35",
+    "6.48",
+    "6.20",
+    "6.15",
+    "7.65",
+    "7.22"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "assignment_residual",
+   "description": "residual of W after the projection on Z",
+   "reference": "dissertacao_AnaOvidio.txt:1510",
+   "computed": [
+    -0.3989651396658936,
+    0.523791833421642,
+    0.45689740985024235,
+    -0.5817241036059901,
+    -0.5817241036059906,
+    0.4568974098502421,
+    0.5237918334216416,
+    -0.3989651396658932
+   ],
+   "expected": [
+    "-0.399",
+    "0.524",
+    "0.457",
+    "-0.582",
+    "-0.582",
+    "0.457",
+    "0.524",
+    "-0.399"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "y_residual",
+   "description": "residual of Y after the projection on Z",
+   "reference": "dissertacao_AnaOvidio.txt:1511",
+   "computed": [
+    -0.24527201783730224,
+    0.504787871157713,
+    -0.32641516713956653,
+    0.25493699027984373,
+    -0.23199679241943771,
+    -0.3996196574603452,
+    0.7957344646723556,
+    -0.3521556912532515
+   ],
+   "expected": [
+    "-0.245",
+    "0.505",
+    "-0.326",
+    "0.255",
+    "-0.232",
+    "-0.400",
+    "0.796",
+    "-0.352"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "numerator",
+   "description": "numerator of equation (2.14)",
+   "reference": "dissertacao_AnaOvidio.txt:1515",
+   "computed": 0.5744875112301521,
+   "expected": "0.5745",
+   "passed": true,
+   "criterion": "rounded half up to 4 decimal places"
+  },
+  {
+   "id": "denominator",
+   "description": "denominator of equation (2.14)",
+   "reference": "dissertacao_AnaOvidio.txt:1515",
+   "computed": 1.961378486543768,
+   "expected": "1.9614",
+   "passed": true,
+   "criterion": "rounded half up to 4 decimal places"
+  },
+  {
+   "id": "effect",
+   "description": "estimate of the effect",
+   "reference": "dissertacao_AnaOvidio.txt:1515",
+   "computed": 0.29289987382419086,
+   "expected": "0.293",
+   "passed": true,
+   "criterion": "rounded half up to 3 decimal places"
+  },
+  {
+   "id": "assignment_r2",
+   "description": "R^2 of W on trend and seasonality",
+   "reference": "dissertacao_AnaOvidio.txt:1517",
+   "computed": 0.019310756728115996,
+   "expected": "0.0193",
+   "passed": true,
+   "criterion": "rounded half up to 4 decimal places"
+  },
+  {
+   "id": "denominator_3_places",
+   "description": "W'M_Z W",
+   "reference": "dissertacao_AnaOvidio.txt:1518",
+   "computed": 1.961378486543768,
+   "expected": "1.961",
+   "passed": true,
+   "criterion": "rounded half up to 3 decimal places"
+  },
+  {
+   "id": "theoretical_variance",
+   "description": "theoretical variance, equation (2.15)",
+   "reference": "dissertacao_AnaOvidio.txt:1519",
+   "computed": 0.5098455024670656,
+   "expected": "0.510",
+   "passed": true,
+   "criterion": "rounded half up to 3 decimal places"
+  },
+  {
+   "id": "theoretical_standard_error",
+   "description": "theoretical standard error",
+   "reference": "dissertacao_AnaOvidio.txt:1520",
+   "computed": 0.7140346647516951,
+   "expected": "0.714",
+   "passed": true,
+   "criterion": "rounded half up to 3 decimal places"
+  },
+  {
+   "id": "degrees_of_freedom",
+   "description": "degrees of freedom of the residual variance",
+   "reference": "dissertacao_AnaOvidio.txt:1521",
+   "computed": 3,
+   "expected": 3,
+   "passed": true,
+   "criterion": "equality"
+  },
+  {
+   "id": "residual_variance",
+   "description": "estimated residual variance",
+   "reference": "dissertacao_AnaOvidio.txt:1521",
+   "computed": 0.42965563995727213,
+   "expected": "0.43",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "estimated_variance",
+   "description": "estimated variance of the effect",
+   "reference": "dissertacao_AnaOvidio.txt:1522",
+   "computed": 0.21905799564182402,
+   "expected": "0.22",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  }
+ ]
+}

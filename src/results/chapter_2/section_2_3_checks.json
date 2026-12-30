@@ -1,0 +1,465 @@
+{
+ "name": "section_2_3",
+ "failed": [],
+ "checks": [
+  {
+   "id": "mean_variance",
+   "description": "diagonal of H, sigma2_eps / n",
+   "reference": "dissertacao_AnaOvidio.txt:1810",
+   "computed": 0.05,
+   "expected": "0.05",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "table_2_2_period_1",
+   "description": "Table 2.2: level, means of control and treatment and contrast",
+   "reference": "dissertacao_AnaOvidio.txt:1819",
+   "computed": [
+    10.0,
+    10.11,
+    10.54,
+    0.4299999999999997
+   ],
+   "expected": [
+    "10.00",
+    "10.11",
+    "10.54",
+    "0.43"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_2_period_2",
+   "description": "Table 2.2: level, means of control and treatment and contrast",
+   "reference": "dissertacao_AnaOvidio.txt:1820",
+   "computed": [
+    10.03,
+    10.32,
+    10.59,
+    0.2699999999999996
+   ],
+   "expected": [
+    "10.03",
+    "10.32",
+    "10.59",
+    "0.27"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_2_period_3",
+   "description": "Table 2.2: level, means of control and treatment and contrast",
+   "reference": "dissertacao_AnaOvidio.txt:1821",
+   "computed": [
+    9.78,
+    9.87,
+    9.95,
+    0.08000000000000007
+   ],
+   "expected": [
+    "9.78",
+    "9.87",
+    "9.95",
+    "0.08"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_2_period_4",
+   "description": "Table 2.2: level, means of control and treatment and contrast",
+   "reference": "dissertacao_AnaOvidio.txt:1822",
+   "computed": [
+    10.06,
+    10.19,
+    10.44,
+    0.25
+   ],
+   "expected": [
+    "10.06",
+    "10.19",
+    "10.44",
+    "0.25"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_2_period_5",
+   "description": "Table 2.2: level, means of control and treatment and contrast",
+   "reference": "dissertacao_AnaOvidio.txt:1823",
+   "computed": [
+    9.77,
+    9.78,
+    9.86,
+    0.08000000000000007
+   ],
+   "expected": [
+    "9.77",
+    "9.78",
+    "9.86",
+    "0.08"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_2_period_6",
+   "description": "Table 2.2: level, means of control and treatment and contrast",
+   "reference": "dissertacao_AnaOvidio.txt:1824",
+   "computed": [
+    9.41,
+    9.37,
+    9.72,
+    0.3500000000000014
+   ],
+   "expected": [
+    "9.41",
+    "9.37",
+    "9.72",
+    "0.35"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "period_1_gain_with_kappa",
+   "description": "largest difference between K_1 with kappa = 1e4 and C^{-1}",
+   "reference": "dissertacao_AnaOvidio.txt:1833",
+   "computed": 1.499980000252421e-05,
+   "expected": "< 2e-05",
+   "passed": true,
+   "criterion": "smaller than the printed bound"
+  },
+  {
+   "id": "period_1_state",
+   "description": "a_{1|1} = C^{-1} Y_1",
+   "reference": "dissertacao_AnaOvidio.txt:1840-1841",
+   "computed": [
+    10.11,
+    0.4299999999999997
+   ],
+   "expected": [
+    "10.11",
+    "0.43"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "period_1_covariance",
+   "description": "P_{1|1}, equation (2.32)",
+   "reference": "dissertacao_AnaOvidio.txt:1844",
+   "computed": [
+    0.05,
+    -0.05,
+    -0.05,
+    0.1
+   ],
+   "expected": [
+    "0.05",
+    "-0.05",
+    "-0.05",
+    "0.10"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "period_2_state_and_variance",
+   "description": "filtered level, effect and P_tautau of period 2",
+   "reference": "dissertacao_AnaOvidio.txt:1850",
+   "computed": [
+    10.258333333333333,
+    0.34999999999999964,
+    0.04999999999999999
+   ],
+   "expected": [
+    "10.258",
+    "0.35",
+    "0.05"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_3_period_1_diffuse",
+   "description": "Table 2.3: no prediction in period 1 (dash and infinity)",
+   "reference": "dissertacao_AnaOvidio.txt:1857",
+   "computed": true,
+   "expected": true,
+   "passed": true,
+   "criterion": "equality"
+  },
+  {
+   "id": "table_2_3_period_1",
+   "description": "Table 2.3: gain rows, filtered states, variances and, from period 2 on, innovations and predicted variance",
+   "reference": "dissertacao_AnaOvidio.txt:1857",
+   "computed": [
+    1.0,
+    0.0,
+    -1.0,
+    1.0,
+    10.11,
+    0.4299999999999997,
+    0.05,
+    0.1
+   ],
+   "expected": [
+    "1.000",
+    "0.000",
+    "-1.000",
+    "1.000",
+    "10.110",
+    "0.4300",
+    "0.0500",
+    "0.1000"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_3_period_2",
+   "description": "Table 2.3: gain rows, filtered states, variances and, from period 2 on, innovations and predicted variance",
+   "reference": "dissertacao_AnaOvidio.txt:1858",
+   "computed": [
+    0.6666666666666667,
+    0.1666666666666666,
+    -0.5000000000000001,
+    0.5000000000000001,
+    10.258333333333333,
+    0.34999999999999964,
+    0.033333333333333326,
+    0.04999999999999999,
+    0.21000000000000085,
+    0.05000000000000071,
+    0.15000000000000002
+   ],
+   "expected": [
+    "0.667",
+    "0.167",
+    "-0.500",
+    "0.500",
+    "10.258",
+    "0.3500",
+    "0.0333",
+    "0.0500",
+    "0.210",
+    "0.050",
+    "0.1500"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_3_period_3",
+   "description": "Table 2.3: gain rows, filtered states, variances and, from period 2 on, innovations and predicted variance",
+   "reference": "dissertacao_AnaOvidio.txt:1859",
+   "computed": [
+    0.5809523809523808,
+    0.2476190476190477,
+    -0.33333333333333326,
+    0.33333333333333326,
+    9.869714285714284,
+    0.2599999999999998,
+    0.029047619047619055,
+    0.03333333333333333,
+    -0.38833333333333364,
+    -0.6583333333333332,
+    0.13333333333333333
+   ],
+   "expected": [
+    "0.581",
+    "0.248",
+    "-0.333",
+    "0.333",
+    "9.870",
+    "0.2600",
+    "0.0290",
+    "0.0333",
+    "-0.388",
+    "-0.658",
+    "0.1333"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_3_period_4",
+   "description": "Table 2.3: gain rows, filtered states, variances and, from period 2 on, innovations and predicted variance",
+   "reference": "dissertacao_AnaOvidio.txt:1860",
+   "computed": [
+    0.5392156862745099,
+    0.2892156862745099,
+    -0.24999999999999997,
+    0.24999999999999997,
+    10.132156862745097,
+    0.25749999999999984,
+    0.02696078431372547,
+    0.025,
+    0.3202857142857152,
+    0.3102857142857154,
+    0.12904761904761905
+   ],
+   "expected": [
+    "0.539",
+    "0.289",
+    "-0.250",
+    "0.250",
+    "10.132",
+    "0.2575",
+    "0.0270",
+    "0.0250",
+    "0.320",
+    "0.310",
+    "0.1290"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_3_period_5",
+   "description": "Table 2.3: gain rows, filtered states, variances and, from period 2 on, innovations and predicted variance",
+   "reference": "dissertacao_AnaOvidio.txt:1861",
+   "computed": [
+    0.5142136248948695,
+    0.3142136248948697,
+    -0.20000000000000007,
+    0.20000000000000004,
+    9.784647603027754,
+    0.2219999999999998,
+    0.025710681244743485,
+    0.02,
+    -0.3521568627450975,
+    -0.5296568627450977,
+    0.12696078431372548
+   ],
+   "expected": [
+    "0.514",
+    "0.314",
+    "-0.200",
+    "0.200",
+    "9.785",
+    "0.2220",
+    "0.0257",
+    "0.0200",
+    "-0.352",
+    "-0.530",
+    "0.1270"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "table_2_3_period_6",
+   "description": "Table 2.3: gain rows, filtered states, variances and, from period 2 on, innovations and predicted variance",
+   "reference": "dissertacao_AnaOvidio.txt:1862",
+   "computed": [
+    0.49754689754689757,
+    0.3308802308802308,
+    -0.16666666666666666,
+    0.1666666666666667,
+    9.483494949494949,
+    0.24333333333333343,
+    0.024877344877344894,
+    0.016666666666666666,
+    -0.4146476030277544,
+    -0.2866476030277525,
+    0.1257106812447435
+   ],
+   "expected": [
+    "0.498",
+    "0.331",
+    "-0.167",
+    "0.167",
+    "9.483",
+    "0.2433",
+    "0.0249",
+    "0.0167",
+    "-0.415",
+    "-0.287",
+    "0.1257"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "effect_variance_identity",
+   "description": "largest |P_tautau - 0.10 / t|",
+   "reference": "dissertacao_AnaOvidio.txt:1886",
+   "computed": 1.3877787807814457e-17,
+   "expected": 0.0,
+   "passed": true,
+   "criterion": "difference below 1e-12"
+  },
+  {
+   "id": "final_effect",
+   "description": "filtered effect in the last period",
+   "reference": "dissertacao_AnaOvidio.txt:1887",
+   "computed": 0.24333333333333343,
+   "expected": "0.2433",
+   "passed": true,
+   "criterion": "rounded half up to 4 decimal places"
+  },
+  {
+   "id": "final_interval",
+   "description": "95% interval of the last period: centre and half-width",
+   "reference": "dissertacao_AnaOvidio.txt:1887",
+   "computed": [
+    0.24333333333333343,
+    0.2530349119522179
+   ],
+   "expected": [
+    "0.243",
+    "0.253"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "level_rise_period_4",
+   "description": "rise of the filtered level in period 4",
+   "reference": "dissertacao_AnaOvidio.txt:1890",
+   "computed": 0.26244257703081253,
+   "expected": "0.26",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "level_variance_first_and_last",
+   "description": "filtered P_mumu in periods 1 and 6",
+   "reference": "dissertacao_AnaOvidio.txt:1892-1893",
+   "computed": [
+    0.05,
+    0.024877344877344894
+   ],
+   "expected": [
+    "0.050",
+    "0.025"
+   ],
+   "passed": true,
+   "criterion": "each value rounded half up to its printed decimal places"
+  },
+  {
+   "id": "steady_state_level_variance",
+   "description": "limit of the filtered variance of the level",
+   "reference": "dissertacao_AnaOvidio.txt:1893",
+   "computed": 0.02071083623542085,
+   "expected": "0.021",
+   "passed": true,
+   "criterion": "rounded half up to 3 decimal places"
+  },
+  {
+   "id": "steady_state_gain_sum",
+   "description": "limit of the sum of the level row of the gain",
+   "reference": "dissertacao_AnaOvidio.txt:1895",
+   "computed": 0.8284271247461898,
+   "expected": "0.83",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  }
+ ]
+}

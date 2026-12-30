@@ -1,0 +1,12 @@
+== Seção 2.1.5: modelo linear simples ==
+unidade  W   erro     y
+      1  0  -0.80  1.20
+      2  0  +0.30  2.30
+      3  0  -0.20  1.80
+      4  0  +0.70  2.70
+      5  1  +0.10  2.35
+      6  1  -0.50  1.75
+      7  1  +0.60  2.85
+      8  1  -0.20  2.05
+médias 2.00 e 2.25;  efeito estimado 0.25
+variância teórica 0.50;  SQR 1.92;  s2 0.32;  variância estimada 0.16;  erro-padrão 0.40

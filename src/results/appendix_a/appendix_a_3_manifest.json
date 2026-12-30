@@ -1,0 +1,106 @@
+{
+ "pipeline": "ProjectionDecompositionETL",
+ "profile": "full",
+ "started_at": "2026-12-28T18:22:27+00:00",
+ "seconds": 0.743,
+ "environment": {
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2",
+  "platform": "macOS-26.7.2-arm64-arm-64bit",
+  "machine": "arm64"
+ },
+ "seeds": {},
+ "replicas": {},
+ "notes": [
+  "Z and W of Figure A.1 are fixed values chosen for the drawing; the text gives none"
+ ],
+ "configuration_file": "src/configs/chapter_2_diagrams.toml",
+ "configuration": {
+  "figure_2_1": {
+   "sections": [
+    "Seção 2.1\ndiferença\nde médias",
+    "Seção 2.2\ntendência\ne sazonali-\ndade fixas",
+    "Seção 2.3\ncomponentes\nlatentes\n(Kalman)",
+    "Seção 2.4\nefeito variável\nno tempo"
+   ],
+   "comparison": "Seção 2.5: comparação por simulação"
+  },
+  "figure_a_1": {
+   "title": "Cenário geométrico",
+   "z_columns": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "w": [
+    -1.2,
+    0.45,
+    0.72
+   ],
+   "label_w": "$W$",
+   "label_projection": "$P_Z W = Z(Z^T Z)^{-1} Z^T W$",
+   "label_residual": "$M_Z W = (I - P_Z)W$",
+   "label_orthogonal": "$M_Z W \\perp \\mathrm{col}(Z)$",
+   "label_plane": "$\\mathrm{col}(Z)$",
+   "label_sum": "$W \\;=\\; P_Z W \\;+\\; M_Z W$",
+   "axis_labels": [
+    "$e_1$",
+    "$e_2$",
+    "$e_3$"
+   ],
+   "axis_directions": [
+    [
+     -0.45,
+     -0.26
+    ],
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "axis_lengths": [
+    1.05,
+    1.9,
+    1.0
+   ],
+   "plane_ranges": [
+    [
+     -1.55,
+     1.15
+    ],
+    [
+     -0.35,
+     1.5
+    ]
+   ],
+   "identity_tolerance": 1e-12
+  }
+ },
+ "files": [
+  {
+   "file": "appendix_a_3_projection.json",
+   "sha256": "b8b2205ffb09bdd641cc80e2002dafc930873ed40758653dd527102256a51fcf"
+  },
+  {
+   "file": "appendix_a_3_checks.json",
+   "sha256": "d80ec0c165d2106614a6092a26b355552c1ce808eb8a76d48f027e0e0ec70c52"
+  },
+  {
+   "file": "fig_a_1_projection.pdf",
+   "sha256": "a549eb41823946127c74eed3c8d817345c16a1e23092aa6f1fae5aa04902a725"
+  }
+ ]
+}

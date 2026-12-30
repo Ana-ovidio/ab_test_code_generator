@@ -107,7 +107,7 @@
   {
    "id": "figure_3_5_texts_not_empty",
    "description": "every box and label of figure_3_5 has a text",
-   "reference": "/Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3_flowcharts.toml",
+   "reference": "src/configs/chapter_3_flowcharts.toml",
    "computed": 18,
    "expected": 18,
    "passed": true,

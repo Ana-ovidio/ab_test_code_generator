@@ -18,9 +18,9 @@
   "dispersion_trajectories": 4000
  },
  "notes": [
-  "flowchart texts read from /Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3_flowcharts.toml"
+  "flowchart texts read from src/configs/chapter_3_flowcharts.toml"
  ],
- "configuration_file": "/Users/carolina.ovidio/estudos_lncc/dissertacao/ab_test_code_generator/src/configs/chapter_3.toml",
+ "configuration_file": "src/configs/chapter_3.toml",
  "configuration": {
   "model": {
    "error_sd": 1.5,

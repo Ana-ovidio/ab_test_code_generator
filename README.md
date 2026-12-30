@@ -4,26 +4,36 @@ Object-oriented code that reproduces the numbers, tables and figures of the diss
 dissertation is one notebook, and each notebook is an ETL (extract, transform, validate, load) that runs one
 class from `src/`.
 
-Chapter 3 (experiment sizing) and its Appendix B.1 are implemented. The other chapters follow the same pattern.
+Implemented: Chapter 2 (A/B tests without interference) with Appendix A.5, and the experiment sizing chapter
+with its appendix. The other chapters follow the same pattern.
+
+Numbering: `chapter_2` follows the current version of the text. The folders `chapter_3` and `appendix_b` were
+written for the previous version, before a chapter was added at the beginning; in the current text that
+content is Chapter 4 and Appendix C, and its figure and table numbers are 4.x.
 
 ## Layout
 
 ```
 notebooks/                          one folder per chapter, one notebook per section
+  chapter_2_ab_tests_without_interference/   2_0 ... 2_5
+  appendix_a_chapter_2_proofs/      a_3, a_5
   chapter_3_experiment_sizing/      3_0 ... 3_6
   appendix_b_chapter_3_proofs/      b_1
   tools/                            sizing_suggestion (not a section of the text)
 src/
-  configs/                          parameters (TOML): chapter_3.toml, chapter_3_flowcharts.toml
-  hooks/                            file connectors: JSON, text, TOML, figures
+  configs/                          parameters (TOML): chapter_2.toml, chapter_2_diagrams.toml, chapter_3.toml,
+                                    chapter_3_flowcharts.toml
+  data/chapter_2/                   saved results of the original simulation run of Section 2.5 (four CSV files)
+  hooks/                            file connectors: JSON, text, TOML, CSV, figures
   utils/                            base classes and helpers shared by every chapter
   modules/
-    calculators/                    generic mathematics (Kalman filter, power, Monte Carlo, sizing, MLE)
-    extractors/chapter_3/           inputs: planning parameters, flowchart texts, synthetic data
-    transformers/chapter_3/         computations, tables and figures
-    validators/chapter_3/           checks against the numbers printed in the text
+    calculators/                    generic mathematics (Kalman filter, power, Monte Carlo, sizing, MLE,
+                                    estimators of the effect, data generator, C core of the filter in native/)
+    extractors/chapter_N/           inputs: planning parameters, flowchart texts, synthetic data
+    transformers/chapter_N/         computations, tables and figures
+    validators/chapter_N/           checks against the numbers printed in the text
     loaders/                        writers of results, tables and figures
-    etl/chapter_3/                  one ETL class per notebook
+    etl/chapter_N/                  one ETL class per notebook
   results/  figs/  tables/          outputs, by chapter
 tests/
 ```
@@ -93,6 +103,14 @@ overwrites the real outputs. `full` uses the replicas of the text and writes to 
 `src/figs/chapter_3` and `src/tables/chapter_3`. Only Section 3.6 is slow: about 25 minutes in the full profile
 with 8 processes. If it is interrupted, running it again resumes from the partial files. The results do not
 depend on the number of processes.
+
+Section 2.5 has two sources for its tables, figures and checked numbers (`ABTEST_SOURCE`): `saved`, the default
+of the full profile, reads the four CSV files of the original run in `src/data/chapter_2`, which hold the
+numbers printed in the text; `simulation` reads the files written by the notebook itself. `ABTEST_SIMULATE=true`
+redoes the simulation (about an hour in the full profile) and compares it with the saved files. The filter of
+that simulation is a C core (`src/modules/calculators/native/kf.c`), compiled on first use with the compiler
+named in `chapter_2.toml`; the maximum likelihood estimates change with the compiler, so a redone simulation
+agrees with the saved files within the margins of the `[comparison]` section, not bit by bit.
 
 ## Tests
 

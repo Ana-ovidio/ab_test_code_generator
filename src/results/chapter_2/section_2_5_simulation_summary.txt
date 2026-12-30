@@ -1,0 +1,74 @@
+DC simples R=2000 media=0.250 REQM=0.033 razao=0.99 cob=95.0
+DC det     R=2000 media=0.250 REQM=0.026 razao=1.00 cob=94.9
+DC ee      R=2000 media=0.249 REQM=0.026 razao=0.98 cob=94.8
+DC M1   t30 REQM=0.161 cob=92.5
+DC M2   t30 REQM=0.042 cob=93.0 | bar med=0.037 >0,10=25.5 cob=91.0
+DC M2c  t30 REQM=0.040 cob=95.0 | bar med=0.035 >0,10=24.5 cob=92.0
+DC M3   t30 REQM=0.033 cob=96.5 | bar med=0.017 >0,10=0.5 cob=94.5
+DC M3f  t30 REQM=0.033 cob=95.0 | bar med=0.017 >0,10=1.0 cob=94.0
+DN M1   t30 REQM=0.150 cob=96.0
+DN M2   t30 REQM=0.054 cob=75.0 | bar med=0.036 >0,10=10.0 cob=76.5
+DN M2c  t30 REQM=0.054 cob=74.0 | bar med=0.040 >0,10=14.0 cob=78.5
+DN M3   t30 REQM=0.051 cob=80.5 | bar med=0.033 >0,10=5.0 cob=80.0
+DN M3f  t30 REQM=0.051 cob=79.5 | bar med=0.033 >0,10=5.0 cob=80.5
+DQ M1   t30 REQM=0.161 cob=92.5
+DQ M2   t30 REQM=0.050 cob=85.0 | bar med=0.039 >0,10=19.5 cob=73.5
+DQ M2c  t30 REQM=0.052 cob=86.0 | bar med=0.044 >0,10=26.5 cob=72.5
+DQ M3   t30 REQM=0.050 cob=90.5 | bar med=0.035 >0,10=11.0 cob=84.0
+DQ M3f  t30 REQM=0.049 cob=90.0 | bar med=0.035 >0,10=11.0 cob=85.0
+EC simples R=2000 media=0.249 REQM=0.034 razao=1.05 cob=95.2
+EC det     R=2000 media=0.249 REQM=0.027 razao=0.99 cob=95.5
+EC ee      R=2000 media=0.249 REQM=0.026 razao=0.98 cob=95.2
+EC M1   t30 REQM=0.146 cob=96.5
+EC M2   t30 REQM=0.124 cob=28.5 | bar med=0.094 >0,10=47.0 cob=28.5
+EC M2c  t30 REQM=0.046 cob=88.5 | bar med=0.040 >0,10=23.5 cob=89.0
+EC M3   t30 REQM=0.040 cob=94.5 | bar med=0.023 >0,10=0.0 cob=93.0
+EC M3f  t30 REQM=0.040 cob=94.5 | bar med=0.023 >0,10=0.0 cob=93.0
+EN M1   t30 REQM=0.134 cob=97.5
+EN M2   t30 REQM=0.127 cob=28.5 | bar med=0.105 >0,10=54.5 cob=23.0
+EN M2c  t30 REQM=0.051 cob=82.0 | bar med=0.034 >0,10=13.5 cob=82.5
+EN M3   t30 REQM=0.050 cob=83.0 | bar med=0.027 >0,10=4.0 cob=85.5
+EN M3f  t30 REQM=0.050 cob=83.0 | bar med=0.026 >0,10=4.0 cob=85.5
+EQ M1   t30 REQM=0.146 cob=96.5
+EQ M2   t30 REQM=0.128 cob=29.0 | bar med=0.115 >0,10=57.5 cob=21.5
+EQ M2c  t30 REQM=0.055 cob=82.5 | bar med=0.044 >0,10=24.5 cob=73.0
+EQ M3   t30 REQM=0.058 cob=86.0 | bar med=0.040 >0,10=13.0 cob=80.0
+EQ M3f  t30 REQM=0.058 cob=85.0 | bar med=0.041 >0,10=13.5 cob=79.5
+EN ee constante: media=0.2970 efeito medio=0.3000 cob tau_bar=54.0
+descarte 8
+DC simples R=200 media=0.247 REQM=0.033 razao=0.95 cob=94.0
+DC det     R=200 media=0.249 REQM=0.025 razao=1.09 cob=95.0
+DC ee      R=200 media=0.249 REQM=0.025 razao=1.08 cob=94.5
+DC M1   t30 REQM=0.161 cob=92.5
+DC M2   t30 REQM=0.042 cob=93.0 | bar med=0.037 >0,10=25.5 cob=91.0
+DC M2c  t30 REQM=0.040 cob=95.0 | bar med=0.035 >0,10=24.5 cob=92.0
+DC M3   t30 REQM=0.035 cob=94.5 | bar med=0.018 >0,10=2.0 cob=93.0
+DC M3f  t30 REQM=0.034 cob=95.0 | bar med=0.018 >0,10=1.5 cob=93.0
+DN M1   t30 REQM=0.150 cob=96.0
+DN M2   t30 REQM=0.054 cob=75.0 | bar med=0.036 >0,10=10.0 cob=76.5
+DN M2c  t30 REQM=0.054 cob=74.0 | bar med=0.040 >0,10=14.0 cob=78.5
+DN M3   t30 REQM=0.051 cob=82.5 | bar med=0.034 >0,10=4.5 cob=80.5
+DN M3f  t30 REQM=0.052 cob=81.5 | bar med=0.034 >0,10=5.5 cob=82.5
+DQ M1   t30 REQM=0.161 cob=92.5
+DQ M2   t30 REQM=0.050 cob=85.0 | bar med=0.039 >0,10=19.5 cob=73.5
+DQ M2c  t30 REQM=0.052 cob=86.0 | bar med=0.044 >0,10=26.5 cob=72.5
+DQ M3   t30 REQM=0.050 cob=90.5 | bar med=0.036 >0,10=12.5 cob=85.0
+DQ M3f  t30 REQM=0.050 cob=90.5 | bar med=0.035 >0,10=13.0 cob=85.0
+EC simples R=200 media=0.248 REQM=0.039 razao=0.81 cob=91.5
+EC det     R=200 media=0.248 REQM=0.031 razao=0.74 cob=92.0
+EC ee      R=200 media=0.248 REQM=0.030 razao=0.76 cob=94.0
+EC M1   t30 REQM=0.146 cob=96.5
+EC M2   t30 REQM=0.124 cob=28.5 | bar med=0.094 >0,10=47.0 cob=28.5
+EC M2c  t30 REQM=0.046 cob=88.5 | bar med=0.040 >0,10=23.5 cob=89.0
+EC M3   t30 REQM=0.042 cob=91.5 | bar med=0.023 >0,10=0.0 cob=90.5
+EC M3f  t30 REQM=0.042 cob=92.5 | bar med=0.024 >0,10=0.5 cob=91.5
+EN M1   t30 REQM=0.134 cob=97.5
+EN M2   t30 REQM=0.127 cob=28.5 | bar med=0.105 >0,10=54.5 cob=23.0
+EN M2c  t30 REQM=0.051 cob=82.0 | bar med=0.034 >0,10=13.5 cob=82.5
+EN M3   t30 REQM=0.051 cob=82.5 | bar med=0.029 >0,10=6.5 cob=84.5
+EN M3f  t30 REQM=0.051 cob=83.0 | bar med=0.029 >0,10=5.5 cob=85.5
+EQ M1   t30 REQM=0.146 cob=96.5
+EQ M2   t30 REQM=0.128 cob=29.0 | bar med=0.115 >0,10=57.5 cob=21.5
+EQ M2c  t30 REQM=0.055 cob=82.5 | bar med=0.044 >0,10=24.5 cob=73.0
+EQ M3   t30 REQM=0.057 cob=84.5 | bar med=0.039 >0,10=13.0 cob=80.5
+EQ M3f  t30 REQM=0.057 cob=84.5 | bar med=0.040 >0,10=13.0 cob=80.0

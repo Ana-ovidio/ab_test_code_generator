@@ -22,7 +22,7 @@ class OptimizationProblemETL(Chapter3ETL):
         """Read the planning parameters and the texts of the algorithm flowchart."""
         super().extract()
         self.texts = FlowchartTextsExtractor().extract(path=self.texts_path)
-        self.manifest.note(f"flowchart texts read from {self.texts.source}")
+        self.manifest.note(f"flowchart texts read from {self.manifest.portable(self.texts.source)}")
         return self.parameters
 
     def transform(self):

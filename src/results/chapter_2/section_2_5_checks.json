@@ -1,0 +1,498 @@
+{
+ "name": "section_2_5",
+ "failed": [],
+ "checks": [
+  {
+   "id": "N1-05_largest_likelihood_gain",
+   "description": "largest increase of the log-likelihood with 48 drawn points instead of 16",
+   "reference": "dissertacao_AnaOvidio.txt:2371",
+   "computed": 0.06645284341702684,
+   "expected": "0,07",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-06_fits_with_changed_effect",
+   "description": "fits in which tau_30 changed by more than 0.005",
+   "reference": "dissertacao_AnaOvidio.txt:2372",
+   "computed": 4.0,
+   "expected": "4",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-07_share_log_search_below",
+   "description": "share of fits (%) with log-likelihood more than 0.1 below in the search in log sigma^2",
+   "reference": "dissertacao_AnaOvidio.txt:2373",
+   "computed": 21.666666666666668,
+   "expected": "22",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-08_smallest_coverage_standard_error",
+   "description": "smallest Monte Carlo standard error (percentage points) among the coverages of Tables 2.7 and 2.8",
+   "reference": "dissertacao_AnaOvidio.txt:2402",
+   "computed": 1.1039701082909814,
+   "expected": "1,1",
+   "passed": true,
+   "criterion": "equal, 1 decimal places"
+  },
+  {
+   "id": "N1-09_largest_coverage_standard_error",
+   "description": "largest Monte Carlo standard error (percentage points) among the coverages of Tables 2.7 and 2.8",
+   "reference": "dissertacao_AnaOvidio.txt:2402",
+   "computed": 3.208582241426889,
+   "expected": "3,2",
+   "passed": true,
+   "criterion": "equal, 1 decimal places"
+  },
+  {
+   "id": "N1-10_nominal_coverage_standard_error",
+   "description": "Monte Carlo standard error (percentage points) of a coverage of 95% with the replicas of the models with constant tau",
+   "reference": "dissertacao_AnaOvidio.txt:2403",
+   "computed": 0.48733971724044844,
+   "expected": "0,5",
+   "passed": true,
+   "criterion": "equal, 1 decimal places"
+  },
+  {
+   "id": "N1-11_variance_ratio_standard_error",
+   "description": "standard error of the variance ratio, sqrt(2/(R - 1))",
+   "reference": "dissertacao_AnaOvidio.txt:2404",
+   "computed": 0.03163068526170532,
+   "expected": "0,03",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-12_largest_rmse_change",
+   "description": "largest change of the RMSE of M3 with the exclusion of eight periods",
+   "reference": "dissertacao_AnaOvidio.txt:2406",
+   "computed": 0.0027093907424013963,
+   "expected": "0,003",
+   "passed": true,
+   "criterion": "at_most, 3 decimal places"
+  },
+  {
+   "id": "N1-13_largest_coverage_change",
+   "description": "largest change (percentage points) of the coverages of M3 (tau_30 and tau_bar) with the exclusion of eight periods",
+   "reference": "dissertacao_AnaOvidio.txt:2406",
+   "computed": 3.0,
+   "expected": "3",
+   "passed": true,
+   "criterion": "at_most, 0 decimal places"
+  },
+  {
+   "id": "N1-14_variance_ratio_simple_to_deterministic",
+   "description": "ratio of the variance of the difference in means to that of the deterministic model from the eighth day on, in DC and EC (about 1.5): smallest and largest value",
+   "reference": "dissertacao_AnaOvidio.txt:2413",
+   "computed": [
+    1.3452976547778162,
+    1.5952577578890224
+   ],
+   "expected": "1,5",
+   "passed": true,
+   "criterion": "range_contains, 1 decimal places"
+  },
+  {
+   "id": "N1-15_largest_state_space_variance_reduction",
+   "description": "largest reduction (%) of the variance of the state space model relative to the deterministic model in scenario EC",
+   "reference": "dissertacao_AnaOvidio.txt:2414",
+   "computed": 18.409870660242824,
+   "expected": "18",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-16_phi_m3_en_day_10",
+   "description": "phi estimated by M3 on day 10 of scenario EN, in the first replica",
+   "reference": "dissertacao_AnaOvidio.txt:2479",
+   "computed": 0.019843315812532934,
+   "expected": "0,02",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-17_phi_m3_en_day_11",
+   "description": "phi estimated by M3 on day 11 of scenario EN, in the first replica",
+   "reference": "dissertacao_AnaOvidio.txt:2479",
+   "computed": 0.7769058975866376,
+   "expected": "0,78",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-18_phi_m3_dn_day_7",
+   "description": "phi estimated by M3 on day 7 of scenario DN, in the first replica",
+   "reference": "dissertacao_AnaOvidio.txt:2479",
+   "computed": 0.4716383601538104,
+   "expected": "0,47",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-19_phi_m3_dn_day_8",
+   "description": "phi estimated by M3 on day 8 of scenario DN, in the first replica",
+   "reference": "dissertacao_AnaOvidio.txt:2479",
+   "computed": 0.051458476577845184,
+   "expected": "0,05",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-20_m2_en_last_day",
+   "description": "M2 on the last day of scenario EN, in the first replica",
+   "reference": "dissertacao_AnaOvidio.txt:2480",
+   "computed": 0.4313073340734021,
+   "expected": "0,43",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-21_true_effect_en_last_day",
+   "description": "true effect on the last day of scenario EN, in the first replica",
+   "reference": "dissertacao_AnaOvidio.txt:2481",
+   "computed": 0.15805036313448534,
+   "expected": "0,16",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-22_m2c_en_last_day",
+   "description": "M2c on the last day of scenario EN, in the first replica",
+   "reference": "dissertacao_AnaOvidio.txt:2481",
+   "computed": 0.2285008510798846,
+   "expected": "0,23",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-23_m3_en_last_day",
+   "description": "M3 on the last day of scenario EN, in the first replica",
+   "reference": "dissertacao_AnaOvidio.txt:2481",
+   "computed": 0.26811028218891575,
+   "expected": "0,27",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-24_m3_dq_day_30_daily_tracking",
+   "description": "M3 on day 30 of scenario DQ in the daily tracking (figures)",
+   "reference": "dissertacao_AnaOvidio.txt:2381",
+   "computed": 0.23755420881640218,
+   "expected": "0,238",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-25_m3_dq_day_30_replica_zero",
+   "description": "M3 on day 30 of scenario DQ in replica 0 (tables)",
+   "reference": "dissertacao_AnaOvidio.txt:2381",
+   "computed": 0.2285821316272862,
+   "expected": "0,229",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-26_smallest_constant_model_mean",
+   "description": "smallest mean of the estimates of the models with constant tau (DC and EC)",
+   "reference": "dissertacao_AnaOvidio.txt:2435",
+   "computed": 0.24867533365752229,
+   "expected": "0,249",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-27_largest_constant_model_mean",
+   "description": "largest mean of the estimates of the models with constant tau (DC and EC)",
+   "reference": "dissertacao_AnaOvidio.txt:2435",
+   "computed": 0.2497314878456541,
+   "expected": "0,250",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-28_smallest_m1_bias",
+   "description": "smallest bias of M1 on the last day among the scenarios",
+   "reference": "dissertacao_AnaOvidio.txt:2578",
+   "computed": -0.009802725294682213,
+   "expected": "-0,010",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-29_largest_m1_bias",
+   "description": "largest bias of M1 on the last day among the scenarios",
+   "reference": "dissertacao_AnaOvidio.txt:2578",
+   "computed": 0.009975911070092379,
+   "expected": "0,010",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-30_smallest_m3_bias",
+   "description": "smallest bias of M3 on the last day among the scenarios",
+   "reference": "dissertacao_AnaOvidio.txt:2578",
+   "computed": -0.005128664158017422,
+   "expected": "-0,005",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-31_largest_m3_bias",
+   "description": "largest bias of M3 on the last day among the scenarios",
+   "reference": "dissertacao_AnaOvidio.txt:2578",
+   "computed": 0.002707509118639721,
+   "expected": "0,003",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-32_smallest_decay_bias",
+   "description": "smallest bias of M2 and M2c on the last day among the scenarios",
+   "reference": "dissertacao_AnaOvidio.txt:2579",
+   "computed": -0.024416720137602654,
+   "expected": "-0,024",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-33_largest_decay_bias",
+   "description": "largest bias of M2 and M2c on the last day among the scenarios (the text prints 0)",
+   "reference": "dissertacao_AnaOvidio.txt:2579",
+   "computed": 0.0002524887069015086,
+   "expected": "0,000",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-34_m2_bias_dq",
+   "description": "bias of M2 in scenario DQ",
+   "reference": "dissertacao_AnaOvidio.txt:2603",
+   "computed": -0.024095697059040994,
+   "expected": "-0,024",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-35_m2c_bias_dq",
+   "description": "bias of M2c in scenario DQ",
+   "reference": "dissertacao_AnaOvidio.txt:2603",
+   "computed": -0.024204086458481367,
+   "expected": "-0,024",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-36_m3_rmse_excess",
+   "description": "how much the RMSE of M3 is above (%) that of the state space model with constant tau in the same replicas, in DC and EC (about 35%): smallest and largest value",
+   "reference": "dissertacao_AnaOvidio.txt:2468",
+   "computed": [
+    33.94141326079425,
+    34.97219794871764
+   ],
+   "expected": "35",
+   "passed": true,
+   "criterion": "range_contains, 0 decimal places"
+  },
+  {
+   "id": "N1-37_smallest_m3_coverage_constant_effect",
+   "description": "smallest coverage (%) of M3 in the scenarios of constant effect",
+   "reference": "dissertacao_AnaOvidio.txt:2469",
+   "computed": 94.5,
+   "expected": "94,5",
+   "passed": true,
+   "criterion": "equal, 1 decimal places"
+  },
+  {
+   "id": "N1-38_largest_m3_coverage_constant_effect",
+   "description": "largest coverage (%) of M3 in the scenarios of constant effect",
+   "reference": "dissertacao_AnaOvidio.txt:2469",
+   "computed": 96.5,
+   "expected": "96,5",
+   "passed": true,
+   "criterion": "equal, 1 decimal places"
+  },
+  {
+   "id": "N1-39_smallest_median_phi_large_error",
+   "description": "smallest median of phi in the replicas with error of tau_bar above 0.10 (DQ, EN and EQ)",
+   "reference": "dissertacao_AnaOvidio.txt:2621",
+   "computed": 0.9064683528732558,
+   "expected": "0,91",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-40_largest_median_phi_large_error",
+   "description": "largest median of phi in the replicas with error of tau_bar above 0.10 (DQ, EN and EQ)",
+   "reference": "dissertacao_AnaOvidio.txt:2621",
+   "computed": 0.9442521178010065,
+   "expected": "0,94",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-41_smallest_median_phi_all",
+   "description": "smallest median of phi in all the replicas (DQ, EN and EQ)",
+   "reference": "dissertacao_AnaOvidio.txt:2622",
+   "computed": 0.6793859782224079,
+   "expected": "0,68",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-42_largest_median_phi_all",
+   "description": "largest median of phi in all the replicas (DQ, EN and EQ)",
+   "reference": "dissertacao_AnaOvidio.txt:2622",
+   "computed": 0.8530870724331466,
+   "expected": "0,85",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-43_dn_replicas_large_error",
+   "description": "replicas of scenario DN with error of tau_bar above 0.10",
+   "reference": "dissertacao_AnaOvidio.txt:2622",
+   "computed": 10.0,
+   "expected": "10",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-44_dn_median_phi_large_error",
+   "description": "median of phi in those replicas of scenario DN",
+   "reference": "dissertacao_AnaOvidio.txt:2622",
+   "computed": 0.7764778726020811,
+   "expected": "0,78",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-45_smallest_median_sd_large_error",
+   "description": "smallest median of the reported standard deviation of tau_bar in the replicas with error above 0.10 (DQ, EN and EQ)",
+   "reference": "dissertacao_AnaOvidio.txt:2623",
+   "computed": 0.04250263233252606,
+   "expected": "0,04",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-46_largest_median_sd_large_error",
+   "description": "largest median of the reported standard deviation of tau_bar in the replicas with error above 0.10 (DQ, EN and EQ)",
+   "reference": "dissertacao_AnaOvidio.txt:2623",
+   "computed": 0.06412037947530205,
+   "expected": "0,06",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-47_smallest_median_sd_others",
+   "description": "smallest median of the reported standard deviation in the other replicas (DQ, EN and EQ)",
+   "reference": "dissertacao_AnaOvidio.txt:2623",
+   "computed": 0.029817979586026715,
+   "expected": "0,03",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-48_largest_median_sd_others",
+   "description": "largest median of the reported standard deviation in the other replicas (DQ, EN and EQ)",
+   "reference": "dissertacao_AnaOvidio.txt:2623",
+   "computed": 0.03621054581555349,
+   "expected": "0,04",
+   "passed": true,
+   "criterion": "equal, 2 decimal places"
+  },
+  {
+   "id": "N1-49_intervals_covering_large_error",
+   "description": "95% intervals that contain tau_bar among the replicas with error above 0.10 (six scenarios)",
+   "reference": "dissertacao_AnaOvidio.txt:2624",
+   "computed": 5.0,
+   "expected": "5",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-50_replicas_large_error",
+   "description": "replicas with error of tau_bar above 0.10 (six scenarios)",
+   "reference": "dissertacao_AnaOvidio.txt:2624",
+   "computed": 67.0,
+   "expected": "67",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-51_phi_at_lower_bound_all",
+   "description": "fits of M3 (%) with phi at the lower bound of the search, in the six scenarios (also in line 2260)",
+   "reference": "dissertacao_AnaOvidio.txt:2631",
+   "computed": 8.583333333333334,
+   "expected": "9",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-52_phi_at_lower_bound_dc",
+   "description": "fits of M3 (%) with phi at the lower bound in scenario DC",
+   "reference": "dissertacao_AnaOvidio.txt:2632",
+   "computed": 21.0,
+   "expected": "21",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-53_phi_at_lower_bound_ec",
+   "description": "fits of M3 (%) with phi at the lower bound in scenario EC",
+   "reference": "dissertacao_AnaOvidio.txt:2632",
+   "computed": 24.5,
+   "expected": "24,5",
+   "passed": true,
+   "criterion": "equal, 1 decimal places"
+  },
+  {
+   "id": "N1-54_state_space_mean_en",
+   "description": "mean of the state space model with constant tau on the last day, scenario EN",
+   "reference": "dissertacao_AnaOvidio.txt:2634",
+   "computed": 0.29699369543057563,
+   "expected": "0,297",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-55_mean_accumulated_effect_en",
+   "description": "mean effect accumulated up to the last day, scenario EN",
+   "reference": "dissertacao_AnaOvidio.txt:2635",
+   "computed": 0.2999607929910062,
+   "expected": "0,300",
+   "passed": true,
+   "criterion": "equal, 3 decimal places"
+  },
+  {
+   "id": "N1-56_long_run_coverage_en",
+   "description": "coverage (%) of tau_bar by the interval of the state space model with constant tau, scenario EN",
+   "reference": "dissertacao_AnaOvidio.txt:2636",
+   "computed": 54.0,
+   "expected": "54",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-57_mean_above_long_run",
+   "description": "how much that mean is above tau_bar (%)",
+   "reference": "dissertacao_AnaOvidio.txt:2635",
+   "computed": 18.797478172230253,
+   "expected": "19",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  },
+  {
+   "id": "N1-58_long_run_coverage_standard_error",
+   "description": "Monte Carlo standard error of that coverage (percentage points)",
+   "reference": "dissertacao_AnaOvidio.txt:2636",
+   "computed": 4.983974317750845,
+   "expected": "5",
+   "passed": true,
+   "criterion": "equal, 0 decimal places"
+  }
+ ]
+}

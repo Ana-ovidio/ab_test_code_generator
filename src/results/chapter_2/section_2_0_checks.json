@@ -1,0 +1,88 @@
+{
+ "name": "section_2_0",
+ "failed": [],
+ "checks": [
+  {
+   "id": "daily_difference_sd",
+   "description": "standard deviation of the difference in means of one day",
+   "reference": "dissertacao_AnaOvidio.txt:1127",
+   "computed": 0.15000000000000002,
+   "expected": "0.15",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "saturday_minus_tuesday",
+   "description": "metric on Saturdays minus on Tuesdays",
+   "reference": "dissertacao_AnaOvidio.txt:1130",
+   "computed": 2.9,
+   "expected": "2.9",
+   "passed": true,
+   "criterion": "rounded half up to 1 decimal places"
+  },
+  {
+   "id": "accumulated_trend",
+   "description": "trend accumulated between the first and the thirtieth day",
+   "reference": "dissertacao_AnaOvidio.txt:1131",
+   "computed": 0.87,
+   "expected": "0.87",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "initial_effect",
+   "description": "effect on the first day",
+   "reference": "dissertacao_AnaOvidio.txt:1136",
+   "computed": 0.55,
+   "expected": "0.55",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "mean_effect_first_week",
+   "description": "mean effect in the first week",
+   "reference": "dissertacao_AnaOvidio.txt:1137",
+   "computed": 0.4193467428571429,
+   "expected": "0.42",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "mean_effect_total",
+   "description": "mean effect in the 30 days",
+   "reference": "dissertacao_AnaOvidio.txt:1137",
+   "computed": 0.29993810299803575,
+   "expected": "0.30",
+   "passed": true,
+   "criterion": "rounded half up to 2 decimal places"
+  },
+  {
+   "id": "figure_2_1_sections_in_order",
+   "description": "one box per section, in the order of the chapter",
+   "reference": "dissertacao_AnaOvidio.txt:1152",
+   "computed": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4"
+   ],
+   "expected": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4"
+   ],
+   "passed": true,
+   "criterion": "equality"
+  },
+  {
+   "id": "figure_2_1_comparison_box",
+   "description": "the lower box is the simulation section",
+   "reference": "dissertacao_AnaOvidio.txt:1166",
+   "computed": "Seção 2.5: comparação por simulação",
+   "expected": "Seção 2.5",
+   "passed": true,
+   "criterion": "contains"
+  }
+ ]
+}
